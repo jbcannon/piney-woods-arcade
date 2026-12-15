@@ -21,6 +21,11 @@ def background():
 # Which hunter to draw: "gpt" = AI parts sheet (convert_hunter_gpt.py), "hand" = draw_hunter.py
 HUNTER = "gpt"   # "aim" = AI pose frames (convert_hunter_aim.py)
 HEAD_ON_TOP = False       # True = head layer in front of the arms
+HEAD_TURN = True          # head is its own piece that tilts with the aim (rotates at the neck)
+HEAD_CUT = 12             # body rows above this are the head
+NECK = (10, 11)           # neck pivot in standing-body pixels (rotation center)
+HEAD_FOLLOW = 0.4         # head tilt = this x aim angle...
+HEAD_MAX = 30             # ...capped at this many degrees
 HEAD_ROWS = 13            # top rows of the body = head layer
 GPT_SHOULDER = (3, 14)    # the back (right) shoulder: Grok drew it as the green stub on the left
 
@@ -84,6 +89,17 @@ def place_hunter(canvas, feet_x, angle, facing_right=True, walking=False):
     pad.alpha_composite(held, (R - px, R - py))
     pad = pad.rotate(angle, resample=Image.Resampling.NEAREST, center=(R, R))
 
+    far = None
+    if HUNTER == "gpt" and (hunter.OUT / "hunter_gpt_far_arm.png").exists():
+        far = Image.open(hunter.OUT / "hunter_gpt_far_arm.png").convert("RGBA")
+        fpx, fpy = hunter_parts()[2]                 # same pivot as the gun piece
+        if not facing_right:
+            far = far.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+            fpy = far.height - 1 - fpy                # far arm canvas is taller than the gun's
+        fpad = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0))
+        fpad.alpha_composite(far, (R - fpx, R - fpy))
+        far = fpad.rotate(angle, resample=Image.Resampling.NEAREST, center=(R, R))
+
     bx = feet_x - sw // 2                     # where the standing body's left edge goes
     if walking and HUNTER == "gpt":
         frames, origin = walk_frames()
@@ -94,13 +110,36 @@ def place_hunter(canvas, feet_x, angle, facing_right=True, walking=False):
             fr = fr.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             sl = fr.width - sl - sw
         fy = GROUND - fr.height
-        canvas.alpha_composite(fr, (bx - sl, fy))
         by = fy + st
+        if far:
+            canvas.alpha_composite(far, (bx + sx - R, by + sy - R))   # back arm behind the body
+        if HUNTER == "gpt" and HEAD_TURN:
+            fr = fr.copy()
+            fr.paste((0, 0, 0, 0), (0, 0, fr.width, st + HEAD_CUT))  # body without its head
+        canvas.alpha_composite(fr, (bx - sl, fy))
     else:
         if not facing_right:
             body = body.transpose(Image.Transpose.FLIP_LEFT_RIGHT)    # Player flipX
         by = GROUND - body.height
+        if far:
+            canvas.alpha_composite(far, (bx + sx - R, by + sy - R))   # back arm behind the body
+        if HUNTER == "gpt" and HEAD_TURN:
+            body = body.copy()
+            body.paste((0, 0, 0, 0), (0, 0, body.width, HEAD_CUT))
         canvas.alpha_composite(body, (bx, by))
+    if HUNTER == "gpt" and HEAD_TURN:
+        stand, *_ = hunter_parts()
+        head = stand.crop((0, 0, stand.width, HEAD_CUT + 1))
+        nx, ny = NECK
+        tilt = min(HEAD_MAX, HEAD_FOLLOW * (angle if facing_right else 180 - angle))
+        if not facing_right:
+            head = head.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            nx = stand.width - 1 - nx
+            tilt = -tilt
+        hp = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0))
+        hp.alpha_composite(head, (R - nx, R - ny))
+        hp = hp.rotate(tilt, resample=Image.Resampling.NEAREST, center=(R, R))
+        canvas.alpha_composite(hp, (bx + nx - R, by + ny - R))
     canvas.alpha_composite(pad, (bx + sx - R, by + sy - R))
     if HUNTER == "gpt" and HEAD_ON_TOP:       # head drawn over the arms (off: gun may cover the face)
         head = body.crop((0, 0, body.width, HEAD_ROWS))

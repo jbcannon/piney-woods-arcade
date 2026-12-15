@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Piney Woods Arcade</title>
+    <meta name="description" content="Retro pixel-art mini-games set in the longleaf pine forests of south Georgia.">
+    <link rel="icon" href="TemplateData/favicon.png">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div class="forest">
+      <header class="wrap">
+        <div class="sign"><h1>PINEY WOODS<br>ARCADE</h1></div>
+        <p class="tagline">Bite-sized pixel games from the longleaf pine forests of south Georgia.</p>
+      </header>
+
+      <!-- the game -->
+      <div id="game-frame">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+        <div id="loading">
+          <div>LOADING THE WOODS...</div>
+          <div class="bar"><div class="fill" id="loading-fill"></div></div>
+        </div>
+      </div>
+      <div class="under-game">
+        <div><b>SPACE</b> swim &nbsp; <b>M</b> music on/off &nbsp; Best on a computer with a keyboard.</div>
+        <button class="sign" id="fullscreen-button">FULLSCREEN</button>
+      </div>
+    </div>
+
+    <section class="wrap">
+      <h2>THE GAMES</h2>
+      <div class="games">
+        <div class="sign game">
+          <img src="TemplateData/icon_turtle.png" alt="">
+          <div><span class="name">TURTLE DRIFT</span><span class="desc"><span class="status">Play now.</span> Guide a map turtle through swaying water plants.</span></div>
+        </div>
+        <div class="sign grey game">
+          <img src="TemplateData/icon_dove_grey.png" alt="">
+          <div><span class="name">DOVE HUNT</span><span class="desc"><span class="status">Coming soon.</span> Sunrise over a sunflower field.</span></div>
+        </div>
+        <div class="sign grey game">
+          <img src="TemplateData/icon_deer_grey.png" alt="">
+          <div><span class="name">DEER HUNT</span><span class="desc"><span class="status">Coming soon.</span> Patience in the deer stand.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about">
+      <h2>ABOUT THE LONGLEAF FOREST</h2>
+      <p>Longleaf pine (<i>Pinus palustris</i>) forests once covered about 90 million acres of the Southeast. Today only a small fraction remains.</p>
+      <p>These open, grassy woods depend on frequent, low-intensity fire, which clears hardwood brush and supports one of the richest groundcover plant communities in North America. That fire-kept habitat is home to familiar wildlife like white-tailed deer, wild turkey, fox squirrels and brown-headed nuthatches, and to rarer species that rely on it, including the red-cockaded woodpecker, gopher tortoise, eastern indigo snake and Bachman's sparrow, as well as the declining northern bobwhite.</p>
+      <p><b>Piney Woods Arcade</b> explores this ecosystem through a growing collection of retro mini-games: swimming its rivers, hunting its fields and pine stands, and, in games still to come, burning, restoring and protecting the forest and the species that call it home.</p>
+    </section>
+
+    <footer>
+      <div class="credit">
+        <a class="avatar" href="https://landscapeecology.org" aria-label="Jeffery B. Cannon, landscapeecology.org" target="_blank" rel="noopener"><img src="TemplateData/author.jpg" alt="Portrait of Jeffery B. Cannon"></a>
+        <p>Created by <a href="https://landscapeecology.org" target="_blank" rel="noopener">Jeffery B. Cannon</a><br><a href="https://landscapeecology.org" target="_blank" rel="noopener">landscapeecology.org</a></p>
+      </div>
+      <p class="small">Made with Unity. Original pixel art, music and sound. <a href="https://github.com/jbcannon/piney-woods-arcade">Source on GitHub</a></p>
+    </footer>
+
+    <script src="Build/docs.loader.js"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var fill = document.querySelector("#loading-fill");
+
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/docs.data.unityweb",
+        frameworkUrl: "Build/docs.framework.js.unityweb",
+        codeUrl: "Build/docs.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "jbcannon",
+        productName: "Piney Woods Arcade",
+        productVersion: "1.0",
+      }, function (progress) {
+        fill.style.width = (100 * progress) + "%";
+      }).then(function (unityInstance) {
+        document.querySelector("#loading").style.display = "none";
+        canvas.focus();
+        document.querySelector("#fullscreen-button").onclick = function () {
+          unityInstance.SetFullscreen(1);
+        };
+      }).catch(function (message) {
+        alert(message);
+      });
+    </script>
+  </body>
+</html>

@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.72, y: 3.38, z: 0}
-  m_LocalScale: {x: 0.13, y: 0.13, z: 0.13}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 6941911563794673181, guid: 86efd5e07fca52048805683e10ac2998, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 184062f79d8e46568112ec687eb5b150, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -131,4 +131,18 @@ MonoBehaviour:
   flySpeed: 6
   swoopAmplitude: 0.4
   swoopFrequency: 1.2
-  groundY: -3
+  groundY: -3.6
+  looks:
+  - up: {fileID: 21300000, guid: b580e5f419f841cc9da2326f68b1950d, type: 3}
+    mid: {fileID: 21300000, guid: 184062f79d8e46568112ec687eb5b150, type: 3}
+    down: {fileID: 21300000, guid: 8bc317ca03dc413f86a4320f92a1d61d, type: 3}
+    limp: {fileID: 21300000, guid: fc90a12b27b849609c3da843bbaf6c3c, type: 3}
+  - up: {fileID: 21300000, guid: d3c7103b4c184a25ae454f1c4aa24b95, type: 3}
+    mid: {fileID: 21300000, guid: 7467524cb4074362b3d5a61d6451b537, type: 3}
+    down: {fileID: 21300000, guid: 253e4498feba40d0ade577bb1332fdec, type: 3}
+    limp: {fileID: 21300000, guid: 4b0b11148deb4058add20d4e3532effe, type: 3}
+  - up: {fileID: 21300000, guid: 0cc7476077fa4c4e8cdcd247bb3a2946, type: 3}
+    mid: {fileID: 21300000, guid: eaa6f1d99de34f37b809aae56d33ecdc, type: 3}
+    down: {fileID: 21300000, guid: 7bbe3c135d0d4f99bed43d0f29334cf9, type: 3}
+    limp: {fileID: 21300000, guid: b57af4e0edd2416aa1621523291db44e, type: 3}
+  flapFps: 10

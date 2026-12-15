@@ -12,6 +12,21 @@ public class DoveController : MonoBehaviour
     [Header("Ground")]
     public float groundY = -2.5f;
 
+    // One look per dove type (male, female, juvenile). Each bird picks one at random.
+    [System.Serializable]
+    public class DoveLook
+    {
+        public Sprite up, mid, down, limp;
+    }
+
+    [Header("Art")]
+    public DoveLook[] looks;
+    public float flapFps = 10f;           // wing frames per second (each bird varies +/-20%)
+
+    private DoveLook look;
+    private float flapTimer;
+    private float myFlapFps;
+
     private DoveState currentState = DoveState.Flying;
     private bool movingRight;
     private Vector2 velocity;
@@ -39,6 +54,12 @@ public class DoveController : MonoBehaviour
 
         sr = GetComponent<SpriteRenderer>();
         if (sr != null) sr.flipX = !movingRight;
+
+        // Random look and wing speed for this bird
+        if (looks != null && looks.Length > 0)
+            look = looks[Random.Range(0, looks.Length)];
+        myFlapFps = flapFps * Random.Range(0.8f, 1.2f);
+        flapTimer = Random.Range(0f, 1f);      // so a flock doesn't flap in sync
     }
 
     private void Update()
@@ -63,6 +84,14 @@ public class DoveController : MonoBehaviour
         float newY = startY + Mathf.Sin((stateTimer * swoopFrequency) + swoopOffset) * swoopAmplitude;
 
         transform.position = new Vector3(newX, newY, transform.position.z);
+
+        // Wing flap: up, mid, down, mid
+        if (look != null && sr != null)
+        {
+            flapTimer += Time.deltaTime * myFlapFps;
+            int f = (int)flapTimer % 4;
+            sr.sprite = f == 0 ? look.up : (f == 2 ? look.down : look.mid);
+        }
 
         if (Mathf.Abs(transform.position.x) > 15f)
             Destroy(gameObject);
@@ -102,6 +131,7 @@ public class DoveController : MonoBehaviour
     {
         if (currentState != DoveState.Flying) return;
         SetState(DoveState.Hit);
+        if (look != null && sr != null) sr.sprite = look.limp;   // wings fold, falls limp
         StartCoroutine(HitFlash());
         velocity = new Vector2(velocity.x * 0.3f, 2f);
     }

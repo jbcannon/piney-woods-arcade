@@ -44,16 +44,29 @@ def foreground_plants():
 # Hunter sprites and their pivots (0-1, from bottom-left), set in the .meta files:
 #   body: feet (bottom center). walk frames: same feet spot as the standing body.
 #   arms_gun: the shoulder, so the Gun object rotates around it.
+HEAD_CUT = 12      # body rows above this are the separate Head sprite (turns with the aim)
 HUNTER = {
     "hunter_body": ("hunter_gpt_body.png", (0.5, 0.0)),
     "hunter_arms_gun": ("hunter_gpt_arms_gun.png", (3.5 / 34, 6.5 / 11)),
+    "hunter_far_arm": ("hunter_gpt_far_arm.png", (3.5 / 34, 9.5 / 14)),     # same shoulder pivot
+    "hunter_head": ("hunter_gpt_body.png", (10.5 / 21, 1.5 / 13)),          # pivot = neck
     **{f"hunter_walk_{i}": (f"hunter_walk_{i}.png", (12.5 / 23, 1 / 53)) for i in range(8)},
 }
 
 
 def hunter():
+    """Body and walk frames have the head rows cleared (the Head sprite draws it)."""
     from PIL import Image
-    return {name: Image.open(HERE / "out" / src) for name, (src, _) in HUNTER.items()}
+    out = {}
+    for name, (src, _) in HUNTER.items():
+        img = Image.open(HERE / "out" / src).convert("RGBA")
+        if name == "hunter_head":
+            img = img.crop((0, 0, img.width, HEAD_CUT + 1))
+        elif name == "hunter_body" or name.startswith("hunter_walk"):
+            img = img.copy()
+            img.paste((0, 0, 0, 0), (0, 0, img.width, HEAD_CUT))   # walk frames: head starts at row 0 too
+        out[name] = img
+    return out
 
 
 def write_meta(png, pivot):

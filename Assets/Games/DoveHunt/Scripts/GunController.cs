@@ -41,6 +41,13 @@ public class GunController : MonoBehaviour
 
     [Header("Shoulder")]
     public float shoulderX = -0.333f;  // Gun local x when facing right; mirrored when facing left
+    public SpriteRenderer farArmSprite; // back arm (child of Gun, drawn behind the body)
+
+    [Header("Head")]
+    public Transform head;              // Head child of Player, pivot at the neck
+    public SpriteRenderer headSprite;
+    public float headFollow = 0.4f;     // head tilt = this x aim angle...
+    public float headMax = 30f;         // ...capped at this many degrees
 
     private bool facingRight = true;
     private float currentAngle = 45f;
@@ -78,6 +85,8 @@ public class GunController : MonoBehaviour
 
         // Always set flipY based on current facing — can never get out of sync
         if (gunSprite != null) gunSprite.flipY = !facingRight;
+        if (farArmSprite != null) farArmSprite.flipY = !facingRight;
+        if (headSprite != null) headSprite.flipX = !facingRight;
 
         // After setting facingRight, adjust muzzle point Y
         if (muzzlePoint != null)
@@ -103,6 +112,13 @@ public class GunController : MonoBehaviour
 
         float finalAngle = facingRight ? currentAngle : 180f - currentAngle;
         transform.rotation = Quaternion.Euler(0f, 0f, finalAngle);
+
+        // Head looks up with the gun
+        if (head != null)
+        {
+            float tilt = Mathf.Min(headMax, currentAngle * headFollow);
+            head.localRotation = Quaternion.Euler(0f, 0f, facingRight ? tilt : -tilt);
+        }
     }
 
     private void HandleFiring()

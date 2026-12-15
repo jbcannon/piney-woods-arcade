@@ -102,11 +102,61 @@ ARMS_PIVOT = (3, 4)        # shoulder blob of the arms+gun piece (its own coords
 BODY_SHOULDER = (4, 15)    # sleeve stub on the body where the arms attach (facing right)
 
 
+# The AI drew the back (left) arm as a sleeve floating under the gun. It is erased
+# from the gun piece and redrawn as its own sprite from the shoulder to the pump,
+# placed BEHIND the body so it looks attached at the shoulder.
+FAR_ARM_COLS = (12, 22)        # columns of the floating sleeve + hand (arms_gun coords)
+FAR_ARM_TOP = 6                # erase from this row down in those columns
+FAR_ARM_ROW5_GREEN = {(0x1b, 0x38, 0x22), (0x3c, 0x4a, 0x2e)}   # sleeve peeking at row 5
+PUMP_HAND = (20, 6)            # where the back hand grips the pump
+
+
+def remove_far_arm(img):
+    a = np.asarray(img).copy()
+    x0, x1 = FAR_ARM_COLS
+    a[FAR_ARM_TOP:, x0:x1, 3] = 0
+    for x in range(x0, x1):
+        if tuple(a[5, x, :3]) in FAR_ARM_ROW5_GREEN:
+            a[5, x, 3] = 0
+    # close the gun's bottom edge where the sleeve was
+    for x in range(x0, x1):
+        for y in range(a.shape[0] - 1, -1, -1):
+            if a[y, x, 3]:
+                if tuple(a[y, x, :3]) != OUTLINE and y + 1 < a.shape[0]:
+                    a[y + 1, x] = (*OUTLINE, 255)
+                break
+    return Image.fromarray(a, "RGBA")
+
+
+def far_arm(size):
+    """Back arm on the same canvas (and pivot) as the gun piece: sleeve from the
+    shoulder, forearm up to the pump. Drawn behind the body in the game."""
+    import draw_hunter as dh
+    sleeve, shade = hex_to_rgb("#5c6a3e"), hex_to_rgb("#3c4a2e")
+    skin, skin_hi = hex_to_rgb("#7e4e32"), hex_to_rgb("#a46c48")
+    w, h = size
+    sx, sy = ARMS_PIVOT
+    hx, hy = PUMP_HAND
+    elbow = (sx + 9, sy + 5)
+    px = {}
+    dh.limb(px, (sx, sy + 1), elbow, 1.2, sleeve)          # upper arm (sleeve)
+    dh.limb(px, elbow, (hx - 2, hy + 1), 0.7, shade)       # forearm, sleeve to the wrist
+    for dx, dy in ((0, 0), (1, 0), (-1, 1), (0, 1), (1, 1)):
+        px[(hx + dx - 1, hy + dy)] = skin_hi if dy == 0 else skin   # hand under the pump
+    dh.outline(px, OUTLINE)
+    img = Image.new("RGBA", (w, h + 3), (0, 0, 0, 0))     # 3 spare rows for the elbow
+    for (x, y), c in px.items():
+        if 0 <= x < w and 0 <= y < h + 3:
+            img.putpixel((x, y), (*c, 255))
+    return img
+
+
 def build_all():
     from convert_hunter_aim import darken_skin
     parts = build()
     parts["body"] = darken_skin(parts["body"], parts["body"].height)   # face only (top half)
-    parts["arms_gun"] = darken_skin(parts["arms_gun"], 0)              # whole piece (hands)
+    parts["arms_gun"] = remove_far_arm(darken_skin(parts["arms_gun"], 0))
+    parts["far_arm"] = far_arm(parts["arms_gun"].size)
     parts["held"] = held_piece(parts["shotgun"])
     return parts
 

@@ -2,7 +2,7 @@
 
 A growing collection of retro pixel-art mini-games set in the longleaf pine forests of south Georgia. Swim, hunt, and explore real ecology one bite-sized game at a time. Built in Unity.
 
-**Play in your browser:** coming soon
+**Play in your browser:** https://jbcannon.github.io/piney-woods-arcade/
 
 ## Games
 
