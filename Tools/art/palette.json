@@ -1,0 +1,22 @@
+{
+  "name": "Piney Woods Arcade v1",
+  "notes": "Ramps go dark to light. Each game uses a subset of ramps. Water/teal/straw/sunsky/night colors are taken from the Turtle Drift, sunflower and menu backgrounds; the rest are hand-picked (forest, bark, blaze orange, skin, fire, etc.).",
+  "ramps": {
+    "ink": ["#0e0c16", "#252030", "#3d3846", "#5e5866", "#8a8490", "#c2bcb6", "#f4f0e4"],
+    "night": ["#141433", "#262650", "#3b3d72", "#5e6596", "#8e97bd", "#c8d0e8", "#e9f4ff"],
+    "dawn": ["#6a4a5e", "#a56a6a", "#d08e72", "#f0be8c"],
+    "sunsky": ["#ffd879", "#ffef7a", "#fffbd6"],
+    "water": ["#0b1a40", "#122c64", "#17427e", "#185b99", "#2b5db8", "#3e79dd"],
+    "teal": ["#0f4a5a", "#2381a1", "#33a6b5", "#7fd6cc"],
+    "pine": ["#0f2116", "#1b3822", "#2b5230", "#44703a", "#66904a", "#94b45e"],
+    "sage": ["#3c4a2e", "#5c6a3e", "#85905a", "#b2b47e"],
+    "straw": ["#4e4010", "#75621c", "#9f812a", "#c29632", "#dfb24e", "#f3d47a"],
+    "bark": ["#1e120c", "#3a2014", "#5c3522", "#7e4e32", "#a46c48", "#c99a6e"],
+    "clay": ["#4a1e0e", "#7a3412", "#a75c1c"],
+    "fire": ["#6a1a0c", "#a8300e", "#e0561a", "#f98a26", "#fbb732", "#ffe066"],
+    "blaze": ["#9a3408", "#d9520c", "#ff6c14", "#ff9a4a"],
+    "red": ["#4a0e12", "#8a1a1e", "#c8322c", "#ef6a5a"],
+    "purple": ["#3a1f6e", "#662fb8", "#9e3cd4"],
+    "skin": ["#2e1a14", "#4d2c1f", "#74452e", "#a0684a", "#c99272", "#eec3a0"]
+  }
+}

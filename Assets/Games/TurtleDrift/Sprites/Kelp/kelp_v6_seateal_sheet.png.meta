@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: d6e6b1aeca29b9749b2eba6495818915
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4755453872869853619
+    second: kelp_v6_seateal_sheet_0
+  - first:
+      213: -3080302951366676010
+    second: kelp_v6_seateal_sheet_1
+  - first:
+      213: 3087237977954526516
+    second: kelp_v6_seateal_sheet_2
+  - first:
+      213: 6957690379655612133
+    second: kelp_v6_seateal_sheet_3
+  - first:
+      213: 1829016369514245261
+    second: kelp_v6_seateal_sheet_4
+  - first:
+      213: 5317420930257154573
+    second: kelp_v6_seateal_sheet_5
+  - first:
+      213: 802639681001672807
+    second: kelp_v6_seateal_sheet_6
+  - first:
+      213: 2551229706691881367
+    second: kelp_v6_seateal_sheet_7
+  - first:
+      213: -8793768747206582462
+    second: kelp_v6_seateal_sheet_8
+  - first:
+      213: -180565897992409145
+    second: kelp_v6_seateal_sheet_9
+  - first:
+      213: 1808485073500042546
+    second: kelp_v6_seateal_sheet_10
+  - first:
+      213: 860469492156929540
+    second: kelp_v6_seateal_sheet_11
+  - first:
+      213: 4429955849981595054
+    second: kelp_v6_seateal_sheet_12
+  - first:
+      213: 7075709208877409175
+    second: kelp_v6_seateal_sheet_13
+  - first:
+      213: -8003955826471824047
+    second: kelp_v6_seateal_sheet_14
+  - first:
+      213: 6285648396039711942
+    second: kelp_v6_seateal_sheet_15
+  - first:
+      213: 7587290906438562729
+    second: kelp_v6_seateal_sheet_16
+  - first:
+      213: 7834174966631763418
+    second: kelp_v6_seateal_sheet_17
+  - first:
+      213: -2082640405602098599
+    second: kelp_v6_seateal_sheet_18
+  - first:
+      213: 3316377554738053756
+    second: kelp_v6_seateal_sheet_19
+  - first:
+      213: -9120575742851402927
+    second: kelp_v6_seateal_sheet_20
+  - first:
+      213: 5170660781179134942
+    second: kelp_v6_seateal_sheet_21
+  - first:
+      213: -1690128849665528184
+    second: kelp_v6_seateal_sheet_22
+  - first:
+      213: 240658593080573777
+    second: kelp_v6_seateal_sheet_23
+  - first:
+      213: 2237208068702880521
+    second: kelp_v6_seateal_sheet_24
+  - first:
+      213: 4659489210132481933
+    second: kelp_v6_seateal_sheet_25
+  - first:
+      213: -2579607878927795890
+    second: kelp_v6_seateal_sheet_26
+  - first:
+      213: 5118265832395195985
+    second: kelp_v6_seateal_sheet_27
+  - first:
+      213: -7676381691374427609
+    second: kelp_v6_seateal_sheet_28
+  - first:
+      213: -1942137623506852583
+    second: kelp_v6_seateal_sheet_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 18
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b9c9261a14cef140800000000000000
+      internalID: 4755453872869853619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 500
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3729e5161d93da746b4430a2c7073a82
+      internalID: -3080302951366676010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 500
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc898a7eee44ae24c8d348488167f5a3
+      internalID: 3087237977954526516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 500
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd68cc046bb299f44a7908b34d9c3d0c
+      internalID: 6957690379655612133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 500
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73fd20b3df1105c4281381f632c648a2
+      internalID: 1829016369514245261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 500
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0834d2f179db7e64788595fa7875ef99
+      internalID: 5317420930257154573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 375
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09cf195a05a1fcb4a93a421aa07dacff
+      internalID: 802639681001672807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 375
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba8dc88ec4ba91e4991493c009f9edf8
+      internalID: 2551229706691881367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 375
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39b4721c708675b44863d3e409ded1e0
+      internalID: -8793768747206582462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 375
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72dbf0ba178c2f94da3e69b5a253d34d
+      internalID: -180565897992409145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 375
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63aeba69474635c418b40f2e58039fe6
+      internalID: 1808485073500042546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 375
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb5237cb91249324e93632fcf466c229
+      internalID: 860469492156929540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 250
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0c192ee6dcadb24ebf6ac69868ac1a8
+      internalID: 4429955849981595054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 250
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42d635bced5eab949aad1e61e2c15fa5
+      internalID: 7075709208877409175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 250
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebd609753e2db3e4ca276e418620c581
+      internalID: -8003955826471824047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 250
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b462e1431308d64cae67f10a19aa489
+      internalID: 6285648396039711942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 250
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41fc25390e94f9345a27819071fbe82e
+      internalID: 7587290906438562729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 250
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7a33f405e2acbd459c93a73c55274ce
+      internalID: 7834174966631763418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 125
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7abbdcecead47904da052fd144b18ed9
+      internalID: -2082640405602098599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 125
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e867c3b8dbb7504d8bbefe9e394562b
+      internalID: 3316377554738053756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 125
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bebdd52f88326ef4790dd322abafda5c
+      internalID: -9120575742851402927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 125
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 476ecbcb586e85042906a65e301a0f29
+      internalID: 5170660781179134942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 125
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6a1f28763e5f7645bb85854c456ea74
+      internalID: -1690128849665528184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 125
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbd0ed7ce4865874d9f471d5315f99be
+      internalID: 240658593080573777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08128db7a2dbf0f4d87473b024962f2a
+      internalID: 2237208068702880521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 0
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78aa820ee62fb064b8b85b5473e5a19a
+      internalID: 4659489210132481933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 0
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb0befa7570804d439b17afa45e0c7ee
+      internalID: -2579607878927795890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 0
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a6a6dcd8ec6423409b990c136fb768d
+      internalID: 5118265832395195985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 0
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48056851e69da2c49a6e9b4633463d35
+      internalID: -7676381691374427609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kelp_v6_seateal_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 0
+        width: 65
+        height: 125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fea63a665674f34418a02a05673f8d38
+      internalID: -1942137623506852583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0028ae141c6b1144f817c76f6a60d8dc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kelp_v6_seateal_sheet_0: 4755453872869853619
+      kelp_v6_seateal_sheet_1: -3080302951366676010
+      kelp_v6_seateal_sheet_10: 1808485073500042546
+      kelp_v6_seateal_sheet_11: 860469492156929540
+      kelp_v6_seateal_sheet_12: 4429955849981595054
+      kelp_v6_seateal_sheet_13: 7075709208877409175
+      kelp_v6_seateal_sheet_14: -8003955826471824047
+      kelp_v6_seateal_sheet_15: 6285648396039711942
+      kelp_v6_seateal_sheet_16: 7587290906438562729
+      kelp_v6_seateal_sheet_17: 7834174966631763418
+      kelp_v6_seateal_sheet_18: -2082640405602098599
+      kelp_v6_seateal_sheet_19: 3316377554738053756
+      kelp_v6_seateal_sheet_2: 3087237977954526516
+      kelp_v6_seateal_sheet_20: -9120575742851402927
+      kelp_v6_seateal_sheet_21: 5170660781179134942
+      kelp_v6_seateal_sheet_22: -1690128849665528184
+      kelp_v6_seateal_sheet_23: 240658593080573777
+      kelp_v6_seateal_sheet_24: 2237208068702880521
+      kelp_v6_seateal_sheet_25: 4659489210132481933
+      kelp_v6_seateal_sheet_26: -2579607878927795890
+      kelp_v6_seateal_sheet_27: 5118265832395195985
+      kelp_v6_seateal_sheet_28: -7676381691374427609
+      kelp_v6_seateal_sheet_29: -1942137623506852583
+      kelp_v6_seateal_sheet_3: 6957690379655612133
+      kelp_v6_seateal_sheet_4: 1829016369514245261
+      kelp_v6_seateal_sheet_5: 5317420930257154573
+      kelp_v6_seateal_sheet_6: 802639681001672807
+      kelp_v6_seateal_sheet_7: 2551229706691881367
+      kelp_v6_seateal_sheet_8: -8793768747206582462
+      kelp_v6_seateal_sheet_9: -180565897992409145
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
