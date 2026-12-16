@@ -52,7 +52,9 @@ public class TurtleController : MonoBehaviour
     {
         if (isDead) return;
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        // Space, a mouse click or a screen tap (phones turn taps into clicks)
+        bool tap = Input.GetMouseButtonDown(0) && !TurtleReadyCard.OverArrow(Input.mousePosition);
+        if (Input.GetKeyDown(KeyCode.Space) || tap)
         {
             rb.linearVelocity = new Vector2(0, swimForce);
             if (anim != null) anim.PlayFlap();

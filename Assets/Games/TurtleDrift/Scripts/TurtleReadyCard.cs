@@ -31,7 +31,7 @@ public class TurtleReadyCard : MonoBehaviour
     public Color stripColor = new Color32(6, 18, 36, 220);         // darker bar behind the controls
 
     [Header("Controls strip")]
-    public string controls = "SPACE: SWIM    DODGE KELP    STAY IN BOUNDS";
+    public string controls = "SPACE OR TAP: SWIM    DODGE KELP    STAY IN BOUNDS";
 
     [Header("Field Notes (one per run, in order)")]
     public FieldNote[] notes =
@@ -53,6 +53,7 @@ public class TurtleReadyCard : MonoBehaviour
     GameObject root;
     TMP_Text titleText, bodyText, artText;
     Image picImg;
+    static readonly System.Collections.Generic.List<RectTransform> arrows = new System.Collections.Generic.List<RectTransform>();
 
     void Start()
     {
@@ -78,13 +79,25 @@ public class TurtleReadyCard : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.LeftArrow)) Flip(-1);
         if (Input.GetKeyDown(KeyCode.RightArrow)) Flip(1);
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        // Space, a mouse click or a screen tap starts (but not a tap on a flip arrow)
+        bool tap = Input.GetMouseButtonDown(0) && !OverArrow(Input.mousePosition);
+        if (Input.GetKeyDown(KeyCode.Space) || tap)
         {
             nextNote = (current + 1) % notes.Length;   // next run starts on the following note
             Time.timeScale = 1f;
             Destroy(root);
             root = null;
         }
+    }
+
+    // true if the click/tap landed on one of the flip arrows
+    // (static so the turtle can ignore arrow taps too)
+    public static bool OverArrow(Vector2 screenPos)
+    {
+        foreach (var rt in arrows)
+            if (rt != null && RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos, null))
+                return true;
+        return false;
     }
 
     void Flip(int dir)
@@ -123,6 +136,7 @@ public class TurtleReadyCard : MonoBehaviour
         Stretch((RectTransform)root.transform);
         root.AddComponent<Image>().color = dimColor;
         root.transform.SetAsLastSibling();
+        arrows.Clear();
 
         // card: teal border panel with a deep blue panel inside
         GameObject border = MakeRect("CardBorder", root.transform, Vector2.zero,
@@ -161,7 +175,7 @@ public class TurtleReadyCard : MonoBehaviour
         stripImg.color = stripColor;
         stripImg.raycastTarget = false;
         MakeText(strip.transform, controls, 24, textColor, new Vector2(0, 32), new Vector2(W - 160f, 40));
-        MakeText(strip.transform, "PRESS SPACE TO START", 36, headingColor, new Vector2(0, -30), new Vector2(W - 160f, 50));
+        MakeText(strip.transform, "PRESS SPACE OR TAP TO START", 36, headingColor, new Vector2(0, -30), new Vector2(W - 160f, 50));
 
         // flip arrows just outside the card, level with the picture
         if (notes.Length > 1)
@@ -188,6 +202,7 @@ public class TurtleReadyCard : MonoBehaviour
         var sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 1f);
 
         var go = MakeRect(dir > 0 ? "NextArrow" : "PrevArrow", parent, pos, new Vector2(w * 6f, h * 6f));
+        arrows.Add((RectTransform)go.transform);
         var img = go.AddComponent<Image>();
         img.sprite = sprite;
         img.color = borderColor;
