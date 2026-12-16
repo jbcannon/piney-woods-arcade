@@ -762,6 +762,8 @@ GameObject:
   - component: {fileID: 577671073}
   - component: {fileID: 577671072}
   - component: {fileID: 577671076}
+  - component: {fileID: 1577671077}
+  - component: {fileID: 1577671078}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2162,3 +2164,27 @@ SceneRoots:
   - {fileID: 471029922}
   - {fileID: 577671075}
   - {fileID: 1009602766}
+--- !u!114 &1577671077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577671071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dfa207922a1bd84fa1c1f1c2b7c461e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1577671078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577671071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc8923515cd54c63b3066bb8afa48ae2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

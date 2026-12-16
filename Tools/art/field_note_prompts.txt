@@ -1,0 +1,116 @@
+PINEY WOODS ARCADE - FIELD NOTE ART (Turtle Drift)
+Each block below is complete: paste ONE whole block into the image tool. One image per block.
+Save the result as the file name at the end of the block, put it in Tools/art/incoming/, and tell Claude.
+Claude shrinks it to game size (96 px wide), removes the magenta, cleans the palette and outline, and shows a preview before anything goes into the game.
+
+=====================================================================
+1. BARBOUR'S MAP TURTLE (female)   -> note_map_turtle.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject:
+A female Barbour's map turtle (Graptemys barbouri), three-quarter top/side view, swimming, facing right.
+- Olive-brown shell with a low row of 3 small, DULL, rounded black knobs along the midline, each leaning slightly backward (bumps, not spikes).
+- Thin yellow-to-cream lines and rings on the shell plates; scalloped (saw-tooth) rear edge of the shell.
+- Very large, broad head (the key feature of females) with a big light olive-yellow blotch behind each eye and a yellow bar on the chin.
+- Dark olive skin with thin yellow stripes on the neck and legs.
+
+=====================================================================
+2. SHOAL BASS   -> note_shoal_bass.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject:
+A shoal bass (Micropterus cataractae), side view, facing right.
+- Olive-green to bronze body, lighter belly.
+- 10-15 dark vertical blotches/bars along the side, with smaller dark "tiger stripe" marks above them.
+- Dark lines radiating back from the eye across the cheek.
+- Red eye. Large mouth, upper jaw reaching to below the eye.
+- A few gray river rocks along the bottom edge to suggest a rocky shoal.
+
+=====================================================================
+3. RARE FLINT RIVER MUSSELS (group)   -> note_mussels.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject:
+Three freshwater mussels half buried at an angle in a small strip of tan river sand along the bottom edge, the way live mussels sit. Each is a different species:
+- Shinyrayed pocketbook: oval, glossy yellow shell with thin bright green rays fanning out from the hinge bump at the top.
+- Oval pigtoe: smaller, rounded-oval, yellowish-brown to chestnut shell, plain.
+- Purple bankclimber: the largest, dark brown-black, thick and heavy, with a few heavy raised ridges on the rear slope of the shell; slightly open, showing a purple interior.
+The pocketbook and pigtoe are closed.
+
+=====================================================================
+4. MUSSEL FILTERING WATER   -> note_filter.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject:
+A single freshwater mussel seen from the side, standing upright and half buried in a strip of tan river sand at the bottom of the image.
+- The shell is an elongated oval, olive-brown with darker concentric growth rings, and it stays CLOSED like a clam, not open like a mouth.
+- Along the top edge of the shell, two short soft fleshy tubes (siphons) poke up out of the gap between the two shell halves, side by side, pale orange-tan with fringed tips.
+- Water flow shown with small pixel dots and curved streaks: murky specks with tiny green bits curving down INTO the left tube, and clean, clear light-blue streaks flowing UP and away OUT of the right tube.
+- Simple and readable at small size.
+
+=====================================================================
+5. MUSSEL LURE AND FISH   -> note_lure.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject, side view:
+- On the left, a freshwater mussel half buried in a strip of tan river sand at the bottom of the image, shell slightly parted along its top edge.
+- Out of that gap rises a fleshy lure made of the mussel's own soft tissue, shaped and colored much like a tiny minnow: slim silver-gray body, a dark eye spot, a little tail flap, but no other details, since it is a mimic and not a real fish.
+- On the right, a small olive-green bass with dark side blotches swims toward the lure, curious, mouth slightly open.
+- A few tiny pale-white dots (baby mussels) drift in the water between them.
+- Simple and readable at small size.
+
+=====================================================================
+6. BLUE HOLE (spring in the river)   -> note_blue_hole.png
+=====================================================================
+Make a single SIMPLE pixel-art illustration for a retro 16-bit style educational nature game. It will be shown very small, so keep it bold and uncluttered, like a game icon.
+Style:
+- Large image (about 1024 px wide), drawn as true pixel art with BIG chunky hard square pixels on a grid only about 64 pixels wide. No anti-aliasing, no blur, no smooth gradients, no fine texture.
+- Few shapes, big flat areas of color, only 3 shades per color. About 12-16 colors total.
+- Shown inside a circle; outside the circle use solid flat magenta (#FF00FF). 1-pixel dark outline around the circle.
+- Light from above.
+Subject, looking straight down into the water from above:
+- Outer ring: dark tea-brown blackwater river.
+- Inside that: a ring of pale gray limestone ledges (simple blocky shapes).
+- Center: a round spring opening glowing bright turquoise, getting deep blue in the very middle, with 2-3 simple white shimmer lines showing water welling up.
+- Two striped bass, LARGE and clearly readable, silvery-white with 3-4 bold dark stripes along each side, hovering over the turquoise.
+- No trees, no moss, no riverbank, no extra details.

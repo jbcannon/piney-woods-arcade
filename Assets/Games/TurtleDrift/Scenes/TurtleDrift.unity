@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 206343938}
   - component: {fileID: 206343937}
   - component: {fileID: 206343936}
+  - component: {fileID: 1206343939}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -189,12 +190,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -16898,8 +16899,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
+    width: 0.9985419
+    height: 0.99999994
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -16995,8 +16996,8 @@ MonoBehaviour:
   m_AssetsPPU: 18
   m_RefResolutionX: 320
   m_RefResolutionY: 180
-  m_CropFrame: 0
-  m_GridSnapping: 0
+  m_CropFrame: 4
+  m_GridSnapping: 2
   m_FilterMode: 0
   m_UpscaleRT: 0
   m_PixelSnapping: 0
@@ -22476,6 +22477,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1951167859}
   m_CullTransparentMesh: 1
+--- !u!114 &1987654321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230563340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a976270d9db80747bdac4c448c55042, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  swish: {fileID: 8300000, guid: 3d21868d12cd44d6ad3b94b601c9f17f, type: 3}
+  bubbles:
+  - {fileID: 8300000, guid: f165ecdcdc024000979ce4e1e23d2822, type: 3}
+  - {fileID: 8300000, guid: eb1e0be1bd3546ee822b0e1aedf20ed6, type: 3}
+  - {fileID: 8300000, guid: 4f6259c3e4fa4eedb3abf9a9a968b17a, type: 3}
+  fart: {fileID: 8300000, guid: 564228b5e374488d8d6d28b032f30db7, type: 3}
+  bonk: {fileID: 8300000, guid: 8df42ecb8d974303a9736dbcdc272970, type: 3}
+  death: {fileID: 8300000, guid: 4bc9ac41e98d479f97aa1e66ef60242e, type: 3}
+  swishVolume: 0.35
+  bubbleVolume: 0.4
+  fartVolume: 0.6
+  bonkVolume: 0.7
+  deathVolume: 0.8
+  bubbleChance: 0.35
+  pitchVariation: 0.08
 --- !u!1 &2065337373
 GameObject:
   m_ObjectHideFlags: 0
@@ -22748,33 +22776,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2109610598}
   m_CullTransparentMesh: 1
---- !u!114 &1987654321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 230563340}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a976270d9db80747bdac4c448c55042, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  swish: {fileID: 8300000, guid: 3d21868d12cd44d6ad3b94b601c9f17f, type: 3}
-  bubbles:
-  - {fileID: 8300000, guid: f165ecdcdc024000979ce4e1e23d2822, type: 3}
-  - {fileID: 8300000, guid: eb1e0be1bd3546ee822b0e1aedf20ed6, type: 3}
-  - {fileID: 8300000, guid: 4f6259c3e4fa4eedb3abf9a9a968b17a, type: 3}
-  fart: {fileID: 8300000, guid: 564228b5e374488d8d6d28b032f30db7, type: 3}
-  bonk: {fileID: 8300000, guid: 8df42ecb8d974303a9736dbcdc272970, type: 3}
-  death: {fileID: 8300000, guid: 4bc9ac41e98d479f97aa1e66ef60242e, type: 3}
-  swishVolume: 0.35
-  bubbleVolume: 0.4
-  fartVolume: 0.6
-  bonkVolume: 0.7
-  deathVolume: 0.8
-  bubbleChance: 0.35
-  pitchVariation: 0.08
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -22786,3 +22787,31 @@ SceneRoots:
   - {fileID: 206343935}
   - {fileID: 1783568533}
   - {fileID: 871967153}
+--- !u!114 &1206343939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206343934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c6ceeff5c174ad49e8f55cc127ef29d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  notes:
+  - title: "BARBOUR'S MAP TURTLE"
+    text: "Females grow more than twice as long as males. Their huge heads and jaws crush snails and mussels, shells and all."
+    image: {fileID: 21300000, guid: 4e550cd7e4d44187a36786045889e8c7, type: 3}
+  - title: "SHOAL BASS"
+    text: "Found only in the Apalachicola, Chattahoochee and Flint rivers. It lives in fast, rocky shoals, and the Flint is its stronghold."
+    image: {fileID: 21300000, guid: 4e9c311b4e5b474fa696de60778aef55, type: 3}
+  - title: "RARE MUSSELS"
+    text: "Flint River mussels include the endangered Gulf moccasinshell, oval pigtoe and shinyrayed pocketbook, and the threatened purple bankclimber."
+    image: {fileID: 21300000, guid: 52aa49c97dd344a29f56e2c748875578, type: 3}
+  - title: "BLUE HOLES"
+    text: "Blue holes are springs where cool, clear groundwater from the Floridan aquifer wells up into the river. On hot summer days, striped bass crowd into them to stay cool."
+    image: {fileID: 21300000, guid: 7ee69cd5f113492e8838314f303a7503, type: 3}
+  - title: "GONE FISHING"
+    text: "A mother mussel waves a fleshy lure that looks like a minnow. When a bass bites, it gets a mouthful of baby mussels. They cling to its gills for a few weeks, then drop off somewhere new."
+    image: {fileID: 21300000, guid: 44927e99dea547cca5ad077e7bf5798a, type: 3}
