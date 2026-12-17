@@ -15,7 +15,11 @@ public class SunriseManager : MonoBehaviour
     [Header("Transition")]
     public float fadeSpeed = 1f;         // how fast it crossfades
 
+    [Tooltip("Progress (0-1) where each phase starts. Phase 1 is short so the dark start doesn't drag.")]
+    public float[] phaseStarts = { 0f, 0.08f, 0.3f, 0.55f, 0.8f };
+
     private int currentPhase = 0;
+    public int CurrentPhase => currentPhase;   // 0 = predawn ... 4 = morning (BackgroundDoves reads it)
     private bool isFading = false;
 
     private void Awake()
@@ -53,16 +57,16 @@ public class SunriseManager : MonoBehaviour
         int bagLimit = HUDManager.Instance.bagLimit;
         int kills = HUDManager.Instance.GetKills();
 
-        // Progress is whichever is higher
+        // Progress is whichever is highest: time used, shells used, or doves bagged
         float shotProgress = totalShots > 0 ? (float)shotsFired / totalShots : 0f;
         float killProgress = bagLimit > 0 ? (float)kills / bagLimit : 0f;
-        float progress = Mathf.Max(shotProgress, killProgress);
+        float clockProgress = DoveHuntScoreManager.Instance != null ? DoveHuntScoreManager.Instance.GetClockProgress() : 0f;
+        float progress = Mathf.Max(clockProgress, Mathf.Max(shotProgress, killProgress));
 
-        // Which phase should we be showing?
-        // 0-0.2 = phase 1, 0.2-0.4 = phase 2, etc.
-        int targetPhase = Mathf.Min(
-            Mathf.FloorToInt(progress * phases.Length),
-            phases.Length - 1);
+        // Which phase should we be showing? The last start point we've passed.
+        int targetPhase = 0;
+        for (int i = 1; i < phaseStarts.Length && i < phases.Length; i++)
+            if (progress >= phaseStarts[i]) targetPhase = i;
 
         if (targetPhase > currentPhase && !isFading)
             StartCoroutine(FadeToNextPhase());

@@ -54,7 +54,8 @@ public class ShellCasing : MonoBehaviour
         float dist = Vector2.Distance(transform.position, player.transform.position);
         if (dist < pickupRadius)  // pickup radius — tune in Inspector later
         {
-            DoveHuntScoreManager.Instance?.RegisterShellPickup();
+            DoveHuntScoreManager.Instance?.RegisterShellPickup(transform.position);
+            DoveHuntAudio.Instance?.Pickup();
             Destroy(gameObject);
         }
     }

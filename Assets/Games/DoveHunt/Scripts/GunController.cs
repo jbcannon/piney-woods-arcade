@@ -59,6 +59,8 @@ public class GunController : MonoBehaviour
 
         if (!isReloading)
             AimAtMouse();   // only aim when not reloading
+        else
+            HoldReloadPose();   // keep the gun pointed down on whichever side we face
 
         HandleFiring();
     }
@@ -121,8 +123,25 @@ public class GunController : MonoBehaviour
         }
     }
 
+    // Gun points down and forward while reloading. Set every frame so turning
+    // around mid-reload keeps the gun on the correct side.
+    private void HoldReloadPose()
+    {
+        float reloadAngle = facingRight ? -45f : 180f + 45f;
+        transform.rotation = Quaternion.Euler(0f, 0f, reloadAngle);
+    }
+
     private void HandleFiring()
     {
+        // No shooting while the ready card is up, on the click that closes it, or after the round ends
+        if (DoveHuntReadyCard.Showing || DoveHuntReadyCard.StartedThisFrame) return;
+        if (GameOverManager.Instance != null && GameOverManager.Instance.IsOver) return;
+
+        // Click (not on a UI button) or Space
+        bool overUI = UnityEngine.EventSystems.EventSystem.current != null &&
+                      UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+        bool shootPressed = (Input.GetMouseButtonDown(0) && !overUI) || Input.GetKeyDown(KeyCode.Space);
+
         // Manual reload with R key
         if (Input.GetKeyDown(KeyCode.R) && !isReloading &&
             HUDManager.Instance.GetShellsInChamber() < 3)
@@ -131,7 +150,11 @@ public class GunController : MonoBehaviour
             return;
         }
         
-        if (isReloading) return;
+        if (isReloading)
+        {
+            if (shootPressed) DoveHuntAudio.Instance?.Empty();   // dry click mid-reload
+            return;
+        }
 
         if (HUDManager.Instance != null && HUDManager.Instance.GetShellsInChamber() <= 0)
         {
@@ -139,7 +162,7 @@ public class GunController : MonoBehaviour
             return;
         }
 
-        if (Input.GetMouseButtonDown(0) && Time.time >= nextFireTime)
+        if (shootPressed && Time.time >= nextFireTime)
         {
             if (HUDManager.Instance != null && !HUDManager.Instance.TryShoot())
                 return;
@@ -154,6 +177,7 @@ public class GunController : MonoBehaviour
         isReloading = true;
         int shellsNeeded = HUDManager.Instance.chamberSize - HUDManager.Instance.GetShellsInChamber();
         float delay = shellsNeeded * manualReloadTimePerShell;
+        DoveHuntAudio.Instance?.Reload(shellsNeeded, manualReloadTimePerShell);
         // Point gun down while reloading
         float reloadAngle = facingRight ? -45f : 180f + 45f;
         transform.rotation = Quaternion.Euler(0f, 0f, reloadAngle);
@@ -168,6 +192,7 @@ public class GunController : MonoBehaviour
         isReloading = true;
         int shellsNeeded = HUDManager.Instance.chamberSize - HUDManager.Instance.GetShellsInChamber();
         float delay = shellsNeeded * autoReloadTimePerShell;
+        DoveHuntAudio.Instance?.Reload(shellsNeeded, autoReloadTimePerShell);
 
         // Point gun down while reloading
         float reloadAngle = facingRight ? -45f : 180f + 45f;
@@ -208,8 +233,54 @@ public class GunController : MonoBehaviour
         // Eject a shell casing
         EjectShell();
 
-        // Trigger muzzle flash
+        DoveHuntAudio.Instance?.Shot();
+        if (HUDManager.Instance != null && HUDManager.Instance.GetShellsInChamber() > 0)
+            DoveHuntAudio.Instance?.PumpAfterShot();     // rack the next shell (not after the last one)
+
+        // Trigger muzzle flash (old particles, plus the pixel flash that actually reads)
         if (muzzleFlash != null) muzzleFlash.Play();
+        StartCoroutine(PixelFlash(baseAngle));
+        MuzzleSmoke.Spawn(muzzlePoint.position, fireDir);
+        DoveController.FlareFromShot(muzzlePoint.position, fireDir);   // nearby birds dodge
+    }
+
+    // 7x5 pixel burst at the barrel tip, two frames, gone in about 0.08 s
+    private static readonly System.Collections.Generic.Dictionary<char, Color32> FlashColors =
+        new System.Collections.Generic.Dictionary<char, Color32>
+        {
+            { 'W', new Color32(255, 250, 225, 255) },
+            { 'y', new Color32(255, 205, 70, 255) },
+            { 'o', new Color32(240, 130, 40, 255) },
+        };
+    private static readonly string[] FlashBig =
+    {
+        "..o.o..",
+        ".oyWyo.",
+        "yWWWWWy",
+        ".oyWyo.",
+        "..o.o..",
+    };
+    private static readonly string[] FlashSmall =
+    {
+        ".......",
+        "..o.o..",
+        ".yWWy..",
+        "..o.o..",
+        ".......",
+    };
+
+    private System.Collections.IEnumerator PixelFlash(float angle)
+    {
+        GameObject g = new GameObject("PixelFlash");
+        g.transform.SetParent(muzzlePoint, false);
+        g.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        SpriteRenderer r = g.AddComponent<SpriteRenderer>();
+        r.sortingOrder = 11;
+        r.sprite = DoveHuntPixels.Make("flashBig", FlashBig, FlashColors, new Vector2(0.05f, 0.5f));
+        yield return new WaitForSeconds(0.05f);
+        r.sprite = DoveHuntPixels.Make("flashSmall", FlashSmall, FlashColors, new Vector2(0.05f, 0.5f));
+        yield return new WaitForSeconds(0.04f);
+        Destroy(g);
     }
 
     private void EjectShell()

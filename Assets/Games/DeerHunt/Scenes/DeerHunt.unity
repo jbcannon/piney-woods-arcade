@@ -150,15 +150,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   backgroundA: {fileID: 1350576683}
   backgroundB: {fileID: 1319146846}
-  spriteNight: {fileID: 3565912861589298917, guid: 79946b2dd89ca894ea69bd50d2aea175, type: 3}
-  spriteDawn: {fileID: -8548873005480949614, guid: f85dc7c83e3183d4793f4038858d6bb5, type: 3}
-  spriteMidday: {fileID: -9177765131852563725, guid: 272350cf13710b14ca34f0984f7c1e93, type: 3}
-  spriteDusk: {fileID: 3729616900626995476, guid: e4a4e0cc147c3da44bdc64e1503ddbea, type: 3}
+  spriteNight: {fileID: 21300000, guid: dcd74b0bcd704950b4b829d3531344aa, type: 3}
+  spriteDawn: {fileID: 21300000, guid: ef7bb3cbc7cb47248c94a553ea463a04, type: 3}
+  spriteMidday: {fileID: 21300000, guid: 1bf8944a317249ee91d01c1f4890c1fe, type: 3}
+  spriteDusk: {fileID: 21300000, guid: 2a7a962e60a847c5ab9841ce89681d6b, type: 3}
   preNightDuration: 3
-  dawnDuration: 6
-  middayDuration: 4
-  duskDuration: 6
-  transitionDuration: 1
+  dawnDuration: 60
+  middayDuration: 40
+  duskDuration: 60
+  transitionDuration: 4
   onNightfall:
     m_PersistentCalls:
       m_Calls: []
@@ -846,8 +846,8 @@ Transform:
   m_GameObject: {fileID: 1319146845}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.15, y: 0.99, z: -0.0791425}
-  m_LocalScale: {x: 1.7700001, y: 1.7700001, z: 1.7700001}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -885,8 +885,9 @@ MonoBehaviour:
   scopeRoot: {fileID: 1757166146}
   vignetteGroup: {fileID: 1729915091}
   reticleGroup: {fileID: 1292510715}
+  hudFont: {fileID: 11400000, guid: e0f513def301aca40aef383df56553e8, type: 2}
   normalFOV: 5
-  scopedFOV: 2
+  scopedFOV: 0.9
   zoomSpeed: 8
   mouseSensitivity: 150
   swayAmount: 80
@@ -995,8 +996,8 @@ Transform:
   m_GameObject: {fileID: 1350576682}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.15, y: 0.99, z: -0.0791425}
-  m_LocalScale: {x: 1.7700001, y: 1.7700001, z: 1.7700001}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}

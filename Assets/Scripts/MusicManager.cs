@@ -84,6 +84,17 @@ public class MusicManager : MonoBehaviour
         }
     }
 
+    public bool IsMuted => muted;
+
+    // Stops the current track, for a scene that plays its own music (Dove Hunt's is timed to its clock).
+    // The next scene that has a track in the list fades it back in.
+    public void StopMusic()
+    {
+        source.Stop();
+        source.clip = null;
+        fading = false;
+    }
+
     // Short jingle over the music (music dips while it plays)
     public void PlaySting(AudioClip clip, float stingVolume = 0.8f)
     {

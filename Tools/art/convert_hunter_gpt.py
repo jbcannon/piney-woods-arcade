@@ -78,11 +78,50 @@ def prep(img):
     return out
 
 
+# Outline added around each piece after shrinking:
+#   "ink"  = 1px of OUTLINE (#252030) all around. The AI art already has its own dark
+#            edge, so this doubled it: too thick and darker than the rest of the scene.
+#   "sel"  = selective outline: each edge pixel is a darker shade of the color it touches.
+#   "none" = no extra outline, only the AI's own edge.
+OUTLINE_MODE = "none"   # Jeff picked "none" (option C)
+SEL_DARK = 0.5          # "sel": edge color = touching color x this, snapped to the palette
+
+
+def finish(pad):
+    """Add the outline (per OUTLINE_MODE) to a piece that has 1px of empty padding."""
+    if OUTLINE_MODE == "ink":
+        return add_outline(pad, OUTLINE)
+    if OUTLINE_MODE == "none":
+        return pad
+    from pixelize import load_palette, nearest
+    a = np.asarray(pad).astype(float)
+    solid = a[..., 3] > 0
+    h, w = solid.shape
+    out = a.copy()
+    pal = load_palette(RAMPS)
+    edge, cols = [], []
+    for y in range(h):
+        for x in range(w):
+            if solid[y, x]:
+                continue
+            nb = [a[y + dy, x + dx, :3] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                  if 0 <= y + dy < h and 0 <= x + dx < w and solid[y + dy, x + dx]]
+            if nb:
+                edge.append((y, x))
+                cols.append(np.mean(nb, axis=0) * SEL_DARK)
+    if edge:
+        idx = nearest(np.array(cols), pal)
+        for (y, x), k in zip(edge, idx):
+            out[y, x, :3] = pal[k]
+            out[y, x, 3] = 255
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
+
+
 def shrink(img, width=None, height=None):
     im = pixelize(prep(img), width=width, height=height, ramps=RAMPS, max_colors=MAX_COLORS)
     pad = Image.new("RGBA", (im.width + 2, im.height + 2), (0, 0, 0, 0))
     pad.alpha_composite(im, (1, 1))
-    return add_outline(pad, OUTLINE)
+    return finish(pad)
 
 
 def build():
@@ -118,8 +157,8 @@ def remove_far_arm(img):
     for x in range(x0, x1):
         if tuple(a[5, x, :3]) in FAR_ARM_ROW5_GREEN:
             a[5, x, 3] = 0
-    # close the gun's bottom edge where the sleeve was
-    for x in range(x0, x1):
+    # close the gun's bottom edge where the sleeve was (only when using the ink outline)
+    for x in (range(x0, x1) if OUTLINE_MODE == "ink" else ()):
         for y in range(a.shape[0] - 1, -1, -1):
             if a[y, x, 3]:
                 if tuple(a[y, x, :3]) != OUTLINE and y + 1 < a.shape[0]:

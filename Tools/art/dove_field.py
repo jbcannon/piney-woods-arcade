@@ -262,7 +262,7 @@ def raise_horizon(bg, n=RAISE, seed=2):
 # ---------------------------------------------------------- far power line + foreground
 LINE_POLES = [(18, 117), (92, 118), (166, 116), (240, 118), (314, 117)]   # base x, y on screen
 LINE_POLE_H = 18
-LINE_HAZE = 0.5
+LINE_HAZE = 0.2   # was 0.5; lower so the wire reads over the far woods
 LINE_SAG = 3
 TINY = {k: hex_to_rgb(v) for k, v in {"M": "#6a4a5e", "h": "#a56a6a"}.items()}
 TINY_DOVES = {                       # at this distance a dove is 3x2 px
@@ -387,8 +387,84 @@ def foreground():
     return out
 
 
+def painted_mask(c, thresh=38):
+    """True where the background is painted flower (not sky): above the field, any pixel that
+    differs a lot from its row's sky color (median of the right side, which has no tall flowers)."""
+    a = np.asarray(c, dtype=float)[..., :3]
+    sky = np.median(a[:, 140:], axis=1, keepdims=True)
+    lum = lambda v: v @ np.array([0.3, 0.59, 0.11])
+    m = (np.sqrt(((a - sky) ** 2).sum(-1)) > thresh) & (lum(a) < lum(sky) * 0.8 - 4)   # clearly darker than sky: not the pale cloud bumps
+    m[FIELD_TOP - 4:] = False
+    m[:, 120:] = False                                  # tall painted flowers are only at the far left
+    return m
+
+
+def field_top(c):
+    """Per column: the first row (below the sky) where the yellow/orange field starts."""
+    a = np.asarray(c, dtype=int)
+    top = np.full(W, FIELD_TOP - 4)
+    for x in range(W):
+        rows = np.nonzero(a[100:FIELD_TOP + 4, x, 2] < 70)[0]   # field is low in blue
+        if len(rows):
+            top[x] = 100 + rows[0]
+    return top
+
+
+SOIL_TOP = 135        # plain soil starts here, just under the painted flower band
+
+
+PLOW_TOP = 118       # furrows start right at the tree line (the painted flower band is replaced)
+PLOW_HAZE = 0.35     # the farthest furrows fade this much toward the horizon color
+
+
+def plow(c, seed=6, top=SOIL_TOP, horizon=None):
+    """Repaint the soil as a plowed field: furrows running across, spaced wider toward the
+    bottom (perspective), lit ridge on top, shadow below, a few clods. Uses each phase's own
+    soil color so the sunrise still lights it. Skips the painted flower stalks at the left."""
+    rng = np.random.default_rng(seed)
+    a = np.asarray(c).copy()
+    soil = np.median(a[165:, 150:, :3].reshape(-1, 3), axis=0)
+    region = a[top:, :, :3].astype(float)
+    keep = np.zeros(region.shape[:2], bool)
+    row = np.median(region[:, 150:], axis=1, keepdims=True)                 # band color of each row
+    keep[:, :75] = ((np.sqrt(((region[:, :75] - soil) ** 2).sum(-1)) > 55)  # painted flower stalks/leaves:
+                    & (np.sqrt(((region[:, :75] - row) ** 2).sum(-1)) > 55)) # not soil, not the row's band
+    shade = np.ones((H - top, W))
+    y, gap = 0.0, 1.0 if top < SOIL_TOP else 2.0
+    while y < H - top:
+        r = int(y)
+        wave = (np.sin(np.arange(W) / rng.uniform(20, 40) + rng.uniform(0, 6)) * gap * 0.15).round().astype(int)
+        for x in range(W):
+            rr = r + wave[x]
+            if 0 <= rr < shade.shape[0]:
+                shade[rr, x] = 1.18                              # lit ridge
+            if 0 <= rr + 1 < shade.shape[0] and gap > 3:
+                shade[rr + 1, x] = 1.08
+            if 0 <= rr - 1 < shade.shape[0]:
+                shade[rr - 1, x] = 0.72                          # furrow shadow just above the ridge
+        y += gap
+        gap *= 1.16
+    shade *= 1 + rng.normal(0, 0.03, shade.shape)               # slight grain
+    clods = rng.random(shade.shape) < 0.012
+    shade[clods] *= 0.8
+    new = soil * shade[..., None]
+    if horizon is not None:                                     # far furrows fade into the distance
+        f = np.clip(1 - np.arange(H - top) / 22, 0, 1)[:, None, None] * PLOW_HAZE
+        new = new * (1 - f) + np.array(horizon, float) * f
+    new = new.clip(0, 255)
+    region[~keep] = new[~keep]
+    a[top:, :, :3] = region.round().astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
+def hide(layer, mask):
+    a = np.asarray(layer).copy()
+    a[mask, 3] = 0
+    return Image.fromarray(a, "RGBA")
+
+
 def compose_simple(bg, hunter_fn=None, tint=(1, 1, 1), wire_doves=(), flyers=(), line=None, fg=None,
-                   extras=None):
+                   extras=None, pines=None):
     """Jeff's pick: the original background (3 painted sunflowers), raised horizon,
     a far power line with tiny doves, the hunter, and a foreground sunflower cluster.
     wire_doves: (name, span index, x). flyers: (name, x, y)."""
@@ -396,6 +472,17 @@ def compose_simple(bg, hunter_fn=None, tint=(1, 1, 1), wire_doves=(), flyers=(),
     c = Image.new("RGBA", (W, H), bg.getpixel((5, 2)))
     c.alpha_composite(bg, (-1, H - bg.height))          # skip the original's light first column
     horizon = c.getpixel((W // 2, 90))[:3]
+    c = plow(c, top=PLOW_TOP, horizon=horizon)
+    flower = painted_mask(c)
+    ftop = field_top(c)
+    below = np.arange(H)[:, None] >= ftop[None, :]       # True on and below the field edge
+
+    for layer, haze in (pines or []):                   # far longleaf woods (dove_pines.woods()), back to front
+        cut = np.asarray(layer).copy()
+        cut[below, 3] = 0                               # bases hidden in the field band
+        p = np.asarray(tinted(hide(Image.fromarray(cut, "RGBA"), flower), tint), dtype=float)
+        p[..., :3] = p[..., :3] * (1 - haze) + np.array(horizon) * haze
+        c.alpha_composite(Image.fromarray(p.clip(0, 255).astype(np.uint8), "RGBA"))
 
     poles, spans = line or power_line()
     deep = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -404,12 +491,19 @@ def compose_simple(bg, hunter_fn=None, tint=(1, 1, 1), wire_doves=(), flyers=(),
             deep.putpixel((x, round(span_y(span, x))), (*WIRE, 255))
     for img, x0, y0 in poles:
         deep.alpha_composite(img, (x0, y0))
+        a = np.asarray(deep).copy()                     # extend the bottom row down to the field
+        base = y0 + img.height - 1
+        cols = [x0 + i for i in range(img.width) if img.getpixel((i, img.height - 1))[3]]
+        for x in cols:
+            if 0 <= x < W:
+                a[base:ftop[x] + 1, x] = a[base, x]
+        deep = Image.fromarray(a, "RGBA")
     for name, si, x in wire_doves:
         deep.alpha_composite(tiny_dove(name), (x - 1, round(span_y(spans[si], x)) - 2))
     for name, x, y in flyers:
         deep.alpha_composite(tiny_dove(name), (round(x), round(y)))
     # fade the whole power line toward the sky color (far away), then light it
-    d = np.asarray(tinted(deep, tint), dtype=float)
+    d = np.asarray(tinted(hide(deep, flower), tint), dtype=float)   # behind the painted sunflowers
     d[..., :3] = d[..., :3] * (1 - LINE_HAZE) + np.array(horizon) * LINE_HAZE
     c.alpha_composite(Image.fromarray(d.clip(0, 255).astype(np.uint8), "RGBA"))
 
@@ -424,7 +518,7 @@ def compose_simple(bg, hunter_fn=None, tint=(1, 1, 1), wire_doves=(), flyers=(),
     for img, x, yb in dead:
         mid.alpha_composite(img, (x - img.width // 2, yb - img.height))
     # these stand behind the 3 painted sunflowers: hide them wherever a painted flower is
-    mid = behind_painted(mid)
+    mid = hide(mid, flower)
     m = np.asarray(tinted(mid, tint), dtype=float)
     m[..., :3] = m[..., :3] * (1 - BG_DEAD_HAZE) + np.array(horizon) * BG_DEAD_HAZE
     c.alpha_composite(Image.fromarray(m.clip(0, 255).astype(np.uint8), "RGBA"))

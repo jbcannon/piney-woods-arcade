@@ -1,0 +1,124 @@
+PINEY WOODS ARCADE - FIELD NOTE ART (Dove Hunt)
+Each block below is complete: paste ONE whole block into the image tool (Grok or ChatGPT). One image per block.
+Save the result as the file name at the end of the block title, put it in Tools/art/incoming/, and tell Claude.
+Claude shrinks it to game size (96 px wide), removes the magenta, cleans the palette and outline, and shows a preview before anything goes into the game.
+
+=====================================================================
+1. DOVE OR PIGEON?   -> note_dove_pigeon_raw.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject, side view, a little bit funny:
+- A straight dark power line running across the image.
+- On the left, two mourning doves perched side by side, facing right: slim, small round heads, long pointed tails, small black spot below the eye, black spots on the wings.
+- The male (front) has a blue-gray crown and a soft rosy-pink chest. The female (behind him) is plainer, tan-brown all over.
+- On the right, a big FAT city pigeon (rock pigeon): round and chunky, gray body, iridescent green-purple neck, two black wing bars, short square tail. It is scooting along the wire toward the doves and bumping into the male, who leans away looking annoyed. The wire sags under the pigeon.
+
+=====================================================================
+2. SIX FAMILIES PER YEAR   -> note_dove_nest_raw.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject, side view:
+- A short pine branch with a few clusters of long pine needles running across the image.
+- On the branch, a flimsy, loose nest of thin twigs (mourning dove nests are famously thin and messy, you can almost see through them).
+- Two small plain white eggs in the nest.
+- A mourning dove (tan-brown, small round head, long pointed tail, black wing spots, black spot below the eye) perched on the branch right beside the nest, looking at the eggs.
+
+=====================================================================
+3. HUNTERS HELP SCIENCE   -> note_dove_band_raw.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+Style:
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions. Rich detail in markings and shading is good.
+Subject, side view:
+- A biologist's hand gently holding a live mourning dove in the standard bird-bander's grip (bird's back against the palm, legs held lightly between two fingers).
+- The dove is calm: tan-brown, small round head, black spot below the eye, black wing spots, long pointed tail.
+- On one pinkish-red leg, a shiny silver aluminum band, drawn large enough to read clearly.
+- Behind the hand, a small open field notebook with a pencil (lines only, no readable text).
+
+=====================================================================
+4. THREE SHELLS   -> note_three_shells_raw.png
+=====================================================================
+Make a single SIMPLE pixel-art illustration for a retro 16-bit style educational nature game. It will be shown small, so keep it bold and uncluttered, like a game icon.
+Style:
+- Large image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow, nothing else in the background.
+- 1-pixel dark outline around the subject (very dark brown or dark navy, not pure black).
+- Limited palette, about 16 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left.
+Subject, side view:
+- Three red shotgun shells with brass bases, standing upright in a neat row on a short weathered wooden plank.
+- Above them, a small V of four ducks flying, drawn as simple dark silhouettes, to hint at the 1930s duck shortage that started the three-shell rule.
+
+=====================================================================
+5. DOVE SEASON   -> note_dove_season_raw.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game. It will be shown small (about 100 pixels wide), so the animals must be BIG and the picture uncluttered.
+Style:
+- Large image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF) where the sky would be. No frame, no border, no text, no sky, no distant trees or hills.
+- Only a short strip of ground along the bottom edge, plus the few props listed below.
+- 1-pixel dark outline around every animal and prop (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions.
+Subject, side view, early September morning:
+- On the left, a hunter in tan and olive clothes (no orange) sitting on an upturned white bucket, shotgun held pointed safely up at the sky, looking up. The hunter fills about half the image height.
+- Behind and right of the hunter, three tall sunflowers with drooping heads, each a different height.
+- In the upper right, two mourning doves (slim, tan-brown, small round head, long POINTED tail, black spots on the wings, small black spot below the eye; NOT a gray pigeon) flying in, wings spread, large enough to read clearly.
+
+=====================================================================
+6. LIFE ON THE EDGE   -> note_field_edge_raw.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game. It will be shown small (about 100 pixels wide), so the animals must be BIG and the picture uncluttered.
+Style:
+- Large image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF) where the sky would be. No frame, no border, no text, no sky, no distant trees or hills.
+- Only a short strip of ground along the bottom edge, plus the few props listed below.
+- 1-pixel dark outline around every animal and prop (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left: a highlight shade and a shadow shade for each color.
+- Scientifically accurate field-guide look: correct shape, markings and proportions.
+Subject, side view, the weedy edge between a field and the woods, with the animals filling most of the image:
+- Along the bottom, a strip of soil with a weedy fringe: a few tall grass stems, one ragweed stalk, two small yellow and purple wildflowers.
+- On the left, one tall straight longleaf pine trunk (orange-brown plated bark) rising out of the top of the image, wiregrass at its foot.
+- Left to right along the ground, each animal LARGE (at least a third of the image height): a mourning dove (slim, tan-brown, small round head, long POINTED tail, black spots on the wings, small black spot below the eye; NOT a gray pigeon), pecking at seeds on the ground; two adult northern bobwhite quail (plump, rusty-brown with scaly white-edged flanks, bold white face stripe and white throat on the male); a cottontail rabbit sitting up, white tail showing.
+- A fat bumblebee on one of the wildflowers, drawn large enough to see its yellow and black stripes.
+
+=====================================================================
+7. FIRE AND SEED   -> note_fire_raw.png
+=====================================================================
+Make a single pixel-art illustration for a retro 16-bit style educational nature game. It will be shown small (about 100 pixels wide), so keep it bold and uncluttered.
+Style:
+- Large image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF) where the sky would be. No frame, no border, no text, no sky, no trees, no hills.
+- Only a strip of ground along the bottom, plus what is listed below.
+- 1-pixel dark outline around every shape (very dark brown or dark navy, not pure black).
+- Limited palette, about 16-24 colors. Earthy, slightly muted natural colors, like a Super Nintendo nature game.
+- Light from the upper left, plus orange glow from the flames.
+Subject, side view, close up on a gentle prescribed burn moving from right to left:
+- Right half: knee-high golden wiregrass with a line of small, low orange-and-yellow flames creeping through it, and a few soft gray smoke puffs rising.
+- In the middle, right at the fire line, a young longleaf pine in its "grass stage": no trunk, just a big round fountain-shaped tuft of long bright green needles growing straight out of the ground, with a white bud in the center. The flames pass around it and it is unharmed.
+- Left half: freshly burned ground, black and gray ash with patches of bare tan soil and scattered small seeds.
+- No animals and no people. The fire is the subject: make the flames and the grass-stage pine LARGE.

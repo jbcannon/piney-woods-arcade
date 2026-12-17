@@ -1,0 +1,228 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using DC = DeerController.DeerClass;
+
+// Field survey: while scoped on a deer, press E to log what you think it is.
+//   Step 1: DOE / FAWN  or  BUCK
+//   Step 2: the classes in that group
+// Move the mouse left/right (or A/D, arrows) to highlight, click or Enter to pick, E or Esc to cancel.
+// Aim freezes while the menu is open. It doesn't say if you were right; the
+// end-of-sit survey sheet (Phase 6) reads Entries for that.
+public class SurveyLog : MonoBehaviour
+{
+    [Header("References")]
+    public ScopeController scope;
+    public TMP_FontAsset font;
+
+    [Header("Feel")]
+    public float pickRadius = 0.5f;        // world units around the reticle to find a deer
+    public float mouseStep = 2.5f;         // mouse movement needed to move one option
+
+    public struct Entry { public DC actual; public DC guess; public bool Correct => actual == guess; }
+    public readonly List<Entry> Entries = new List<Entry>();
+
+    static readonly string[] GroupNames = { "DOE / FAWN", "BUCK" };
+    static readonly DC[][] Groups =
+    {
+        new[] { DC.Fawn, DC.Doe, DC.BigDoe },
+        new[] { DC.ButtonBuck, DC.Spike, DC.OkBuck, DC.MonsterBuck },
+    };
+
+    DeerController target;
+    int step = -1;                         // -1 closed, 0 group, 1 class
+    int group, index;
+    float mouseAccum;
+
+    RectTransform menu;
+    TextMeshProUGUI title, message;
+    readonly List<Image> boxes = new List<Image>();
+    readonly List<TextMeshProUGUI> labels = new List<TextMeshProUGUI>();
+    float messageTimer;
+
+    void Start() => BuildUI();
+
+    void Update()
+    {
+        UpdateMessage();
+        if (scope == null) return;
+
+        if (step < 0)
+        {
+            if (scope.IsScoped && Input.GetKeyDown(KeyCode.E)) TryOpen();
+            return;
+        }
+
+        // close if the scope came down or the deer is gone
+        if (!scope.IsScoped || target == null) { Close(); return; }
+        if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Escape)) { Close(); return; }
+
+        int count = step == 0 ? GroupNames.Length : Groups[group].Length;
+
+        // move highlight
+        int move = 0;
+        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) move = -1;
+        if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) move = 1;
+        mouseAccum += Input.GetAxis("Mouse X");
+        if (mouseAccum > mouseStep) { move = 1; mouseAccum = 0f; }
+        if (mouseAccum < -mouseStep) { move = -1; mouseAccum = 0f; }
+        if (move != 0)
+        {
+            index = Mathf.Clamp(index + move, 0, count - 1);
+            Refresh();
+        }
+
+        // pick
+        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+        {
+            if (step == 0)
+            {
+                group = index;
+                step = 1;
+                index = 0;
+                Refresh();
+            }
+            else
+            {
+                DC guess = Groups[group][index];
+                Entries.Add(new Entry { actual = target.deerClass, guess = guess });
+                target.surveyed = true;
+                Show("LOGGED: " + Name(guess));
+                Close();
+            }
+        }
+    }
+
+    void TryOpen()
+    {
+        target = DeerUnderReticle();
+        if (target == null) { Show("NO DEER"); return; }
+        if (target.surveyed) { Show("ALREADY LOGGED"); target = null; return; }
+
+        step = 0;
+        index = 0;
+        mouseAccum = 0f;
+        scope.aimLocked = true;
+        menu.gameObject.SetActive(true);
+        Refresh();
+    }
+
+    void Close()
+    {
+        step = -1;
+        target = null;
+        scope.aimLocked = false;
+        menu.gameObject.SetActive(false);
+    }
+
+    DeerController DeerUnderReticle()
+    {
+        DeerController best = null;
+        float bestDist = float.MaxValue;
+        Vector2 p = scope.ScopeWorldPoint;
+        foreach (var col in Physics2D.OverlapCircleAll(p, pickRadius))
+        {
+            var dc = col.GetComponent<DeerController>();
+            if (dc == null) continue;
+            float d = ((Vector2)col.bounds.center - p).sqrMagnitude;
+            if (d < bestDist) { bestDist = d; best = dc; }
+        }
+        return best;
+    }
+
+    static string Name(DC c) => c switch
+    {
+        DC.Fawn => "FAWN",
+        DC.Doe => "DOE",
+        DC.BigDoe => "BIG DOE",
+        DC.ButtonBuck => "BUTTON BUCK",
+        DC.Spike => "SPIKE",
+        DC.OkBuck => "OK BUCK",
+        DC.MonsterBuck => "MONSTER",
+        _ => c.ToString()
+    };
+
+    // ---------- UI ----------
+
+    void Refresh()
+    {
+        int count = step == 0 ? GroupNames.Length : Groups[group].Length;
+        title.text = step == 0 ? "LOG THIS DEER" : GroupNames[group];
+        float width = 230f, gap = 16f;
+        float start = -(count - 1) * (width + gap) / 2f;
+        for (int i = 0; i < boxes.Count; i++)
+        {
+            bool on = i < count;
+            boxes[i].gameObject.SetActive(on);
+            if (!on) continue;
+            labels[i].text = step == 0 ? GroupNames[i] : Name(Groups[group][i]);
+            ((RectTransform)boxes[i].transform).anchoredPosition = new Vector2(start + i * (width + gap), -40f);
+            bool sel = i == index;
+            boxes[i].color = sel ? new Color32(0xd9, 0x52, 0x0c, 0xf0) : new Color32(0x25, 0x20, 0x30, 0xd0);
+            labels[i].color = sel ? Color.white : new Color32(0xc2, 0xbc, 0xb6, 0xff);
+        }
+    }
+
+    void Show(string text)
+    {
+        message.text = text;
+        messageTimer = 1.5f;
+    }
+
+    void UpdateMessage()
+    {
+        messageTimer -= Time.deltaTime;
+        message.alpha = Mathf.Clamp01(messageTimer / 0.4f);
+    }
+
+    void BuildUI()
+    {
+        var canvasGO = new GameObject("SurveyCanvas");
+        canvasGO.transform.SetParent(transform, false);
+        var canvas = canvasGO.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 60;
+        var scaler = canvasGO.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        // menu sits below the reticle so the deer stays visible
+        menu = NewRect("Menu", canvasGO.transform, new Vector2(1000f, 140f));
+        menu.anchoredPosition = new Vector2(0f, -300f);
+        title = NewText("Title", menu, new Vector2(0f, 30f), new Vector2(900f, 40f), 22f);
+        for (int i = 0; i < 4; i++)
+        {
+            var box = NewRect("Option" + i, menu, new Vector2(230f, 56f));
+            boxes.Add(box.gameObject.AddComponent<Image>());
+            labels.Add(NewText("Label", box, Vector2.zero, new Vector2(220f, 50f), 16f));
+        }
+        menu.gameObject.SetActive(false);
+
+        message = NewText("Message", canvasGO.transform, new Vector2(0f, -220f), new Vector2(900f, 40f), 22f);
+        message.color = new Color32(0xf3, 0xd4, 0x7a, 0xff);
+        message.alpha = 0f;
+    }
+
+    RectTransform NewRect(string name, Transform parent, Vector2 size)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        var rt = (RectTransform)go.transform;
+        rt.sizeDelta = size;
+        return rt;
+    }
+
+    TextMeshProUGUI NewText(string name, Transform parent, Vector2 pos, Vector2 size, float fontSize)
+    {
+        var rt = NewRect(name, parent, size);
+        rt.anchoredPosition = pos;
+        var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+        if (font != null) t.font = font;
+        t.fontSize = fontSize;
+        t.alignment = TextAlignmentOptions.Center;
+        t.color = Color.white;
+        return t;
+    }
+}

@@ -4,6 +4,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 5f;
+    public float runSpeed = 4.5f;      // while Shift is held
 
     [Header("World Bounds")]
     public float leftBound = -8f;
@@ -21,7 +22,8 @@ public class PlayerController : MonoBehaviour
 
         // Move
         Vector2 vel = rb.linearVelocity;
-        vel.x = input * moveSpeed;
+        bool running = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        vel.x = input * (running ? runSpeed : moveSpeed);
         rb.linearVelocity = vel;
 
 

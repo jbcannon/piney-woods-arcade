@@ -80,3 +80,45 @@ if __name__ == "__main__":
         path = OUT / f"dove_bg_{n}.png"
         img.save(path)
         print(f"Saved {path}  {img.size}")
+
+
+# ---------------------------------------------------------- Jeff's final look (Dec 2026)
+# Original painting colors (no palette snap, no dither), sky split into flat bands,
+# predawn brightened so the woods and field read.
+
+SKY_BANDS = 7
+PREDAWN_LIFT = (0.7, 1.15)      # gamma, gain on the predawn painting
+PREDAWN_TINT_GAIN = 1.25        # and its sprite tint, so sprites match the brighter scene
+
+
+def band_sky(img, n=SKY_BANDS):
+    """Split the sky gradient into n flat bands. Bands are equal color steps (not equal
+    heights), so they're thinner where the color changes fast. Only sky pixels change."""
+    a = np.asarray(img).astype(float)
+    rgb = a[..., :3]
+    med = np.median(rgb[:, 150:], axis=1)                     # sky color per row
+    std = rgb[:, 150:].std(axis=1).mean(1)
+    k = 20 + int(np.argmax(std[20:] > 6))                     # first row that isn't plain sky
+    d = np.r_[0, np.cumsum(np.sqrt((np.diff(med[:k], axis=0) ** 2).sum(1)))]
+    idx = np.minimum((d / (d[-1] + 1e-6) * n).astype(int), n - 1)
+    cols = np.array([med[:k][idx == i].mean(0) if (idx == i).any() else med[0] for i in range(n)])
+    near = np.sqrt(((rgb[:k] - med[:k, None]) ** 2).sum(-1)) < 20
+    a[:k, ..., :3] = np.where(near[..., None], cols[idx][:, None, :], rgb[:k])
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
+def lift(img, gamma=PREDAWN_LIFT[0], gain=PREDAWN_LIFT[1]):
+    a = np.asarray(img).astype(float)
+    a[..., :3] = (255 * (a[..., :3] / 255) ** gamma * gain).clip(0, 255)
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
+def build_final():
+    """The 5 backgrounds as Jeff picked them, before dove_field adds woods/plowing/power line."""
+    out = []
+    for i, n in enumerate(NAMES):
+        img = Image.open(DH / f"{n}.png").convert("RGB").resize(SIZE, Image.Resampling.BOX).convert("RGBA")
+        if i == 0:
+            img = lift(img)
+        out.append(band_sky(img))
+    return out

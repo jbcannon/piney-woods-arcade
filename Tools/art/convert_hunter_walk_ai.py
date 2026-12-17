@@ -66,7 +66,7 @@ def build():
         s = s.crop(box)
         pad = Image.new("RGBA", (s.width + 2, s.height + 2), (0, 0, 0, 0))
         pad.alpha_composite(s, (1, 1))
-        out.append(darken_skin(add_outline(pad, cg.OUTLINE), pad.height))
+        out.append(darken_skin(cg.finish(pad), pad.height))
     # where the standing body's top-left (inner pixel 0,0) sits in each frame
     stand_left = round((CELL - 245) // 2 * scale)
     origin = [(stand_left - box[0] + 1, round(TOP_Y * scale) - box[1] + 1)] * len(out)

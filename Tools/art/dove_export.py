@@ -19,13 +19,18 @@ def backgrounds():
     import dove_bg
     import dove_field as fld
     from dove_preview import phase_tints, BG_NAMES
-    bgs = list(dove_bg.build().values())
-    tints = phase_tints(bgs)
+    import dove_pines
+    # Jeff's pick: the painting's original colors (no palette snap, no dither), plowed field,
+    # longleaf woods behind the power line
+    bgs = dove_bg.build_final()                         # original colors, banded sky, brighter predawn
+    tints = phase_tints(list(dove_bg.build(dither=False).values()))
+    tints[0] = tuple(min(1, v * dove_bg.PREDAWN_TINT_GAIN) for v in tints[0])
     line = fld.power_line()
     extras = (fld.far_live(), fld.bg_dead())
+    woods = dove_pines.woods()
     out = {}
     for name, bg, t in zip(BG_NAMES, bgs, tints):
-        img = fld.compose_simple(bg, tint=t, line=line, fg=[], extras=extras)
+        img = fld.compose_simple(bg, tint=t, line=line, fg=[], extras=extras, pines=woods)
         out[f"dove_bg_{name.split('_', 1)[1]}"] = img.convert("RGB")
     return out
 

@@ -199,7 +199,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 143078011}
   m_OnClick:
     m_PersistentCalls:
@@ -1337,7 +1337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameName: Dove Hunt
-  comingSoon: 1
+  comingSoon: 0
   icon: {fileID: 900000008}
   readyColor: {r: 0.952941, g: 0.831373, b: 0.478431, a: 1}
   soonColor: {r: 0.541176, g: 0.517647, b: 0.564706, a: 1}

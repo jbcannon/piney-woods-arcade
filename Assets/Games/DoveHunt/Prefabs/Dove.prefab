@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8102878675092498507}
   - component: {fileID: 5554523562984846233}
   - component: {fileID: 4003696420190427322}
+  - component: {fileID: 7700000000000000001}
   m_Layer: 0
   m_Name: Dove
   m_TagString: Untagged
@@ -77,8 +78,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 184062f79d8e46568112ec687eb5b150, type: 3}
+  m_SortingOrder: 5
+  m_Sprite: {fileID: 21300000, guid: 8a36d208c6b04e6d8456498d9130925e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -133,16 +134,62 @@ MonoBehaviour:
   swoopFrequency: 1.2
   groundY: -3.6
   looks:
-  - up: {fileID: 21300000, guid: b580e5f419f841cc9da2326f68b1950d, type: 3}
-    mid: {fileID: 21300000, guid: 184062f79d8e46568112ec687eb5b150, type: 3}
-    down: {fileID: 21300000, guid: 8bc317ca03dc413f86a4320f92a1d61d, type: 3}
-    limp: {fileID: 21300000, guid: fc90a12b27b849609c3da843bbaf6c3c, type: 3}
-  - up: {fileID: 21300000, guid: d3c7103b4c184a25ae454f1c4aa24b95, type: 3}
-    mid: {fileID: 21300000, guid: 7467524cb4074362b3d5a61d6451b537, type: 3}
-    down: {fileID: 21300000, guid: 253e4498feba40d0ade577bb1332fdec, type: 3}
-    limp: {fileID: 21300000, guid: 4b0b11148deb4058add20d4e3532effe, type: 3}
-  - up: {fileID: 21300000, guid: 0cc7476077fa4c4e8cdcd247bb3a2946, type: 3}
-    mid: {fileID: 21300000, guid: eaa6f1d99de34f37b809aae56d33ecdc, type: 3}
-    down: {fileID: 21300000, guid: 7bbe3c135d0d4f99bed43d0f29334cf9, type: 3}
-    limp: {fileID: 21300000, guid: b57af4e0edd2416aa1621523291db44e, type: 3}
+  - up: {fileID: 21300000, guid: e8905f72be844bb59ae2ea0e3c4bdb08, type: 3}
+    mid: {fileID: 21300000, guid: 8a36d208c6b04e6d8456498d9130925e, type: 3}
+    down: {fileID: 21300000, guid: eff41cacdff2456eab2eb43e5308189c, type: 3}
+    limp: {fileID: 21300000, guid: bce65571e802442085f5598bf5e40597, type: 3}
+    fold: {fileID: 21300000, guid: 55911f4fcdcf4543804dbfd3f7abe89a, type: 3}
+    flopUp: {fileID: 21300000, guid: 81a5bcc8d2ac4941980f205ad6aa4fc1, type: 3}
+    flopDown: {fileID: 21300000, guid: cd415580e87f4c33bdf853d00fa40bcc, type: 3}
+  - up: {fileID: 21300000, guid: e1c475fc86a04ca6af6c2fbe0605fa36, type: 3}
+    mid: {fileID: 21300000, guid: 6681b23d70574678a6858a71880a74d8, type: 3}
+    down: {fileID: 21300000, guid: fffd3c264d1c40989a965e2a56f2d100, type: 3}
+    limp: {fileID: 21300000, guid: bcad17a6c1e24ea6b7e14f81a5335615, type: 3}
+    fold: {fileID: 21300000, guid: 69a25b3883434ffc86e808e98db30fbb, type: 3}
+    flopUp: {fileID: 21300000, guid: 32ea01d7d61e452c832f9b0ae5426b8e, type: 3}
+    flopDown: {fileID: 21300000, guid: d83485f8e8be44309231aa9854e89069, type: 3}
+  - up: {fileID: 21300000, guid: 46d797d4630c45d29227301f9264b9f3, type: 3}
+    mid: {fileID: 21300000, guid: 953b98fa8ac1489ca897cdba4c10dcfc, type: 3}
+    down: {fileID: 21300000, guid: 9c0f62a3767c4158aead11a987aaa18d, type: 3}
+    limp: {fileID: 21300000, guid: 649a136f83984b869042488d92b3a241, type: 3}
+    fold: {fileID: 21300000, guid: 871c3c79303845dabdea863ba643bcc0, type: 3}
+    flopUp: {fileID: 21300000, guid: 3198f93f83e241798a50a00d366fda6e, type: 3}
+    flopDown: {fileID: 21300000, guid: ebe5e7ebd1b4463a9d356fbcb919ac26, type: 3}
   flapFps: 10
+--- !u!70 &7700000000000000001
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8312505774322233099}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.47, y: 0.23}
+  m_Direction: 1
