@@ -68,7 +68,34 @@ DEER=[
 "...##......##.....",
 "...#........#.....",
 ]
-ICONS = {"turtle": TURTLE, "dove": DOVE, "deer": DEER}
+SNAKE=[
+"..........#####.....",
+".........###.###....",
+".........########...",
+".........###........",
+".........###........",
+"..#......###........",
+"..#......###........",
+"..##..#########.....",
+"...###############..",
+"..#####........####.",
+"...################.",
+".....############...",
+]
+GOPHER=[
+".....######.........",
+"...##########.#.....",
+"..##############....",
+".################...",
+".#################..",
+"################.##.",
+"..################..",
+"...####...####..#...",
+"..###.....###.#.#.#.",
+"...........#######..",
+".........###########",
+]
+ICONS = {"turtle": TURTLE, "dove": DOVE, "deer": DEER, "snake": SNAKE, "gopher": GOPHER}
 
 
 def icon(name, color=(255, 255, 255)):
@@ -159,9 +186,11 @@ def mock():
 
     put_sign("normal", (52, 6, 268, 56), [("PINEY WOODS", big), ("ARCADE", big)])
     put_sign_icon("normal", (6, 64, 106, 104), "turtle", ["TURTLE", "DRIFT"])
-    put_sign_icon("disabled", (110, 64, 210, 104), "dove", ["DOVE", "HUNT"])
-    put_sign_icon("disabled", (214, 64, 314, 104), "deer", ["DEER", "HUNT"])
-    for x in (6, 110, 214):
+    put_sign_icon("normal", (110, 64, 210, 104), "dove", ["DOVE", "HUNT"])
+    put_sign_icon("disabled", (214, 64, 314, 104), "snake", ["DIAMOND", "BACK"])
+    put_sign_icon("disabled", (6, 112, 106, 152), "gopher", ["POCKET", "GOPHER", "DIG"])
+    put_sign_icon("disabled", (110, 112, 210, 152), "deer", ["DEER", "HUNT"])
+    for x in (214,):
         blank = nine_slice(sign("disabled"), 100, 40)
         blank.putalpha(blank.getchannel("A").point(lambda a: a * 55 // 100))   # faded
         bg.alpha_composite(blank, (x, 112))

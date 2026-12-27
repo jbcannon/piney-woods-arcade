@@ -5,7 +5,7 @@
 }
 
 :root {
-  --game-w: min(900px, calc((100vh - 160px) * 16 / 9));
+  --game-w: min(1100px, calc((100vh - 190px) * 16 / 9), 100%);
   --ink: #1e120c;
   --wood: #5c3522;
   --cream: #f3d47a;
@@ -39,7 +39,7 @@ body {
   background:
     linear-gradient(to bottom, rgba(15, 33, 22, 0.2), var(--pine-dark) 92%),
     url("forest.png") center top / cover;
-  padding: 28px 16px 8px;
+  padding: 14px 16px 8px;
 }
 
 /* wooden sign: the same 9-slice art as the in-game menu */
@@ -53,20 +53,18 @@ body {
 
 .wrap { max-width: 1100px; margin: 0 auto; }
 
-/* title */
-header .sign {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 6px 12px;
-  text-align: center;
+/* slim title bar (the game's own menu has the big sign) */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 18px;
+  max-width: 1100px; margin: 0 auto; text-align: center;
 }
-header h1 { margin: 0; font-size: clamp(20px, 4vw, 40px); line-height: 1.5; font-weight: normal; }
-.tagline { text-align: center; color: var(--sage); font-size: 18px; margin: 18px auto 0; max-width: 700px; }
+.topbar h1 { margin: 0; font-size: 18px; line-height: 1.6; font-weight: normal; color: var(--cream); text-shadow: 3px 3px 0 var(--ink); }
+.tagline { color: var(--sage); font-size: 15px; margin: 0; }
 
 /* game frame */
 #game-frame {
   position: relative;
-  margin: 24px auto 0;
+  margin: 14px auto 0;
   max-width: var(--game-w);
   border: 12px solid var(--ink);
   outline: 6px solid var(--wood);
@@ -86,7 +84,7 @@ header h1 { margin: 0; font-size: clamp(20px, 4vw, 40px); line-height: 1.5; font
 
 .under-game {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-  margin: 18px auto 0; max-width: var(--game-w); font-size: 16px; color: var(--sage);
+  margin: 14px auto 0; max-width: var(--game-w); font-size: 15px; color: var(--sage);
 }
 .under-game b { color: var(--cream); font-weight: normal; font-family: "PressStart", monospace; font-size: 12px; }
 button.sign {

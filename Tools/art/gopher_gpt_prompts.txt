@@ -1,0 +1,253 @@
+PINEY WOODS ARCADE - POCKET GOPHER DIG ART (ChatGPT image prompts)
+Each block below is complete: paste ONE whole block into the image tool. One image per block.
+Save the result with the file name at the end of the block, put it in Tools/art/incoming/, and tell Claude.
+Claude removes the magenta, shrinks it to game size, snaps the colors, adds the outline, and shows a
+preview before anything goes into the game.
+
+Order = most useful first. Stop wherever the credits run out.
+Tips:
+- If pieces touch or overlap: "Same image, but move the pieces further apart."
+- Fix one thing at a time in the same chat (that worked best for the turtle and the hunter).
+- Walk / dig animation frames are better made later in SpriteCook from the approved sprite.
+  Here we only need the look of each thing.
+
+=====================================================================
+1. POCKET GOPHER POSES   -> gopher_poses_raw.png
+=====================================================================
+Create a character sprite sheet for a 2D retro 16-bit pixel art game.
+Style:
+- True pixel art with chunky hard square pixels. Each pose should look like it was drawn on a grid
+  about 32 pixels wide, then scaled up. No anti-aliasing, no blur, no smooth gradients.
+- Crisp 1-pixel dark brown outline (not pure black).
+- Limited palette, about 12-16 colors. Earthy, slightly muted natural colors, like a Super Nintendo
+  nature game. Light from the upper left: a highlight and a shadow shade for each color.
+- Solid flat magenta background (#FF00FF) everywhere. No ground, no shadows, no text, no labels.
+Character: a southeastern pocket gopher (Geomys pinetis), seen from the SIDE, facing RIGHT.
+- Stocky, sausage-shaped body, almost no neck, short legs, tiny eyes, tiny ears that barely show.
+- Soft cinnamon-brown to tan fur, paler belly.
+- Big curved front claws on the front feet (for digging).
+- Large orange-yellow front teeth (incisors) that show outside the closed lips.
+- Short, nearly hairless, pinkish-tan tail.
+- Cute but realistic, like a field guide drawing made into a game sprite.
+Draw THREE poses in one row, left to right, all the same size, with a wide empty gap between each
+(nothing touching):
+  1. WALKING: standing on all fours, relaxed.
+  2. DIGGING: front claws reaching forward and down, head low, scraping sand.
+  3. KICKING SAND: braced on the back legs, front feet thrust forward pushing a burst of sand ahead.
+     Draw the sand burst as a few chunky tan pixel clumps in front of the paws.
+
+=====================================================================
+2. FLORIDA PINE SNAKE   -> pine_snake_raw.png
+=====================================================================
+Create a character sprite sheet for a 2D retro 16-bit pixel art game.
+Style:
+- True pixel art with chunky hard square pixels, as if drawn on a grid about 48 pixels wide per pose,
+  then scaled up. No anti-aliasing, no blur, no smooth gradients.
+- Crisp 1-pixel dark brown outline (not pure black).
+- Limited palette, about 12-16 colors, earthy and slightly muted. Light from the upper left.
+- Solid flat magenta background (#FF00FF) everywhere. No ground, no shadows, no text, no labels.
+Character: a Florida pine snake (Pituophis melanoleucus mugitus), seen from the SIDE, crawling in a
+low wavy S-curve, facing RIGHT, the whole snake stretched out long and low (much wider than tall).
+- Sandy tan to cream body with brown and rusty blotches: faint and blurry near the head, bolder and
+  darker toward the tail.
+- Small head, slightly pointed snout (a digger), dark eye, a forked tongue flicking out.
+Draw THREE poses in one row, left to right, same size, wide gaps between them:
+  1. Slithering, curve A.
+  2. Slithering, curve B (the S-curve shifted, for a 2-frame crawl).
+  3. Mouth open, striking forward.
+
+=====================================================================
+3. FIRE ANTS   -> fire_ants_raw.png
+=====================================================================
+Create a sprite sheet for a 2D retro 16-bit pixel art game.
+Style:
+- True pixel art with chunky hard square pixels, as if each ant were drawn on a grid about 16 pixels
+  long, then scaled up. No anti-aliasing, no blur, no smooth gradients.
+- Crisp 1-pixel very dark outline.
+- Limited palette, about 8-10 colors. Light from the upper left.
+- Solid flat magenta background (#FF00FF) everywhere. No ground, no shadows, no text, no labels.
+Subject: red imported fire ant workers (Solenopsis invicta), seen from the SIDE, facing RIGHT.
+- Shiny reddish-brown head and thorax, darker brown-black abdomen (gaster), a thin two-part waist,
+  elbowed antennae, six thin legs, small stinger at the tip of the abdomen.
+- Big enough to read as an ant at a glance: clear head, waist and abdomen.
+Draw FOUR ants in one row, left to right, same size, wide gaps between them:
+  1. Walking, legs pose A.
+  2. Walking, legs pose B.
+  3. Rearing up, abdomen curled forward under the body to sting.
+  4. Seen from directly ABOVE, walking right (for when they go up or down tunnels).
+
+=====================================================================
+4. PROPS: LIMESTONE, TUBER, FOSSILS   -> gopher_props_raw.png
+=====================================================================
+Create a sheet of small game items for a 2D retro 16-bit pixel art game.
+Style:
+- True pixel art with chunky hard square pixels, each item as if drawn on a grid about 16-24 pixels
+  wide, then scaled up. No anti-aliasing, no blur, no smooth gradients.
+- Crisp 1-pixel dark outline (dark brown or dark gray, not pure black).
+- Limited palette, earthy and natural. Light from the upper left: highlight and shadow on each item.
+- Solid flat magenta background (#FF00FF) everywhere. No ground, no shadows, no text, no labels.
+Draw these EIGHT items in two rows of four, all with wide empty gaps (nothing touching):
+Top row:
+  1. A lumpy chunk of pale cream-gray limestone, rough and pitted, with a few small white fossil
+     shell bits stuck in it.
+  2. A second limestone chunk, a different lumpy shape, a little darker, with a crack.
+  3. A third limestone chunk, flatter and wider.
+  4. A plump brown root tuber (like a small wild sweet potato) with a few thin rootlets and a little
+     sprig of green leaves on top.
+Bottom row (fossils from 35-million-year-old seafloor limestone, chalky white to pale cream):
+  5. A fossil sand dollar seen from above: flat disc with a five-petal flower pattern.
+  6. A fossil scallop shell: ribbed fan shape with two small "ears" at the hinge.
+  7. A fossil shark tooth: dark gray-brown triangle with a lighter root at the base.
+  8. A fossil sea urchin (echinoid) seen from the side: rounded dome with rows of tiny bumps.
+
+=====================================================================
+5. LIFE ICON   -> gopher_icon_raw.png
+=====================================================================
+Make a single tiny game icon in retro 16-bit pixel art.
+- True pixel art, chunky hard square pixels, as if drawn on a grid about 12 pixels wide. No blur.
+- Crisp 1-pixel dark brown outline. Solid flat magenta background (#FF00FF). No text.
+Subject: the head of a cute southeastern pocket gopher seen from the front: round cinnamon-brown
+face, tiny black eyes, tiny ears, and two big orange-yellow front teeth. Centered, filling the image.
+
+=====================================================================
+FIELD NOTE PICTURES (optional, like Turtle Drift's notes; 96 px wide in game)
+Use this style text for each, then the subject below it.
+=====================================================================
+Style (paste first):
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+- Large, detailed image (about 1024 px wide), drawn as true pixel art with chunky hard square pixels
+  on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no border, no text, no shadow.
+- Subject centered and filling most of the image, with a small empty margin.
+- 1-pixel dark outline around the subject (very dark brown, not pure black).
+- Limited palette, about 16-24 colors, earthy and slightly muted, like a Super Nintendo nature game.
+- Light from the upper left. Scientifically accurate field-guide look.
+
+6. -> note_gopher_mounds_raw.png
+Subject: a cross-section of sandy ground in an open longleaf pine forest: a row of fresh pale sand
+mounds on top among wiregrass, and below them a southeastern pocket gopher in its tunnel, with a side
+tunnel leading to a small chamber stocked with roots and tubers. Show the tunnel as a cut-away.
+
+7. -> note_pine_snake_raw.png
+Subject: a Florida pine snake partly coming out of a sandy burrow entrance among wiregrass, head
+raised, tongue out. Sandy tan body with blotches faint near the head and bolder toward the tail.
+
+8. -> note_fire_ants_raw.png
+Subject: a red imported fire ant mound (a dome of loose, crumbly soil with no single opening) in a
+grassy clearing, with a few big, clearly drawn reddish-brown fire ant workers on and around it.
+
+9. -> note_fossils_raw.png
+Subject: a chunk of pale shelly limestone with fossils showing in it: a sand dollar with a five-petal
+pattern, a ribbed scallop shell, a small sea urchin, and a dark shark tooth.
+
+10. -> note_cheek_pouches_raw.png
+Subject: a southeastern pocket gopher seen from the front, sitting up, with its fur-lined cheek
+pouches stuffed full of roots so its cheeks bulge out to the sides. Big orange front teeth and big
+digging claws.
+
+=====================================================================
+FINAL FIELD NOTE PICTURES (Dec 27): 5 notes, one per 2 levels. Paste the style text above first.
+  1 gopher lifestyle   HAVE  incoming/fieldnote_burrow_raw.png
+  2 cotton rats        TODO  prompt N2 below
+  3 fossil limestone   HAVE  incoming/fieldnote_limestone_raw.png
+  4 wild hogs          TODO  prompt N4 below
+  5 the glow           TODO  prompt N5 below
+Prompts 7, 8, 10 and 11-15 are NOT needed any more (kept for reference).
+=====================================================================
+
+N2. -> note_cotton_rat_raw.png   (cotton rats feed everyone)
+Subject: a hispid cotton rat (a chunky brown rat with coarse, grizzled brown-and-black fur, small ears,
+and a shorter, scaly tail) sitting in thick wiregrass at the edge of a longleaf pine forest, with a
+red-tailed hawk watching from a pine branch above. The rat is the clear focus, large in the frame.
+
+N4. -> note_wild_hogs_raw.png   (wild hogs spread by people)
+Subject: two wild hogs (feral pigs: dark, bristly, long-snouted, with small tusks) rooting in a sandy
+longleaf pine forest floor, the ground behind them torn up in rough furrows with wiregrass ripped out.
+Tall longleaf pines in the background. Realistic, not cute.
+
+N5. -> note_gopher_glow_raw.png   (the glow; colors from the 2021 study photo)
+Subject: a cute, slightly cartoonish southeastern pocket gopher sitting up in a dark tunnel at night,
+lit by the beam of a purple ultraviolet flashlight coming from the upper left. Under the UV light the
+whole scene is deep blue-violet and the gopher's fur looks lavender-purple. Its chin, throat, cheeks
+and belly glow a soft, warm salmon-pink, with a faint pink halo around it. A little cyan-blue glow on
+its whiskers, around its mouth and on its front paws. Not neon green, not yellow: only violet, lavender,
+soft pink and a touch of cyan. Big orange front teeth.
+
+--- more field note pictures (added 2026-12-27; NOT NEEDED now, kept for reference) ---
+
+11. -> note_soil_types_raw.png   (field note 5: sand, not clay)
+Subject: a side-by-side cut-away of three soils under wiregrass: on the left deep, loose, pale yellow
+sand with a pocket gopher tunnel running easily through it; in the middle heavy red-orange clay; on the
+right a thin layer of soil over white limestone rock. Only the sandy part has a tunnel and mounds on top.
+
+12. -> note_soil_mixing_raw.png   (field note 6: digging mixes the soil)
+Subject: a cut-away of a fresh pale sand mound pushed up over the dark top layer of soil, half burying
+fallen longleaf pine needles, cones and seeds. Next to it an older mound with new grass sprouts and a
+small wildflower growing out of it. A gopher tunnel runs underneath.
+
+13. -> note_fire_underground_raw.png   (field note 7: fire and charcoal)
+Subject: a cut-away: above ground a low, gentle prescribed fire burning through wiregrass under tall
+longleaf pines, small flames and light smoke; below ground, safe and calm, a pocket gopher in its
+tunnel. Black flecks of old charcoal are scattered in the sandy soil.
+
+14. -> note_tunnel_system_raw.png   (field note 9: tunnels over 100 feet)
+Subject: a long, wide cut-away of sandy ground showing a pocket gopher's whole tunnel system: one long
+winding main tunnel with many short side branches, a nest chamber, a food storage chamber, and a row
+of sand mounds on the surface above. One small gopher in the tunnel for scale.
+
+15. -> note_longleaf_habitat_raw.png   (field note 10: fire keeps their home open)
+Subject: an open, sunny longleaf pine forest: tall straight pines spaced far apart, a thick carpet of
+wiregrass and wildflowers, no shrubs. A line of fresh sand mounds from a pocket gopher crosses the
+grass in the foreground. A thin line of smoke from a prescribed burn far in the background.
+
+
+#####################################################################
+GROK VERSION (shorter prompts, one subject per image)
+#####################################################################
+Grok does better with short prompts and ONE subject per image. Each line below is one image.
+Paste the STYLE line first, then the subject, as one prompt. Save as the file name shown.
+If Grok won't do magenta, a plain solid WHITE background is fine too (Claude can remove either).
+If it comes out smooth or painterly instead of pixel art, add: "chunky low-resolution pixel art,
+big visible square pixels, like a 1990s Super Nintendo sprite".
+
+STYLE (paste before each subject):
+16-bit pixel art game sprite, chunky square pixels, 1-pixel dark brown outline, limited earthy
+color palette, light from the upper left, single subject centered, side view facing right,
+plain solid flat magenta (#FF00FF) background, no shadow, no ground, no text.
+
+G1. -> gopher_walk_raw.png
+A southeastern pocket gopher walking on all fours: stocky sausage-shaped body, cinnamon-brown fur,
+pale belly, tiny eyes and ears, big curved front claws, large orange-yellow front teeth showing,
+short pink hairless tail.
+
+G2. -> gopher_dig_raw.png
+The same pocket gopher digging: head low, big front claws reaching forward and down, scraping sand.
+
+G3. -> gopher_kick_raw.png
+The same pocket gopher braced on its back legs, front feet thrust forward, pushing a burst of chunky
+tan sand clumps ahead of it.
+
+G4. -> pine_snake_raw.png
+A Florida pine snake crawling in a long low wavy S-curve: sandy tan to cream body, brown and rusty
+blotches faint near the head and bold toward the tail, small pointed head, forked tongue out.
+
+G5. -> fire_ant_raw.png
+One red imported fire ant worker, big and clear: shiny reddish-brown head and thorax, dark brown-black
+abdomen, thin two-part waist, elbowed antennae, six thin legs.
+
+G6. -> limestone_raw.png
+A lumpy chunk of pale cream-gray limestone rock, rough and pitted, with small white fossil shell bits.
+
+G7. -> tuber_raw.png
+A plump brown root tuber like a small wild sweet potato, thin rootlets, a little sprig of green leaves.
+
+G8. -> fossils_raw.png
+Four fossils in a row with gaps between them: a white sand dollar with a five-petal pattern, a ribbed
+scallop shell, a dark gray shark tooth, a small rounded sea urchin.
+
+Tips for Grok:
+- For G2 and G3, generate G1 first, then ask Grok to edit THAT image ("same gopher, now digging")
+  so all three poses match. If its edit tool isn't available, just describe it again; Claude can
+  even out small differences when shrinking.
+- Grok tends to add backgrounds or scenery. If so: "Remove everything except the gopher. Solid flat
+  magenta background."

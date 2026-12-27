@@ -54,6 +54,13 @@ public class TurtleAnimator : MonoBehaviour
         modeTime = 0f;
     }
 
+    // back to the swim loop (used when the turtle respawns after losing a life)
+    public void PlayIdle()
+    {
+        mode = Mode.Idle;
+        modeTime = 0f;
+    }
+
     void Update()
     {
         modeTime += Time.deltaTime;

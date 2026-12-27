@@ -3,7 +3,7 @@ using UnityEngine;
 // Turtle Drift sound effects. TurtleController calls these.
 //  Swim():  flipper swish every stroke, and sometimes a bubble "bloop"
 //  Fart():  the quick "pft"
-//  Crash(): soft bonk if it hit kelp, then the game over jingle (music dips under it)
+//  Crash(): soft bonk; on the last life, the game over jingle too (music dips under it)
 public class TurtleSounds : MonoBehaviour
 {
     public AudioClip swish;
@@ -35,7 +35,7 @@ public class TurtleSounds : MonoBehaviour
     {
         if (clip == null) return;
         source.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
-        source.PlayOneShot(clip, volume);
+        source.PlayOneShot(clip, volume * AudioPrefs.Sfx);
     }
 
     public void Swim()
@@ -50,9 +50,11 @@ public class TurtleSounds : MonoBehaviour
         Play(fart, fartVolume);
     }
 
-    public void Crash(bool hitKelp)
+    // finalDeath = last life gone; only then play the game over jingle
+    public void Crash(bool hitKelp, bool finalDeath)
     {
-        if (hitKelp) Play(bonk, bonkVolume);
+        if (hitKelp || !finalDeath) Play(bonk, bonkVolume);
+        if (!finalDeath) return;
 
         if (MusicManager.instance != null) MusicManager.instance.PlaySting(death, deathVolume);
         else Play(death, deathVolume);

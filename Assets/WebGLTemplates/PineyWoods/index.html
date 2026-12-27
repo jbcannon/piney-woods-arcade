@@ -10,9 +10,9 @@
   </head>
   <body>
     <div class="forest">
-      <header class="wrap">
-        <div class="sign"><h1>PINEY WOODS<br>ARCADE</h1></div>
-        <p class="tagline">Bite-sized pixel games from the longleaf pine forests of south Georgia.</p>
+      <header class="topbar">
+        <h1>PINEY WOODS ARCADE</h1>
+        <p class="tagline">Bite-sized games from the longleaf pine forests of south Georgia.</p>
       </header>
 
       <!-- the game -->
@@ -24,7 +24,7 @@
         </div>
       </div>
       <div class="under-game">
-        <div><b>SPACE</b> swim &nbsp; <b>M</b> music on/off &nbsp; Best on a computer with a keyboard.</div>
+        <div><b>ESC</b> pause and controls &nbsp; <b>M</b> music &nbsp; <b>N</b> sound effects &nbsp; Best on a computer with a keyboard.</div>
         <button class="sign" id="fullscreen-button">FULLSCREEN</button>
       </div>
     </div>
@@ -40,6 +40,14 @@
           <img src="TemplateData/icon_dove.png" alt="">
           <div><span class="name">DOVE HUNT</span><span class="desc"><span class="status">Play now.</span> Sunrise over a sunflower field. Bag your limit before the clock runs out.</span></div>
         </div>
+        <div class="sign game">
+          <img src="TemplateData/icon_snake.png" alt="">
+          <div><span class="name">DIAMONDBACK</span><span class="desc"><span class="status">Play now.</span> An eastern diamondback on the hunt in the wiregrass.</span></div>
+        </div>
+        <div class="sign grey game">
+          <img src="TemplateData/icon_gopher_grey.png" alt="">
+          <div><span class="name">POCKET GOPHER DIG</span><span class="desc"><span class="status">Coming soon.</span> Tunnel through the sandhills with a pocket gopher.</span></div>
+        </div>
         <div class="sign grey game">
           <img src="TemplateData/icon_deer_grey.png" alt="">
           <div><span class="name">DEER HUNT</span><span class="desc"><span class="status">Coming soon.</span> Patience in the deer stand.</span></div>
@@ -51,7 +59,7 @@
       <h2>ABOUT THE LONGLEAF FOREST</h2>
       <p>Longleaf pine (<i>Pinus palustris</i>) forests once covered about 90 million acres of the Southeast. Today only a small fraction remains.</p>
       <p>These open, grassy woods depend on frequent, low-intensity fire, which clears hardwood brush and supports one of the richest groundcover plant communities in North America. That fire-kept habitat is home to familiar wildlife like white-tailed deer, wild turkey, fox squirrels and brown-headed nuthatches, and to rarer species that rely on it, including the red-cockaded woodpecker, gopher tortoise, eastern indigo snake and Bachman's sparrow, as well as the declining northern bobwhite.</p>
-      <p><b>Piney Woods Arcade</b> explores this ecosystem through a growing collection of retro mini-games: swimming its rivers, hunting its fields and pine stands, and, in games still to come, burning, restoring and protecting the forest and the species that call it home.</p>
+      <p><b>Piney Woods Arcade</b> explores this ecosystem through a growing collection of retro mini-games: swimming its rivers, hunting its fields and pine stands, prowling its wiregrass as a rattlesnake, and, in games still to come, burning, restoring and protecting the forest and the species that call it home.</p>
     </section>
 
     <footer>
@@ -59,7 +67,7 @@
         <a class="avatar" href="https://landscapeecology.org" aria-label="Jeffery B. Cannon, landscapeecology.org" target="_blank" rel="noopener"><img src="TemplateData/author.jpg" alt="Portrait of Jeffery B. Cannon"></a>
         <p>Created by <a href="https://landscapeecology.org" target="_blank" rel="noopener">Jeffery B. Cannon</a><br><a href="https://landscapeecology.org" target="_blank" rel="noopener">landscapeecology.org</a></p>
       </div>
-      <p class="small">Version {{{ PRODUCT_VERSION }}}. Made with Unity. Original pixel art, music and sound. <a href="https://github.com/jbcannon/piney-woods-arcade">Source on GitHub</a></p>
+      <p class="small">Version {{{ PRODUCT_VERSION }}}. Made with Unity. <a href="https://github.com/jbcannon/piney-woods-arcade">Source on GitHub</a></p>
     </footer>
 
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>

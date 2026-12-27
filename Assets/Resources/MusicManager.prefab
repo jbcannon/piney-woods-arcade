@@ -49,6 +49,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: d471477ee1af4d1784ab90935b75f2d8, type: 3}
   - sceneName: TurtleDrift
     clip: {fileID: 8300000, guid: 32dd86ed2d7c4738aa267666b471452b, type: 3}
+  - sceneName: Diamondback
+    clip: {fileID: 8300000, guid: 5f99fa920b7c4de5a2e76332535ae765, type: 3}
   volume: 0.5
   fadeTime: 1
   duckLevel: 0.2

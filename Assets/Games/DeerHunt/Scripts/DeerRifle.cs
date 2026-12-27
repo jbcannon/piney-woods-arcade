@@ -220,15 +220,13 @@ public class DeerRifle : MonoBehaviour
 
     void PlaySounds()
     {
-        if (MusicManager.instance != null && MusicManager.instance.IsMuted) return;
-        audioSrc.PlayOneShot(shotClip, shotVolume);
+        audioSrc.PlayOneShot(shotClip, shotVolume * AudioPrefs.Sfx);
         Invoke(nameof(PlayBolt), 0.45f);
     }
 
     void PlayBolt()
     {
-        if (MusicManager.instance != null && MusicManager.instance.IsMuted) return;
-        audioSrc.PlayOneShot(boltClip, shotVolume * 0.5f);
+        audioSrc.PlayOneShot(boltClip, shotVolume * 0.5f * AudioPrefs.Sfx);
     }
 
     void BuildUI()

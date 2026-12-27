@@ -1,0 +1,579 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 0
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 1
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &1695220769
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1695220772}
+  - component: {fileID: 1695220771}
+  - component: {fileID: 1695220770}
+  - component: {fileID: 1695220773}
+  - component: {fileID: 1695220774}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!81 &1695220770
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695220769}
+  m_Enabled: 1
+--- !u!20 &1695220771
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695220769}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.11764706, g: 0.07058824, b: 0.047058824, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 1
+  orthographic size: 5
+  m_Depth: -1
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &1695220772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695220769}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1695220773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695220769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_Version: 2
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+--- !u!114 &1695220774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695220769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_ComponentVersion: 1
+  m_AssetsPPU: 18
+  m_RefResolutionX: 320
+  m_RefResolutionY: 180
+  m_CropFrame: 4
+  m_GridSnapping: 2
+  m_FilterMode: 0
+  m_UpscaleRT: 0
+  m_PixelSnapping: 0
+  m_CropFrameX: 0
+  m_CropFrameY: 0
+  m_StretchFill: 0
+--- !u!1 &500000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 500000002}
+  - component: {fileID: 500000003}
+  - component: {fileID: 500000010}
+  m_Layer: 0
+  m_Name: SnakeGame
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &500000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &500000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b117e3ebdcc445d84ea75345a93a6cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cols: 32
+  rows: 14
+  boardOffsetPx: {x: 0, y: -20}
+  font: {fileID: 11400000, guid: e0f513def301aca40aef383df56553e8, type: 2}
+  straightSprite: {fileID: 21300000, guid: 8369419423654dd0a854cf06b0ec3b24, type: 3}
+  cornerSprite: {fileID: 21300000, guid: 085e1a2b72fb40018ed6e7b26278716a, type: 3}
+  bulgeStraightSprite: {fileID: 21300000, guid: ccb5fd1a6c1d450baeeeab8335ff339e, type: 3}
+  bulgeCornerSprite: {fileID: 21300000, guid: 6fdd3a1af0fa428488c2cadea874000c, type: 3}
+  headSprites:
+  - {fileID: 21300000, guid: 6a21d3904d714af5bf413d65a3d56baa, type: 3}
+  - {fileID: 21300000, guid: 732931163cb34dd6834ae538009a9abb, type: 3}
+  - {fileID: 21300000, guid: a9da4bb707bc47a18600694519858d56, type: 3}
+  tailSprites:
+  - {fileID: 21300000, guid: 17cb833d956840089050c66c638be23b, type: 3}
+  - {fileID: 21300000, guid: 4712bf9a62964e2aa418709c13cba795, type: 3}
+  groundSprite: {fileID: 0}
+  grassFloorSprite: {fileID: 21300000, guid: 6373e98e7d2e453196ff26d616c8af5d, type: 3}
+  grassSprites:
+  - {fileID: 21300000, guid: 6cc5d0b11fb04393a9c0a34c0bc35d14, type: 3}
+  - {fileID: 21300000, guid: bd7887b6792748d685bea4d116219f48, type: 3}
+  - {fileID: 21300000, guid: bb3072f462654de58eaf50c4d52abeed, type: 3}
+  - {fileID: 21300000, guid: 209e8e3f15b94361a764718e18d7b234, type: 3}
+  burrowSprite: {fileID: 21300000, guid: a3d49a1f4bce4f9a845310fbe4c903c3, type: 3}
+  sandSprite: {fileID: 21300000, guid: eff5c21d782148d0b9c641bbeea41cb9, type: 3}
+  skySprite: {fileID: 21300000, guid: 55d38d3c2c8a438fbf28d041d88aa970, type: 3}
+  decorSprites:
+  - {fileID: 21300000, guid: 200b0cc2145d4e32a13bf8b8d5810bca, type: 3}
+  - {fileID: 21300000, guid: 73d0140c90904959853346df365e40de, type: 3}
+  - {fileID: 21300000, guid: 8963a07690b8476789e505c4267aea28, type: 3}
+  - {fileID: 21300000, guid: 517ce90a3a444afeb5e679b3c367097d, type: 3}
+  - {fileID: 21300000, guid: fefbd6dc66b54bd5ab9035ca797ee55d, type: 3}
+  - {fileID: 21300000, guid: 26f1f068e56b49b589e628a6e01a8f2e, type: 3}
+  - {fileID: 21300000, guid: 2e703ecad3c041158a40e90e7bc78896, type: 3}
+  - {fileID: 21300000, guid: cdd116fa69b944dfbe2773d16f9be8b2, type: 3}
+  - {fileID: 21300000, guid: bda597ef38734bce83d80a2d22fa92ba, type: 3}
+  - {fileID: 21300000, guid: acbf6434f8174ffcbb0517f91a94fc3e, type: 3}
+  - {fileID: 21300000, guid: 55527939638e4e278a2e5332ac452161, type: 3}
+  - {fileID: 21300000, guid: e473c058b92a4716a6d0218cac6eb0c0, type: 3}
+  - {fileID: 21300000, guid: 54acd74b37d044e8aa936280fb29d7e5, type: 3}
+  - {fileID: 21300000, guid: 939a98f469f543339d4bbb4678632ac4, type: 3}
+  - {fileID: 21300000, guid: 257b926a2a3c464395443609ae3ec90d, type: 3}
+  - {fileID: 21300000, guid: 57ee6e6fb1e444729680b43e5add9f99, type: 3}
+  - {fileID: 21300000, guid: c085d26e0c5f4134b02ae0b803adacbf, type: 3}
+  - {fileID: 21300000, guid: 873a457860d1486393a152f46339b45f, type: 3}
+  - {fileID: 21300000, guid: adf2731318404f80bcd78770f730934b, type: 3}
+  needleDrifts: {x: 6, y: 9}
+  looseNeedles: {x: 18, y: 28}
+  coneShare: 0.12
+  wiregrassFrames:
+  - {fileID: 21300000, guid: 3b20b7fdb4a146708ee6f46180a87ad5, type: 3}
+  - {fileID: 21300000, guid: 46cdf9c3b77a46faadff4e7d44b3db1a, type: 3}
+  - {fileID: 21300000, guid: 1e4734181e374578a0eaa96ca4bffa65, type: 3}
+  - {fileID: 21300000, guid: a382532d9e014f70aaee420320647787, type: 3}
+  - {fileID: 21300000, guid: 5c3448b5a42f45489393bbd695bdedcf, type: 3}
+  - {fileID: 21300000, guid: 818326464a5b4929a46341168d7aabab, type: 3}
+  - {fileID: 21300000, guid: e049bd62eec8469da83f96ccabb5402c, type: 3}
+  - {fileID: 21300000, guid: ae9d27397d274616bc12d86016977fc1, type: 3}
+  - {fileID: 21300000, guid: b52a82748e02429ba91f638e6eb6c8b5, type: 3}
+  - {fileID: 21300000, guid: b0022d645dad4e3593e238685101fdfb, type: 3}
+  - {fileID: 21300000, guid: 9aee0df8fc764429ad5813320987cf83, type: 3}
+  - {fileID: 21300000, guid: 576d161759844460b06fa1909bea9c12, type: 3}
+  - {fileID: 21300000, guid: 6e1aa901cb404c4d89e7016bf9bcce73, type: 3}
+  - {fileID: 21300000, guid: f8e360344c95483c90d817c856ff4f70, type: 3}
+  - {fileID: 21300000, guid: 0dc108b3c78f4d6c9fe4ed1e345b592c, type: 3}
+  - {fileID: 21300000, guid: 505d1fbddcf3488db7ffe169057f0695, type: 3}
+  - {fileID: 21300000, guid: 861787f1f3ea456eae0cc25e03141a77, type: 3}
+  - {fileID: 21300000, guid: 70d3dd61bfc64a82bccf9072c45a664a, type: 3}
+  - {fileID: 21300000, guid: f5478fbe8fa54b91a894f559ee803615, type: 3}
+  - {fileID: 21300000, guid: 098ae600352045519bfec5e44f41d93f, type: 3}
+  - {fileID: 21300000, guid: e20b3bd7e38f424fa5fdae075e1c19bd, type: 3}
+  - {fileID: 21300000, guid: 7916eccf55d74968ab1345564f9e6c36, type: 3}
+  - {fileID: 21300000, guid: da9c65e31e1a4789b240a222ac00ce78, type: 3}
+  - {fileID: 21300000, guid: a72df535fd6048d9b681643c5f8dbbaf, type: 3}
+  tuftShare: 0.4
+  gustEvery: {x: 5, y: 10}
+  gustSpeed: 11
+  edgeRise: 2
+  puffSprites:
+  - {fileID: 21300000, guid: e0151b79729e401caaf57715bd984d95, type: 3}
+  - {fileID: 21300000, guid: 83f26a0ff0d14a72955a0a3da2b5e389, type: 3}
+  - {fileID: 21300000, guid: 8611fd90de214a7dac460a9cc74dccdb, type: 3}
+  arriveSpeed: 14
+  cottonRat:
+    name: COTTON RAT
+    points: 10
+    grow: 1
+    color: {r: 0.588235, g: 0.549020, b: 0.509804, a: 1}
+    variants:
+    - frames:
+      - {fileID: 21300000, guid: 5a0a02812d9a4ad28d720c0c4b7b22a4, type: 3}
+      - {fileID: 21300000, guid: e774f81c92d2484ab896c3b16a96b54a, type: 3}
+    - frames:
+      - {fileID: 21300000, guid: fb198b9b78b84f8e8695066a7981f049, type: 3}
+      - {fileID: 21300000, guid: 0822236b68e64f2f9f302e7fab1cb687, type: 3}
+  rabbit:
+    name: RABBIT
+    points: 25
+    grow: 1
+    color: {r: 0.839216, g: 0.729412, b: 0.549020, a: 1}
+    variants:
+    - frames:
+      - {fileID: 21300000, guid: 4aa286d6fe034ee5ae0d5dcb4f1f3058, type: 3}
+      - {fileID: 21300000, guid: 8b9e67b6d9ff43ada8f9bf495712810d, type: 3}
+      - {fileID: 21300000, guid: 1f069dad5e18492e8799f929e0b959fe, type: 3}
+    - frames:
+      - {fileID: 21300000, guid: f78540f977294787972a55cce752f1e6, type: 3}
+      - {fileID: 21300000, guid: 6f50a2c821c7400abfd8c42b861ff697, type: 3}
+      - {fileID: 21300000, guid: c55daa09b2254fb5a595e060bfb36aa2, type: 3}
+  gopherFrog:
+    name: GOPHER FROG
+    points: 15
+    grow: 1
+    color: {r: 0.627451, g: 0.588235, b: 0.439216, a: 1}
+    variants:
+    - frames:
+      - {fileID: 21300000, guid: 81f651c0830b4752b10962df137ee4e0, type: 3}
+      - {fileID: 21300000, guid: a7324638ed8f492b88b002e64ff553bd, type: 3}
+  foxSquirrel:
+    name: FOX SQUIRREL
+    points: 75
+    grow: 1
+    color: {r: 0.909804, g: 0.486275, b: 0.172549, a: 1}
+    variants:
+    - frames:
+      - {fileID: 21300000, guid: 4cab4268c3b44b56b58975cb219cf4aa, type: 3}
+      - {fileID: 21300000, guid: 4e23b0611d034d34a9c9663ce7efccc8, type: 3}
+    - frames:
+      - {fileID: 21300000, guid: b45a04431979462184f35f262629cb8c, type: 3}
+      - {fileID: 21300000, guid: a4bf2c9ba91f4731a89a8d7dc2395666, type: 3}
+    - frames:
+      - {fileID: 21300000, guid: ce4b065b02c44dfb89e14ee9f0ac7bde, type: 3}
+      - {fileID: 21300000, guid: 14fe2b0e202d4055b03de13899763be4, type: 3}
+  quail:
+    name: QUAIL
+    points: 150
+    grow: 1
+    color: {r: 0.956863, g: 0.941176, b: 0.894118, a: 1}
+    variants:
+    - frames:
+      - {fileID: 21300000, guid: 61617f14cb0648fda7dd84d36ff821c6, type: 3}
+      - {fileID: 21300000, guid: 333e9530f6d04d789e245e550f65cdd8, type: 3}
+    - frames:
+      - {fileID: 21300000, guid: f03b458892d84ab99e445729ebc5ab30, type: 3}
+      - {fileID: 21300000, guid: 7440ef0b8a7a4e4781c7f58a70c8d46b, type: 3}
+  quailFlySprites:
+  - {fileID: 21300000, guid: 7e1c0daddd2046feb7afb13636efbe13, type: 3}
+  - {fileID: 21300000, guid: 0f156bc1667a4bf1809cecc3e4883d9a, type: 3}
+  hawkShadowSprites:
+  - {fileID: 21300000, guid: a49c678256674e87b17a5ae7559bb3e6, type: 3}
+  - {fileID: 21300000, guid: 198c632dffe84e01a17f340ecee09e48, type: 3}
+  hawkSprites:
+  - {fileID: 21300000, guid: ce3f8c7ffaf64361a66cd15e76c43c3b, type: 3}
+  - {fileID: 21300000, guid: 47338958412b4ab6835f29efacc0abb0, type: 3}
+  rattleSound: {fileID: 8300000, guid: 76efc39c986e46e19eb60fe12c7b466f, type: 3}
+  hawkSound: {fileID: 8300000, guid: 921764ef69454eb3845f70326275ed4d, type: 3}
+  hawkCries:
+  - {fileID: 8300000, guid: f9b613b734bc432996b69a93a0481b96, type: 3}
+  - {fileID: 8300000, guid: 1d7ebed42bbd4b66825ede48ec2e9ff6, type: 3}
+  - {fileID: 8300000, guid: 509c4bba86b74769948cb3a75ad37943, type: 3}
+  - {fileID: 8300000, guid: af6e448cff0748e4882726b5a203011d, type: 3}
+  - {fileID: 8300000, guid: e6183fdb85554ad69878656fa242120d, type: 3}
+  - {fileID: 8300000, guid: 1d47a497a3bd40d0a593ca79f0c4aa48, type: 3}
+  - {fileID: 8300000, guid: 10b3fa4269564ee19a28b3b3c8348a61, type: 3}
+  - {fileID: 8300000, guid: ca6728b0c7fd4ad0b6e9f5a89e957b2f, type: 3}
+  - {fileID: 8300000, guid: 8db187154d7a4b08aaca39d01ca7c804, type: 3}
+  diveSound: {fileID: 8300000, guid: f002e75ab105468a88c774c6c9ad63ba, type: 3}
+  strikeSound: {fileID: 8300000, guid: 7afc264d28ab4110819ad0ea81cc2534, type: 3}
+  wingsSound: {fileID: 8300000, guid: 68ddaf193e274c3ba9514afeeee8caa0, type: 3}
+  gulpSound: {fileID: 8300000, guid: c26f579e92644cb49f59465a0f180bfb, type: 3}
+  bonusSound: {fileID: 8300000, guid: 9af1dc46120f4a04b26fa9b4d44c8d34, type: 3}
+  blipSound: {fileID: 8300000, guid: 8ab1cb19b4b541a28cd30ffadcb2b46a, type: 3}
+  frogSound: {fileID: 8300000, guid: 13ab64bf70fd4d7baef9514990abb26f, type: 3}
+  flushSound: {fileID: 8300000, guid: 7494c8af0b844057af168441e146ed6f, type: 3}
+  callSound: {fileID: 8300000, guid: c7c1451c7a4f4d74a5bfc39f4ef8c14c, type: 3}
+  popSound: {fileID: 8300000, guid: 58617d7f45974b2d932a9ea9651c1426, type: 3}
+  squirrelSound: {fileID: 8300000, guid: 49cfb8c3c5bf46ed98c6050818460ed8, type: 3}
+  squirrelCalls:
+  - {fileID: 8300000, guid: 7285a4164c44429da44c90a55c855cb8, type: 3}
+  - {fileID: 8300000, guid: b313ede0a4724a8096192c499f75f533, type: 3}
+  - {fileID: 8300000, guid: cc76e17c518549ea879faecadc9487d1, type: 3}
+  scamperSound: {fileID: 8300000, guid: d9d2ad96d8654a1d8ab47f0be2f48d54, type: 3}
+  burrowSound: {fileID: 8300000, guid: 8583edb0c0d84948abd7a81de32ef8fc, type: 3}
+  gameOverSound: {fileID: 8300000, guid: 5b7a22953671426b928d2de43f7af81c, type: 3}
+  lifeLostSound: {fileID: 8300000, guid: e79d218354084f19a3abe7588aa93ab5, type: 3}
+  caughtSound: {fileID: 8300000, guid: 0d79ad849d8248ab9a43015c551effac, type: 3}
+  youngStraightSprite: {fileID: 21300000, guid: f4a8dd6f8c9c48d290ca79be4a8a787d, type: 3}
+  youngCornerSprite: {fileID: 21300000, guid: da7bccf5c59445b7bf0611fdf914c4b0, type: 3}
+  youngHeadSprites:
+  - {fileID: 21300000, guid: aaf774c62b9048c69b748c6773c8485f, type: 3}
+  - {fileID: 21300000, guid: 70a955d7440c4109a54d4f2274bd13b1, type: 3}
+  - {fileID: 21300000, guid: 6a7e25afef304dc4939ba025131d9743, type: 3}
+  youngTailSprites:
+  - {fileID: 21300000, guid: 891b12e4b55149fc8e11d526f0931354, type: 3}
+  - {fileID: 21300000, guid: 2481d3f7db3e4bb889a0325f75d244d7, type: 3}
+  startLives: 2
+  frogLeapSprite: {fileID: 21300000, guid: 0ecca5e7efc64327a1d259ce8b1d90a2, type: 3}
+  frogWalkSprite: {fileID: 21300000, guid: 7bdf3fe3c9fb44989906f5826abc98b7, type: 3}
+  lifeSprite: {fileID: 21300000, guid: 6522b3dc464b4c0c96fb2787df180f40, type: 3}
+  lifeEmptySprite: {fileID: 21300000, guid: bdba9b1e0cab45e8aee0d3d67717ec33, type: 3}
+  holeAdultSprites:
+  - {fileID: 21300000, guid: 1e1944660b794824ac7efe80f39e2657, type: 3}
+  - {fileID: 21300000, guid: ac24a82324494a95a0e2dca13526d22d, type: 3}
+  - {fileID: 21300000, guid: c260d489e8c443409cd39e0be99335f4, type: 3}
+  - {fileID: 21300000, guid: 425d99a4116647b789bf9ac59f93506e, type: 3}
+  holeYoungSprites:
+  - {fileID: 21300000, guid: f488e8a796ab405d9d2e3b15211d20ba, type: 3}
+  - {fileID: 21300000, guid: c8995427b619401aa482ae4f35c70a17, type: 3}
+  - {fileID: 21300000, guid: 1f022dbe8a804ce2bf730304daae92a9, type: 3}
+  - {fileID: 21300000, guid: 9361eff3b5b2449c8ddd65f8a10705ff, type: 3}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1695220772}
+  - {fileID: 500000002}
+--- !u!114 &500000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b2893e1465a4fbc8106593383918ef2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameTitle: DIAMONDBACK
+  controls: "ARROWS OR WASD: STEER (HOLD TO SPEED UP)     EAT PREY TO GROW\nHAWK! HIDE IN A BURROW OR TALL GRASS"
+  showOnStart: 1
+  pauseAllowed: 1
+  notes:
+  - title: EASTERN DIAMONDBACK
+    text: 'North America''s largest venomous snake. It rattles a warning and would rather hide than bite. Habitat loss and killing left it endangered in North Carolina and nearly gone from Louisiana.'
+    image: {fileID: 21300000, guid: f9e44ba0abb841d9bd156eeee8957068, type: 3}
+  - title: GOPHER TORTOISE
+    text: 'Its burrows run up to 40 feet long and shelter over 350 other species. Habitat loss has made it federally threatened in the west of its range and state-protected elsewhere.'
+    image: {fileID: 21300000, guid: a0e48e572a0343b3b0124d43ff025e85, type: 3}
+  - title: EASTERN INDIGO SNAKE
+    text: 'The longest native snake in the US, up to 8 feet. It''s harmless to people but eats rattlesnakes. Federally threatened since 1978 from habitat loss, roads and the pet trade.'
+    image: {fileID: 21300000, guid: 783bb94b922342a3a6690dc3a812095a, type: 3}
+  - title: GOPHER FROG
+    text: 'It lives in tortoise burrows and breeds in ponds that dry up, so no fish eat its eggs. Lost ponds have made it rare. A cousin is federally endangered.'
+    image: {fileID: 21300000, guid: 023333ee901046f9a62f08270412175a, type: 3}
+  - title: STRIPED NEWT
+    text: 'Found only in Georgia and Florida, this tiny salamander needs sandy pine woods and fish-free ponds. Without fire, both grow over. Both states list it as threatened.'
+    image: {fileID: 21300000, guid: c6f90cd8779341ba8a7b5c2184b726d1, type: 3}
+  - title: EASTERN HOGNOSE SNAKE
+    text: 'When threatened it puffs up like a cobra and hisses. If that fails, it rolls over, tongue out, and plays dead. Harmless, yet often killed by people it fools.'
+    image: {fileID: 21300000, guid: 3dda21f15ed74bf097ecac8305250140, type: 3}
+  font: {fileID: 11400000, guid: e0f513def301aca40aef383df56553e8, type: 2}

@@ -13,10 +13,25 @@ public class ScoreManager : MonoBehaviour
     private bool isGameOver = false;
     private string highScoreKey = "HighScore_TurtleDrift";
     public TextMeshProUGUI highScoreText;
+    [Tooltip("Optional. Empty = a copy of Score Text is made just below it.")]
+    public TextMeshProUGUI livesText;
 
     void Awake()
     {
         instance = this;
+
+        if (livesText == null && scoreText != null)
+        {
+            livesText = Instantiate(scoreText, scoreText.transform.parent);
+            livesText.name = "LivesText";
+            RectTransform rt = livesText.rectTransform;
+            rt.anchoredPosition -= new Vector2(0f, scoreText.rectTransform.rect.height);
+        }
+    }
+
+    public void SetLives(int lives)
+    {
+        if (livesText != null) livesText.text = "LIVES: " + Mathf.Max(lives, 0);
     }
 
     void Start()

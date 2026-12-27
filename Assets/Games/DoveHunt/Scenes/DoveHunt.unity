@@ -8922,7 +8922,7 @@ MonoBehaviour:
   stepVolume: 0.2
   pumpDelay: 0.2
   music: {fileID: 8300000, guid: bbf0c9925d2444429c5412cc290bc1a0, type: 3}
-  musicVolume: 0.6
+  musicVolume: 0.5
   musicFadeOut: 1.5
   stingStart: {fileID: 8300000, guid: 2b9b443587d84964b761a8f8923d144b, type: 3}
   stingBag: {fileID: 8300000, guid: bbf23b4fb55d4267a2a3dea6e68bef14, type: 3}

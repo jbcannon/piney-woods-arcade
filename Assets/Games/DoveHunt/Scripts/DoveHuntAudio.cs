@@ -9,7 +9,7 @@ using UnityEngine;
 //  - Ambience: a breeze loop, plus each group (crickets, quail, doves) calling at random times,
 //    from a random side, at a random volume and pitch, so no two rounds sound the same.
 //    Each group is busier in the dark or in the light (follows the clock, like the sunrise).
-// M (MusicManager's mute) mutes the music and stings here too.
+// Shared settings (AudioPrefs): M mutes this music, N mutes the sound effects, ambience and stings.
 public class DoveHuntAudio : MonoBehaviour
 {
     public static DoveHuntAudio Instance;
@@ -42,7 +42,7 @@ public class DoveHuntAudio : MonoBehaviour
 
     [Header("Music (2:30, timed to the clock)")]
     public AudioClip music;
-    [Range(0f, 1f)] public float musicVolume = 0.6f;
+    [Range(0f, 1f)] public float musicVolume = 0.5f;   // same as every game (see Tools/audio/match_loudness.py)
     public float musicFadeOut = 1.5f;
     public AudioClip stingStart;
     public AudioClip stingBag;
@@ -62,7 +62,8 @@ public class DoveHuntAudio : MonoBehaviour
     private float duckUntil;
     private bool musicFading;
 
-    private bool Muted => MusicManager.instance != null && MusicManager.instance.IsMuted;
+    private bool Muted => AudioPrefs.MusicMuted;      // this game plays its own music
+    private static float Sfx => AudioPrefs.Sfx;       // shared sound effects volume
 
     private void Awake()
     {
@@ -95,7 +96,7 @@ public class DoveHuntAudio : MonoBehaviour
         {
             breezeSource.clip = breeze;
             breezeSource.loop = true;
-            breezeSource.volume = breezeVolume;
+            breezeSource.volume = breezeVolume * Sfx;
             breezeSource.Play();
         }
         foreach (AmbienceGroup g in groups)
@@ -113,7 +114,7 @@ public class DoveHuntAudio : MonoBehaviour
         {
             musicSource.clip = music;
             musicSource.loop = false;
-            musicSource.volume = Muted ? 0f : musicVolume;
+            musicSource.volume = musicVolume * AudioPrefs.Music;
             musicSource.Play();
         }
         PlaySting(stingStart);
@@ -124,7 +125,7 @@ public class DoveHuntAudio : MonoBehaviour
         // music level: muted, dipped under a sting, fading at the end, or normal
         if (!musicFading)
         {
-            float target = Muted ? 0f : (Time.unscaledTime < duckUntil ? musicVolume * duckLevel : musicVolume);
+            float target = (Time.unscaledTime < duckUntil ? musicVolume * duckLevel : musicVolume) * AudioPrefs.Music;
             musicSource.volume = Mathf.MoveTowards(musicSource.volume, target, Time.unscaledDeltaTime * 2f);
         }
         UpdateAmbience();
@@ -177,14 +178,14 @@ public class DoveHuntAudio : MonoBehaviour
         nextFx = (nextFx + 1) % fx.Length;
         s.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
         s.panStereo = 0f;
-        s.PlayOneShot(clip, vol * effectsVolume);
+        s.PlayOneShot(clip, vol * effectsVolume * Sfx);
     }
 
     // -- Music and stings ---------------------------------------------
     private void PlaySting(AudioClip clip)
     {
         if (clip == null) return;
-        stingSource.PlayOneShot(clip, Muted ? 0f : stingVolume);
+        stingSource.PlayOneShot(clip, stingVolume * Sfx);
         duckUntil = Time.unscaledTime + clip.length;
     }
 
@@ -224,7 +225,7 @@ public class DoveHuntAudio : MonoBehaviour
             nextAmb = (nextAmb + 1) % amb.Length;
             s.pitch = Random.Range(0.96f, 1.04f);
             s.panStereo = Random.Range(-0.8f, 0.8f);
-            s.PlayOneShot(g.clips[Random.Range(0, g.clips.Length)], g.volume * Random.Range(0.6f, 1f));
+            s.PlayOneShot(g.clips[Random.Range(0, g.clips.Length)], g.volume * Random.Range(0.6f, 1f) * Sfx);
         }
     }
 }

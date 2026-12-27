@@ -1,0 +1,26 @@
+=== 2. COTTON RATS  (save as 2_cotton_rats.png) ===
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+- Drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF) all around. No frame, no border, no text.
+- The scene sits on a small floating chunk of ground (like a diorama island), centered, filling most of the image.
+- 1-pixel dark outline around everything (very dark brown, not pure black).
+- Limited palette, about 16-24 earthy, slightly muted colors, like a Super Nintendo nature game. Light from the upper left. Accurate field-guide look.
+Subject: a wide landscape scene at true real-life scale. A hispid cotton rat (a small, chunky rat with coarse, grizzled brown-and-black fur, paler gray belly, small rounded ears and a short, scaly, dark tail) sits in the lower left among thick clumps of wiregrass, nibbling a grass seed head. The rat is SMALL, about the size of one wiregrass clump and shorter than the grass blades around it. In the upper right, a red-tailed hawk perches on a low branch of a longleaf pine and stares down at the rat. The hawk is clearly bigger than the rat, about three times its length. The pine trunk is thick and tall, running off the top of the image. Make the image landscape (wider than tall, 4:3).
+
+=== 4. WILD HOGS  (save as 4_wild_hogs.png) ===
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+- Drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF) all around. No frame, no border, no text.
+- The scene sits on a small floating chunk of ground (like a diorama island), centered, filling most of the image.
+- 1-pixel dark outline around everything (very dark brown, not pure black).
+- Limited palette, about 16-24 earthy, slightly muted colors, like a Super Nintendo nature game. Light from the upper left. Accurate field-guide look.
+Subject: two wild hogs (feral pigs) rooting in the sandy floor of a longleaf pine forest. They are dark gray-black with coarse bristly hair, a ridge of longer bristles along the back, long snouts, small upward tusks, and thin tails. One has its snout buried in the dirt, the other looks toward the viewer. Behind them the ground is torn up into rough furrows of upturned sand and dark soil, with clumps of wiregrass ripped out and lying on their sides. Undisturbed green wiregrass at the edges and a few longleaf pine trunks rising behind. Realistic, not cute.
+
+=== 5. THE GLOW  (save as 5_the_glow.png) ===
+Make a single pixel-art illustration for a retro 16-bit style educational nature game.
+- Drawn as true pixel art with chunky hard square pixels on a grid roughly 100-130 pixels wide. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat bright green background (#00FF00) all around. No frame, no border, no text.
+- The scene is a small oval cut-away of a dark underground tunnel, centered, filling most of the image.
+- 1-pixel dark outline around everything (very dark purple, not pure black).
+- Limited palette, about 16-24 colors. Slightly cartoonish and cute, but true to real photos.
+Subject: a southeastern pocket gopher sitting up in its dark tunnel, lit by the beam of a purple ultraviolet flashlight coming in from the upper left. Under the UV light the whole tunnel is deep blue-violet and the gopher's fur looks lavender-purple. Its chin, throat, cheeks and belly glow a soft, warm salmon-pink, with a faint pink halo around its body. A little cyan-blue glow on its whiskers, around its mouth and on its front claws. Small black eyes, tiny ears, two big front teeth. Colors are ONLY deep violet, lavender, soft salmon-pink and a touch of cyan: no neon green glow, no yellow, no orange.

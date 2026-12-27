@@ -1,0 +1,52 @@
+PINEY WOODS ARCADE - DIAMONDBACK GROUND ART
+Each block below is complete: paste ONE whole block into the image tool (ChatGPT or Grok). One image per block.
+Save the result as the file name in the block title, put it in Tools/art/incoming/, and tell Claude.
+Claude shrinks it to game size, maps it to the game palette and shows a preview before anything goes into the game.
+
+The most important thing: the ground must be QUIET. Small animals (about 10-16 pixels) and a patterned
+snake sit on top of it, so it needs low contrast, few details, and no busy texture.
+
+=====================================================================
+1. GROUND   -> db_ground_raw.png
+=====================================================================
+Make a single pixel-art background tile for a retro 16-bit style top-down nature game (like a Super Nintendo game).
+Style:
+- Exactly 2:1 wide image (for example 1536 x 768), drawn as true pixel art with chunky hard square pixels on a grid about 300 pixels wide and 150 pixels tall. No anti-aliasing, no blur, no smooth gradients.
+- Seen straight from above (top-down), flat even lighting, no strong shadows, no vignette, no frame, no text.
+- Very calm and low contrast: this is a background that small game characters walk on, so it must not compete with them.
+- Limited palette, about 6-8 colors, all close in brightness. Use these colors:
+  pale sand #c2bcb6, light sand #d8d2c8, soft gray #a8a29c, a few warm accents tan #c99a6e and light brown #a46c48.
+Subject:
+- The sandy floor of a longleaf pine sandhill forest in south Georgia: pale gray-tan sand.
+- A gentle, soft mottling of slightly lighter and darker sand patches (large soft shapes, not speckle noise).
+- Only a FEW scattered longleaf pine needles (long, thin, straight, in loose bundles of three) and maybe 2 or 3 small pine cones, spread out with lots of plain sand between them.
+- No grass clumps, no plants, no animals, no rocks, no paths, no holes.
+- Make it tile seamlessly left-right and top-bottom if you can.
+
+=====================================================================
+2. WIREGRASS TUFTS   -> db_wiregrass_raw.png
+=====================================================================
+Make a single pixel-art sprite sheet for a retro 16-bit style top-down nature game (like a Super Nintendo game).
+Style:
+- Large image (about 1024 x 512), true pixel art with chunky hard square pixels. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no text, no ground, no shadows on the ground.
+- A grid of 8 separate tufts (4 across, 2 down), each one alone in its own square with magenta all around it, all about the same size.
+- Limited palette, about 6 colors: olive #5c6a3e, gray-green #85905a, green #44703a, pale straw tips #b2b47e, dark outline #1e120c.
+Subject:
+- Clumps of wiregrass (Aristida stricta), the fine bunchgrass of longleaf pine forests, seen from the front and slightly above.
+- Each tuft: a fountain of very thin, wiry, slightly curving blades spraying up and out from a small base, a few pale straw-colored tips.
+- Open and airy, with clear gaps between the blades (something hiding behind should show through).
+- Vary them a little: some taller, some wider, some leaning left or right.
+
+=====================================================================
+3. GOPHER TORTOISE BURROW (optional)   -> db_burrow_raw.png
+=====================================================================
+Make a single pixel-art sprite for a retro 16-bit style top-down nature game (like a Super Nintendo game).
+Style:
+- Square image (about 1024 x 1024), true pixel art with chunky hard square pixels on a grid about 32 x 32. No anti-aliasing, no blur, no smooth gradients.
+- Solid flat magenta background (#FF00FF). No frame, no text.
+- Limited palette, about 6 colors: dark hole #0e0c16, rim #3d3846, pale sand #c2bcb6, bright sand #f4f0e4, tan #c99a6e, outline #1e120c.
+Subject:
+- A gopher tortoise burrow seen from above and slightly in front: a dark half-moon opening (flat bottom, rounded top, shaped like a tortoise shell) leading down into the ground.
+- In front of it, a fan-shaped "apron" of bright loose sand the tortoise has kicked out, spreading wider as it gets further from the hole.
+- No tortoise, no plants.

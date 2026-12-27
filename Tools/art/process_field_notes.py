@@ -17,13 +17,18 @@ CROPS = {
     'note_filter': (300, 870),
 }
 
-def process(name, width, colors=24):
+def process(name, width, colors=24, bg='magenta', out_name=None, loose=False):
     im = Image.open(os.path.join(HERE, 'incoming', name + '_raw.png')).convert('RGBA')
     a = np.array(im)
     # magenta background (some ChatGPT images): make it transparent
     r, g, b = [a[..., i].astype(int) for i in range(3)]
-    magenta = (r > g + 60) & (b > g + 60)   # magenta and its blended fringe
-    a[magenta, 3] = 0
+    if bg == 'green':   # for art that is itself pink/purple
+        back = (g > r + 60) & (g > b + 60)
+    else:
+        back = (r > g + 60) & (b > g + 60)   # magenta and its blended fringe
+        if loose:   # thin grass and needles: also drop pixels half-mixed with magenta
+            back |= (r > g + 25) & (b > g + 20) & (r > 110)
+    a[back, 3] = 0
     if name in CROPS:
         x0, x1 = CROPS[name]
         a[:, :x0, 3] = 0
@@ -56,7 +61,7 @@ def process(name, width, colors=24):
     near2 = m2[:-2, 1:-1] | m2[2:, 1:-1] | m2[1:-1, :-2] | m2[1:-1, 2:]
     out[near2 & ~mp] = OUTLINE
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
-    path = os.path.join(HERE, 'out', f'{name}_{width}.png')
+    path = os.path.join(HERE, 'out', out_name or f'{name}_{width}.png')
     Image.fromarray(out).save(path)
     return path
 

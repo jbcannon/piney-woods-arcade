@@ -43,9 +43,9 @@ public class TurtleReadyCard : MonoBehaviour
         new FieldNote { title = "RARE MUSSELS",
             text = "Flint River mussels include the endangered Gulf moccasinshell, oval pigtoe and shinyrayed pocketbook, and the threatened purple bankclimber." },
         new FieldNote { title = "BLUE HOLES",
-            text = "Blue holes are springs where cool, clear groundwater from the Floridan aquifer wells up into the river. On hot summer days, striped bass crowd into them to stay cool." },
+            text = "Springs where cool, clear water from the Floridan aquifer wells up into the river. On hot summer days, striped bass crowd into them to stay cool." },
         new FieldNote { title = "GONE FISHING",
-            text = "A mother mussel waves a fleshy lure that looks like a minnow. When a bass bites, it gets a mouthful of baby mussels. They cling to its gills for a few weeks, then drop off somewhere new." },
+            text = "A mother mussel waves a minnow-shaped lure. When a bass bites, it gets a mouthful of baby mussels that ride its gills, then drop off somewhere new." },
     };
 
     static int nextNote = -1;                // remembered across restarts
