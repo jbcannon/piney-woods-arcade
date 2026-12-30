@@ -16,7 +16,7 @@ public class DoveController : MonoBehaviour
     public float jinkSpeed = 0.5f;        // speed can change by +/- this fraction
     public float jinkEase = 8f;           // how quickly it swings into the new path
     public float minFlyY = 0f;            // keeps jinks inside the sky
-    public float maxFlyY = 4f;
+    public float maxFlyY = 3.1f;          // plus the wave, this stays just under the score strip
 
     [Header("Flare (dodge when a shot goes by)")]
     public float flareRadius = 3f;        // doves this close to the shot's path flare
@@ -53,6 +53,8 @@ public class DoveController : MonoBehaviour
 
     [Header("Art")]
     public DoveLook[] looks;
+    public Sprite hitFlash;               // solid white dove, shown for a blink when it is hit
+    public float hitFlashTime = 0.08f;
     public float flapFps = 10f;           // wing frames per second (each bird varies +/-20%)
 
     private DoveLook look;
@@ -134,7 +136,7 @@ public class DoveController : MonoBehaviour
         // Horizontal movement
         float newX = transform.position.x + velocity.x * Time.deltaTime;
 
-        // Gentle sine wave on Y — each dove has a random phase offset
+        // Gentle sine wave on Y - each dove has a random phase offset
         // so they don't all bob in sync
         float newY = startY + Mathf.Sin((stateTimer * swoopFrequency) + swoopOffset) * swoopAmplitude;
 
@@ -237,12 +239,13 @@ public class DoveController : MonoBehaviour
     public void GetHit()
     {
         if (currentState != DoveState.Flying) return;
+        if (GameOverManager.Instance != null && GameOverManager.Instance.IsOver) return;   // too late to count
         SetState(DoveState.Hit);
         if (look != null && sr != null) sr.sprite = look.flopUp != null ? look.flopUp : look.limp;   // goes limp
         StartCoroutine(HitFlash());
         velocity = new Vector2(velocity.x * 0.5f, 1.5f);   // small pop up, then it drops
         spin = (Random.value < 0.5f ? -1f : 1f) * Random.Range(spinMin, spinMax);
-        flopTimer = Random.Range(flopMin, flopMax);
+        flopTimer = hitFlashTime + Random.Range(flopMin, flopMax);   // the wings start flopping after the flash
         bounced = false;
 
         // Score right away (not when it lands) and puff feathers
@@ -253,9 +256,13 @@ public class DoveController : MonoBehaviour
 
     private System.Collections.IEnumerator HitFlash()
     {
-        if (sr != null) sr.color = Color.white;
-        yield return new WaitForSeconds(0.08f);
-        if (sr != null) sr.color = new Color(0.4f, 0.4f, 0.4f);
+        if (sr == null) yield break;
+        // White is a sprite's normal color, so a real flash needs an all-white picture of the bird
+        Sprite limp = sr.sprite;
+        if (hitFlash != null) sr.sprite = hitFlash;
+        yield return new WaitForSeconds(hitFlashTime);
+        if (hitFlash != null && sr.sprite == hitFlash) sr.sprite = limp;
+        sr.color = new Color(0.4f, 0.4f, 0.4f);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

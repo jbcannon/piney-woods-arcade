@@ -1,53 +1,48 @@
 using UnityEngine;
+using UnityEngine.UI;
 
-// Pocket Gopher Dig: the sand load meter, top left of the screen.
-// One pip per tile of sand the gopher is carrying. Blinks when full.
-// Created by GopherPlayer; no setup needed in the scene.
+// Pocket Gopher Dig: the sand load meter, in the score strip next to the lives.
+// One pip per tile of sand the gopher is carrying, in two rows. Blinks when full.
+// Created by GopherGame; no setup needed in the scene.
 public class GopherLoadMeter : MonoBehaviour
 {
     public Color fullPipColor = new Color32(222, 200, 150, 255);    // pale sand
-    public Color emptyPipColor = new Color32(60, 44, 34, 255);
+    public Color emptyPipColor = new Color32(84, 64, 48, 255);
     public Color blinkColor = new Color32(230, 90, 60, 255);
     public float blinkRate = 4f;                                      // blinks per second when full
 
-    SpriteRenderer[] pips;
-    int load, max;
+    Image[] pips;
+    int load;
 
-    // Pips start at this point (art pixels from the screen center), going right.
-    public void Build(int maxLoad, int pixelsPerUnit, Vector2 startPx)
+    // x = left edge, in canvas units from the left end of the strip (6 units = 1 art pixel)
+    public static GopherLoadMeter Create(RectTransform strip, int maxLoad, float x)
     {
-        max = maxLoad;
-        const int w = 4, h = 7, gap = 2;
-        Texture2D t = new Texture2D(w, h);
-        t.filterMode = FilterMode.Point;
-        for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++) t.SetPixel(x, y, Color.white);
-        t.Apply();
-        Sprite pip = Sprite.Create(t, new Rect(0, 0, w, h), new Vector2(0f, 0.5f), pixelsPerUnit);
-
-        pips = new SpriteRenderer[max];
-        for (int i = 0; i < max; i++)
+        const float w = 24f, h = 42f, gap = 12f, rowGap = 6f;
+        int perRow = Mathf.CeilToInt(maxLoad / 2f);
+        var meter = new GameObject("LoadMeter", typeof(RectTransform)).AddComponent<GopherLoadMeter>();
+        meter.transform.SetParent(strip, false);
+        meter.pips = new Image[maxLoad];
+        for (int i = 0; i < maxLoad; i++)
         {
-            SpriteRenderer sr = new GameObject("Pip").AddComponent<SpriteRenderer>();
-            sr.transform.SetParent(transform, false);
-            sr.sprite = pip;
-            sr.sortingOrder = 50;
-            sr.transform.position = new Vector3(startPx.x + i * (w + gap), startPx.y, 0) / pixelsPerUnit;
-            pips[i] = sr;
+            Image img = new GameObject("Pip", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            RectTransform rt = img.rectTransform;
+            rt.SetParent(strip, false);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 0.5f);
+            rt.sizeDelta = new Vector2(w, h);
+            float y = (h + rowGap) / 2f * (i < perRow ? 1f : -1f);      // top row fills first
+            rt.anchoredPosition = new Vector2(x + i % perRow * (w + gap), y);
+            img.raycastTarget = false;
+            meter.pips[i] = img;
         }
-        Show(0);
+        return meter;
     }
 
-    public void Show(int newLoad)
-    {
-        load = newLoad;
-    }
+    public void Show(int newLoad) { load = newLoad; }
 
     void Update()
     {
         if (pips == null) return;
-        bool full = load >= max;
-        bool blinkOn = full && Mathf.Repeat(Time.time * blinkRate, 1f) < 0.5f;
+        bool blinkOn = load >= pips.Length && Mathf.Repeat(Time.time * blinkRate, 1f) < 0.5f;
         for (int i = 0; i < pips.Length; i++)
             pips[i].color = i < load ? (blinkOn ? blinkColor : fullPipColor) : emptyPipColor;
     }

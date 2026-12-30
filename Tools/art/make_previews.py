@@ -22,6 +22,7 @@ SMALL = ImageFont.load_default(12)
 
 TD = ASSETS / "TurtleDrift" / "Sprites"
 DH = ASSETS / "DoveHunt" / "Sprites"
+SOURCE = Path(__file__).with_name("source")      # old art, no longer in the game
 
 
 def label(img, text, sub=None):
@@ -111,7 +112,7 @@ def turtle_scene(after, fg_native=False, kelp_kw=None, kelp_img=None, kelp_img2=
         fg = pixelize(fg, 349, 108, ["ink", "water", "teal", "purple"]) if after else smooth(fg, 349, 108)
 
     turtle_src = Image.open(TD / "Turtle (1).png")
-    kelp_src = Image.open(TD / "kelp1.png")
+    kelp_src = Image.open(SOURCE / "kelp1.png")
     if after:
         turtle = pixelize(turtle_src, **TURTLE_KW)
         kelp = kelp_img or pixelize(kelp_src, **(kelp_kw or KELP_A_KW))
@@ -153,9 +154,9 @@ HUNTER_RAMPS = ["skin", "blaze", "pine", "straw", "bark", "ink"]
 
 
 def dove_scene(after):
-    bg_src = Image.open(DH / "sunflowers_4_golden.png")
-    dove_src = Image.open(DH / "dove4.png")
-    hunter_src = Image.open(DH / "dove-hunter.png")
+    bg_src = Image.open(SOURCE / "sunflowers_4_golden.png")
+    dove_src = Image.open(SOURCE / "dove4.png")
+    hunter_src = Image.open(SOURCE / "dove-hunter.png")
     if after:
         bg = pixelize(bg_src, 360, 172, SUN_RAMPS)
         dove_small = pixelize(dove_src, 16, ramps=DOVE_RAMPS)
@@ -188,9 +189,9 @@ def closeups():
     zoom = 8
     items = [
         ("turtle", Image.open(TD / "Turtle (1).png"), TURTLE_KW),
-        ("kelp A", Image.open(TD / "kelp1.png"), KELP_A_KW),
-        ("kelp B", Image.open(TD / "kelp1.png"), KELP_B_KW),
-        ("dove 26px", Image.open(DH / "dove4.png"), dict(width=26, ramps=DOVE_RAMPS)),
+        ("kelp A", Image.open(SOURCE / "kelp1.png"), KELP_A_KW),
+        ("kelp B", Image.open(SOURCE / "kelp1.png"), KELP_B_KW),
+        ("dove 26px", Image.open(SOURCE / "dove4.png"), dict(width=26, ramps=DOVE_RAMPS)),
     ]
     panels = []
     for name, src, kw in items:

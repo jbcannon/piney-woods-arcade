@@ -10,7 +10,7 @@ Best on a computer with a keyboard.
 
 | Game | Status | What it's about |
 |---|---|---|
-| Turtle Drift | Playable | Guide a Barbour's map turtle through swaying underwater plants. |
+| Turtle Drift | Playable | Guide a Barbour's map turtle down a tea-dark blackwater creek, past snags, cypress knees and gators. |
 | Dove Hunt | Playable | Sunrise over a sunflower field. Bag your limit before the clock or your shells run out. |
 | Diamondback | Playable | Hunt the wiregrass as an eastern diamondback. Watch for hawks and hide in tortoise burrows. |
 | Pocket Gopher Dig | Coming soon | Tunnel through the sandhills, dodge pine snakes and fire ants, and dig up fossils. |
@@ -52,5 +52,5 @@ The Python scripts need Python 3 with Pillow, NumPy and SciPy (one audio script 
 - Created by Jeffery B. Cannon, [landscapeecology.org](https://landscapeecology.org).
 - Built with help from Claude (Opus 5.6), Anthropic's AI model, for coding and for the art and audio scripts.
 - Music and most sound effects: original, made with the scripts in `Tools/audio/`.
-- Animal recordings (mourning doves, rattlesnake, red-tailed hawk, fox squirrel): CC0 sounds from [Freesound](https://freesound.org) by nathankwright, thekingofgeeks360, logee72, craigsmith, loganzsound and mzimny.
+- Animal recordings (mourning doves, crickets, rattlesnake, red-tailed hawk, fox squirrel): CC0 sounds from [Freesound](https://freesound.org) by nathankwright, thekingofgeeks360, logee72, craigsmith, loganzsound, mzimny and TRP.
 - Font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38, SIL Open Font License.

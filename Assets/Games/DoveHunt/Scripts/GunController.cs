@@ -55,6 +55,8 @@ public class GunController : MonoBehaviour
 
     private void Update()
     {
+        if (FieldNoteCard.IsOpen) return;        // ready card or pause: hold still
+
         UpdateFacing();
 
         if (!isReloading)
@@ -85,7 +87,7 @@ public class GunController : MonoBehaviour
         gunLocal.x = facingRight ? shoulderX : -shoulderX;
         transform.localPosition = gunLocal;
 
-        // Always set flipY based on current facing — can never get out of sync
+        // Always set flipY based on current facing - can never get out of sync
         if (gunSprite != null) gunSprite.flipY = !facingRight;
         if (farArmSprite != null) farArmSprite.flipY = !facingRight;
         if (headSprite != null) headSprite.flipX = !facingRight;
@@ -133,17 +135,17 @@ public class GunController : MonoBehaviour
 
     private void HandleFiring()
     {
-        // No shooting while the ready card is up, on the click that closes it, or after the round ends
-        if (DoveHuntReadyCard.Showing || DoveHuntReadyCard.StartedThisFrame) return;
+        // No shooting on the click that closes the ready card, or after the round ends
+        if (FieldNoteCard.ClosedFrame == Time.frameCount) return;
         if (GameOverManager.Instance != null && GameOverManager.Instance.IsOver) return;
 
         // Click (not on a UI button) or Space
         bool overUI = UnityEngine.EventSystems.EventSystem.current != null &&
                       UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
-        bool shootPressed = (Input.GetMouseButtonDown(0) && !overUI) || Input.GetKeyDown(KeyCode.Space);
+        bool shootPressed = (Input.GetMouseButtonDown(0) && !overUI) || GameKeys.Pressed(GameKeys.Shoot);
 
         // Manual reload with R key
-        if (Input.GetKeyDown(KeyCode.R) && !isReloading &&
+        if (GameKeys.Pressed(GameKeys.Reload) && !isReloading &&
             HUDManager.Instance.GetShellsInChamber() < 3)
         {
             StartCoroutine(ManualReload());

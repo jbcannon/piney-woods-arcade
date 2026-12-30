@@ -22,7 +22,7 @@ from PIL import Image
 from pixelize import load_palette, to_oklab, hex_to_rgb
 
 ROOT = Path(__file__).resolve().parents[2]
-DH = ROOT / "Assets" / "Games" / "DoveHunt" / "Sprites"
+DH = Path(__file__).with_name("source")      # the original backgrounds
 OUT = Path(__file__).with_name("out")
 OUT.mkdir(exist_ok=True)
 

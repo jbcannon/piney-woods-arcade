@@ -39,7 +39,7 @@ public class ShellCasing : MonoBehaviour
         }
 
         // Check for E key pickup when player is nearby
-        if (Input.GetKeyDown(KeyCode.E))
+        if (!FieldNoteCard.IsOpen && !(GameOverManager.Instance != null && GameOverManager.Instance.IsOver) && GameKeys.Pressed(GameKeys.PickUp))
         {
             TryPickup();
         }
@@ -52,7 +52,7 @@ public class ShellCasing : MonoBehaviour
         if (player == null) return;
 
         float dist = Vector2.Distance(transform.position, player.transform.position);
-        if (dist < pickupRadius)  // pickup radius — tune in Inspector later
+        if (dist < pickupRadius)  // pickup radius - tune in Inspector later
         {
             DoveHuntScoreManager.Instance?.RegisterShellPickup(transform.position);
             DoveHuntAudio.Instance?.Pickup();

@@ -27,6 +27,13 @@ public class FieldNoteCard : MonoBehaviour
     public bool showOnStart = true;          // false = the game calls ShowReady() itself
     public bool pauseAllowed = true;         // a game can turn this off (for example on its game over screen)
 
+    public bool clickStarts = false;         // true = a click or screen tap also starts the run
+
+    [Header("Choice on the ready card (optional, like Dove Hunt's gun)")]
+    public string[] choices;                 // empty = no choice. Up/Down or the small triangles change it
+    public int choice;
+    public System.Action<int> onChoice;      // called with the new choice when the player changes it
+
     [Header("Field Notes")]
     public FieldNote[] notes;
 
@@ -61,6 +68,9 @@ public class FieldNoteCard : MonoBehaviour
     public string creditUrl = "https://landscapeecology.org";
     Image picImg;
     RectTransform picRt;
+    GameObject choiceRow;
+    TMP_Text choiceText;
+    readonly System.Collections.Generic.List<RectTransform> arrows = new System.Collections.Generic.List<RectTransform>();
 
     void Start()
     {
@@ -114,7 +124,8 @@ public class FieldNoteCard : MonoBehaviour
         controlsText.text = controls;        // a game may change it between levels
         promptText.text = m == Mode.Paused
             ? "ESC OR P: PLAY   Q: MENU   M: MUSIC   N: SOUND"
-            : "PRESS SPACE TO START";
+            : clickStarts ? "PRESS SPACE OR CLICK TO START" : "PRESS SPACE TO START";
+        if (choiceRow != null) choiceRow.SetActive(m == Mode.Ready);
         creditText.gameObject.SetActive(m == Mode.Paused && !string.IsNullOrEmpty(credit));
         root.SetActive(true);
         ShowNote(current);
@@ -150,7 +161,10 @@ public class FieldNoteCard : MonoBehaviour
 
         if (mode == Mode.Ready)
         {
-            if (GameKeys.Pressed(GameKeys.PlayAgain)) Close();
+            if (GameKeys.Pressed(GameKeys.Up)) ChangeChoice(-1);
+            if (GameKeys.Pressed(GameKeys.Down)) ChangeChoice(1);
+            bool click = clickStarts && Input.GetMouseButtonDown(0) && !OverArrow(Input.mousePosition);
+            if (GameKeys.Pressed(GameKeys.PlayAgain) || click) Close();
         }
         else
         {
@@ -182,13 +196,32 @@ public class FieldNoteCard : MonoBehaviour
         ShowNote(current);
     }
 
+    bool HasChoices => choices != null && choices.Length > 0;
+
+    void ChangeChoice(int dir)
+    {
+        if (!HasChoices) return;
+        choice = (choice + dir + choices.Length) % choices.Length;
+        choiceText.text = choices[choice];
+        onChoice?.Invoke(choice);
+    }
+
+    // True if a click landed on one of the triangles (so it doesn't also start the run).
+    bool OverArrow(Vector2 screenPos)
+    {
+        foreach (RectTransform rt in arrows)
+            if (rt.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(rt, screenPos, null))
+                return true;
+        return false;
+    }
+
     void ShowNote(int i)
     {
         if (!HasNotes) return;
         FieldNote note = notes[i];
         titleText.text = note.title;
         bodyText.text = note.text;
-        countText.text = (i + 1) + " / " + notes.Length;
+        countText.text = (i + 1) + "/" + notes.Length;
         picImg.sprite = note.image;
         picImg.color = note.image != null ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.6f);
         artText.enabled = note.image == null;
@@ -262,8 +295,18 @@ public class FieldNoteCard : MonoBehaviour
         // note count with flip arrows on each side, under the picture
         float countY = rowY - PIC_H / 2f - 24f;
         countText = MakeText(card.transform, "", 24, noteColor, new Vector2(picX, countY), new Vector2(200, 40));
-        MakeArrow(card.transform, new Vector2(picX - 150f, countY), -1);
-        MakeArrow(card.transform, new Vector2(picX + 150f, countY), 1);
+        MakeArrow(card.transform, new Vector2(picX - 150f, countY), -1, () => Flip(-1));
+        MakeArrow(card.transform, new Vector2(picX + 150f, countY), 1, () => Flip(1));
+
+        // optional choice with up / down triangles, under the fact text
+        if (HasChoices)
+        {
+            choice = Mathf.Clamp(choice, 0, choices.Length - 1);
+            choiceRow = MakeRect("Choice", card.transform, new Vector2(textLeft + textWidth / 2f, countY), new Vector2(textWidth, 40));
+            choiceText = MakeText(choiceRow.transform, choices[choice], 28, headingColor, Vector2.zero, new Vector2(textWidth - 160f, 40));
+            MakeArrow(choiceRow.transform, new Vector2(-300f, 0), -1, () => ChangeChoice(-1), -90f);   // points up
+            MakeArrow(choiceRow.transform, new Vector2(300f, 0), 1, () => ChangeChoice(1), -90f);      // points down
+        }
 
         // controls strip (bottom)
         float stripH = 150f;
@@ -288,8 +331,8 @@ public class FieldNoteCard : MonoBehaviour
         creditText.gameObject.AddComponent<CreditLink>().Setup(creditText, creditUrl, faded);
     }
 
-    // Pixel triangle button. dir = -1 points left, 1 points right.
-    void MakeArrow(Transform parent, Vector2 pos, int dir)
+    // Pixel triangle button. dir = -1 points left, 1 points right. Turned -90: left becomes up, right becomes down.
+    void MakeArrow(Transform parent, Vector2 pos, int dir, System.Action onClick, float turn = 0f)
     {
         const int w = 8, h = 15;             // art pixels
         var tex = new Texture2D(w, h) { filterMode = FilterMode.Point };
@@ -303,6 +346,8 @@ public class FieldNoteCard : MonoBehaviour
         var sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 1f);
 
         var go = MakeRect(dir > 0 ? "NextArrow" : "PrevArrow", parent, pos, new Vector2(w * 4f, h * 4f));
+        go.transform.localRotation = Quaternion.Euler(0f, 0f, turn);
+        arrows.Add((RectTransform)go.transform);
         var img = go.AddComponent<Image>();
         img.sprite = sprite;
         img.color = borderColor;
@@ -310,7 +355,7 @@ public class FieldNoteCard : MonoBehaviour
         btn.navigation = new Navigation { mode = Navigation.Mode.None };
         btn.onClick.AddListener(() =>
         {
-            Flip(dir);
+            onClick();
             // drop focus so Space starts the game instead of "clicking" the arrow again
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         });

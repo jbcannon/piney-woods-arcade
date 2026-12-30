@@ -50,18 +50,9 @@ public class SunriseManager : MonoBehaviour
 
     private void UpdateProgress()
     {
-        if (HUDManager.Instance == null) return;
-
-        int totalShots = HUDManager.Instance.GetTotalShots();
-        int shotsFired = HUDManager.Instance.GetShotsFired();
-        int bagLimit = HUDManager.Instance.bagLimit;
-        int kills = HUDManager.Instance.GetKills();
-
-        // Progress is whichever is highest: time used, shells used, or doves bagged
-        float shotProgress = totalShots > 0 ? (float)shotsFired / totalShots : 0f;
-        float killProgress = bagLimit > 0 ? (float)kills / bagLimit : 0f;
-        float clockProgress = DoveHuntScoreManager.Instance != null ? DoveHuntScoreManager.Instance.GetClockProgress() : 0f;
-        float progress = Mathf.Max(clockProgress, Mathf.Max(shotProgress, killProgress));
+        // The sky follows the round clock only, so the morning is the same length every time
+        if (DoveHuntScoreManager.Instance == null) return;
+        float progress = DoveHuntScoreManager.Instance.GetClockProgress();
 
         // Which phase should we be showing? The last start point we've passed.
         int targetPhase = 0;

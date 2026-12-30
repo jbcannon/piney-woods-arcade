@@ -20,6 +20,7 @@ def backgrounds():
     import dove_field as fld
     from dove_preview import phase_tints, BG_NAMES
     import dove_pines
+    from sky_dither import soft_bands
     # Jeff's pick: the painting's original colors (no palette snap, no dither), plowed field,
     # longleaf woods behind the power line
     bgs = dove_bg.build_final()                         # original colors, banded sky, brighter predawn
@@ -31,7 +32,7 @@ def backgrounds():
     out = {}
     for name, bg, t in zip(BG_NAMES, bgs, tints):
         img = fld.compose_simple(bg, tint=t, line=line, fg=[], extras=extras, pines=woods)
-        out[f"dove_bg_{name.split('_', 1)[1]}"] = img.convert("RGB")
+        out[f"dove_bg_{name.split('_', 1)[1]}"] = soft_bands(img)          # Jeff's pick: soft dithered edges between the sky bands
     return out
 
 

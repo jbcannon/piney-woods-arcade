@@ -51,7 +51,7 @@ public class GopherPickup : MonoBehaviour
             _ => null,                                        // glowing things: placeholder art for now
         };
         sr.sprite = art != null ? art : MakeSprite();
-        sr.sortingOrder = IsGlow ? 31 : 1;                   // buried in the soil; glowing things show over the UV tint
+        sr.sortingOrder = IsGlow ? 31 : 2;                   // in the soil, over the light shafts; glowing things show over the UV tint
         glowPhase = Random.Range(0f, 6.28f);
         transform.position = soil.PixelToWorld(pos);
         if (IsFossil) MakeTwinkle();

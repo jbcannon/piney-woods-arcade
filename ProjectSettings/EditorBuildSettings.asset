@@ -17,7 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Games/Diamondback/Scenes/Diamondback.unity
     guid: a57d7aedc375e1847b035e82453fe5d2
-  - enabled: 0
+  - enabled: 1
     path: Assets/Games/PocketGopher/Scenes/PocketGopher.unity
     guid: 0811fb0e2e7290f468a4be6365076a59
   m_configObjects:

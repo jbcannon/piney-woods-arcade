@@ -182,6 +182,7 @@ def export():
     png = DEST / "db_sky.png"
     strip(TOP, heights=TALL).save(png)
     meta = png.with_name(png.name + ".meta")
+    if meta.exists(): return print(png)          # keep its settings: the game needs Read/Write on for this one
     tpl = (DEST / "db_life.png.meta").read_text()
     guid = re.search(r"^guid: (\w+)", meta.read_text(), re.M).group(1) if meta.exists() else uuid.uuid4().hex
     meta.write_text(re.sub(r"^guid: \w+", f"guid: {guid}", tpl, flags=re.M), newline="\n")

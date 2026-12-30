@@ -1,23 +1,14 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using TMPro;
 
+// Ends a Dove Hunt round (clock ran out, bag full, or out of shells): stops everything, then shows
+// the shared GameOverCard, which counts the end bonuses into the score.
 public class GameOverManager : MonoBehaviour
 {
     public static GameOverManager Instance;
 
-    [Header("Panel")]
-    public GameObject gameOverPanel;
-
-    [Header("Text Elements")]
-    public TextMeshProUGUI killsText;       // DOVES: 9 / 12
-    public TextMeshProUGUI scoreTallyText;  // SCORE: counts up
-    public TextMeshProUGUI highScoreText;   // shows each bonus while it counts, then BEST
-
-    [Header("Tally Settings")]
-    public float bonusDuration = 1.5f;      // max seconds each bonus takes to count
-    public float pause = 0.6f;              // pause between steps
+    public float cardDelay = 1f;             // see the last bird fall before the card shows
 
     private bool gameOver = false;
     public bool IsOver => gameOver;
@@ -41,114 +32,31 @@ public class GameOverManager : MonoBehaviour
         DoveSpawner spawner = FindFirstObjectByType<DoveSpawner>();
         if (spawner != null) spawner.StopSpawning();
 
-        // Show panel and start tally
-        gameOverPanel.SetActive(true);
-        StartCoroutine(TallyScore());
+        StartCoroutine(ShowCard());
     }
 
-    private IEnumerator TallyScore()
+    private IEnumerator ShowCard()
     {
-        // Wait a frame so the last dove's points land (the bag limit ends the game
-        // before the score manager hears about that kill)
-        yield return null;
+        // The wait also lets the last dove's points land (a full bag ends the round
+        // just before the score manager hears about that kill)
+        yield return new WaitForSeconds(cardDelay);
 
         DoveHuntScoreManager sm = DoveHuntScoreManager.Instance;
-        int kills = HUDManager.Instance.GetKills();
-        int oldBest = sm.GetHighScore();
-        int score = sm.GetRawScore();
-        int seconds = Mathf.CeilToInt(sm.GetTimeLeft());
-        int shells = sm.GetShellsLeft();
-        int gunBonus = sm.GetGunBonus();
-        int finalScore = sm.CalculateFinalScore();   // also saves the high score
+        HUDManager hud = HUDManager.Instance;
 
-        killsText.text = "DOVES: " + kills + " / " + HUDManager.Instance.bagLimit;
-        scoreTallyText.text = "SCORE: " + score;
-        highScoreText.text = "";
-        yield return new WaitForSeconds(pause);
+        var bonuses = new List<GameOverCard.Bonus>();
+        Add(bonuses, "LIMIT BAGGED!", sm.GetBagBonus());
+        Add(bonuses, "TIME LEFT " + DoveHuntScoreManager.FormatTime(sm.GetTimeLeft()), sm.GetTimeBonus());
+        Add(bonuses, "SHELLS LEFT " + sm.GetShellsLeft(), sm.GetAmmoBonus());
+        Add(bonuses, DoveHuntReadyCard.GunName + " BONUS x" + DoveHuntReadyCard.GunBonus.ToString("0.##"), sm.GetGunBonus(),
+            () => DoveHuntAudio.Instance?.PowerUp());
 
-        // Bag bonus: filled the limit
-        int bagBonus = sm.GetBagBonus();
-        if (bagBonus > 0)
-        {
-            highScoreText.text = "LIMIT BAGGED!  +" + bagBonus;
-            int from = score;
-            for (float t = 0f; t < 0.8f; t += Time.deltaTime)
-            {
-                scoreTallyText.text = "SCORE: " + Mathf.RoundToInt(Mathf.Lerp(from, from + bagBonus, t / 0.8f));
-                yield return null;
-            }
-            score = from + bagBonus;
-            scoreTallyText.text = "SCORE: " + score;
-            yield return new WaitForSeconds(pause * 1.5f);
-        }
-
-        // Time bonus: leftover clock runs down into the score
-        if (seconds > 0)
-        {
-            float step = Mathf.Min(0.05f, bonusDuration / seconds);
-            for (int s = seconds; s >= 0; s--)
-            {
-                highScoreText.text = "TIME LEFT  " + DoveHuntScoreManager.FormatTime(s);
-                scoreTallyText.text = "SCORE: " + score;
-                if (s > 0) score += sm.timeBonusPerSecond;
-                yield return new WaitForSeconds(step);
-            }
-            yield return new WaitForSeconds(pause);
-        }
-
-        // Ammo bonus: each unused shell counts in
-        if (shells > 0)
-        {
-            float step = Mathf.Min(0.08f, bonusDuration / shells);
-            for (int n = shells; n >= 0; n--)
-            {
-                highScoreText.text = "SHELLS LEFT  " + n;
-                scoreTallyText.text = "SCORE: " + score;
-                if (n > 0) score += sm.ammoBonusPerShell;
-                yield return new WaitForSeconds(step);
-            }
-            yield return new WaitForSeconds(pause);
-        }
-
-        // Gun bonus: power-up sound, the line pops, then the bonus counts in
-        if (gunBonus > 0)
-        {
-            highScoreText.text = DoveHuntReadyCard.GunName + " BONUS  x" + DoveHuntReadyCard.GunBonus.ToString("0.##") + "  +" + gunBonus;
-            DoveHuntAudio.Instance?.PowerUp();
-            StartCoroutine(Pop(highScoreText.transform));
-            int from = score;
-            for (float t = 0f; t < 0.8f; t += Time.deltaTime)
-            {
-                scoreTallyText.text = "SCORE: " + Mathf.RoundToInt(Mathf.Lerp(from, from + gunBonus, t / 0.8f));
-                yield return null;
-            }
-            yield return new WaitForSeconds(pause * 1.5f);
-        }
-
-        scoreTallyText.text = "SCORE: " + finalScore;
-        highScoreText.text = finalScore > oldBest ? "NEW BEST!" : "BEST: " + oldBest;
+        string title = sm.BagFull() ? "LIMIT BAGGED!" : "ROUND OVER";
+        GameOverCard.Show("DoveHunt", title, sm.GetFinalScore(), "DOVES " + hud.GetKills() + "/" + hud.bagLimit, bonuses);
     }
 
-    // Quick "pop": grows past full size, then settles back
-    private IEnumerator Pop(Transform t)
+    private static void Add(List<GameOverCard.Bonus> list, string label, int points, System.Action onStart = null)
     {
-        Vector3 baseScale = t.localScale;
-        for (float k = 0f; k < 0.35f; k += Time.deltaTime)
-        {
-            float s = 1f + 0.35f * Mathf.Sin(k / 0.35f * Mathf.PI) * (1f - k / 0.35f * 0.5f);
-            t.localScale = baseScale * s;
-            yield return null;
-        }
-        t.localScale = baseScale;
-    }
-
-    public void Restart()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    public void GoToMenu()
-    {
-        SceneManager.LoadScene("MainMenu");
+        if (points > 0) list.Add(new GameOverCard.Bonus(label, points, onStart));
     }
 }

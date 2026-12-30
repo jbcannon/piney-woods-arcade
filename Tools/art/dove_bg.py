@@ -13,10 +13,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-from pixelize import load_palette, to_oklab
+from pixelize import hex_to_rgb, load_palette, to_oklab
 
 ROOT = Path(__file__).resolve().parents[2]
-DH = ROOT / "Assets" / "Games" / "DoveHunt" / "Sprites"
+DH = Path(__file__).with_name("source")      # the original backgrounds
 OUT = Path(__file__).with_name("out")
 OUT.mkdir(exist_ok=True)
 
@@ -113,6 +113,41 @@ def lift(img, gamma=PREDAWN_LIFT[0], gain=PREDAWN_LIFT[1]):
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
+# Jeff's pick (Dec 29 2026): bolder skies with a few light cloud layers, where the color steps back
+# once or twice on the way down. Top of the sky to the horizon, "color:rows" (rows add up to SKY).
+SKY = 109
+SKY_RAMPS = [
+    "#141838:20 #1c2148:14 #2a2d5a:8 #20264e:13 #2f3160:14 #453d6b:9 #38376a:12 #5c4a70:19",       # predawn
+    "#232a5c:28 #2f3466:19 #433b6c:15 #6c4a6b:14 #553f69:13 #7d5268:20",                            # first light: calmer, one glow
+    "#66769c:18 #8088a0:13 #b0968f:9 #968f9c:11 #cc9f84:13 #f0b47c:13 #d6a383:11 #f6c488:21",       # dawn
+    "#f0b850:17 #f6ca5c:13 #ffe27a:9 #f8d062:11 #ffe672:14 #fff6a0:11 #ffe980:13 #fffcc0:21",       # golden
+    "#a4c9f0:18 #b7d6f5:14 #d9eafa:8 #c3ddf7:12 #dbeafa:13 #f4f9fe:11 #e4f0fb:12 #feffff:21",       # morning
+]
+LOW_SKY = (48, 48, 80, 48, 48)     # how close to the old horizon color counts as low sky or far cloud
+
+
+def recolor_sky(img, ramp, low):
+    from sky_dither import row_color
+    a = np.asarray(img).copy()
+    src = a[..., :3].astype(float)
+    cols = [hex_to_rgb(p.split(":")[0]) for p in ramp.split()]
+    ends = np.cumsum([int(p.split(":")[1]) for p in ramp.split()])
+    assert ends[-1] == SKY, ramp
+    for y in range(SKY):
+        near = np.sqrt(((src[y] - row_color(a[y, :, :3])[0]) ** 2).sum(-1)) < 14
+        a[y, near, :3] = cols[np.searchsorted(ends, y, side="right")]
+    # the low sky and far clouds behind the trees move by the same amount as the last band
+    last = row_color(np.asarray(img)[SKY - 1, :, :3])[0].astype(float)
+    for y in range(SKY - 12, a.shape[0]):
+        far = np.sqrt(((src[y] - last) ** 2).sum(-1)) < low
+        if y < SKY:
+            far &= (a[y, :, :3] == src[y]).all(-1)          # only cloud tops the bands missed
+        elif far.mean() < .25:
+            break                                            # reached the field
+        a[y, far, :3] = (np.array(cols[-1]) + (src[y][far] - last) * .5).clip(0, 255)
+    return Image.fromarray(a, "RGBA")
+
+
 def build_final():
     """The 5 backgrounds as Jeff picked them, before dove_field adds woods/plowing/power line."""
     out = []
@@ -120,5 +155,5 @@ def build_final():
         img = Image.open(DH / f"{n}.png").convert("RGB").resize(SIZE, Image.Resampling.BOX).convert("RGBA")
         if i == 0:
             img = lift(img)
-        out.append(band_sky(img))
+        out.append(recolor_sky(band_sky(img), SKY_RAMPS[i], LOW_SKY[i]))
     return out

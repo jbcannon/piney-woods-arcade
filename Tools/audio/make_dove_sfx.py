@@ -313,8 +313,7 @@ def export_ambience_clips():
         clips[f"amb_covey_{k + 1}"] = a
     clips["amb_bobwhite_1"] = forest.bobwhite()
     clips["amb_bobwhite_2"] = np.concatenate([forest.bobwhite(), np.zeros(secs(2.2)), forest.bobwhite() * 0.8])
-    for k in range(6):
-        clips[f"amb_cricket_{k + 1}"] = field_cricket(np.random.default_rng(200 + k)) * 0.5
+    # crickets are real recordings now: make_dove_crickets.py
     for k, seg in enumerate(dove_phrases()):
         clips[f"amb_dove_{k + 1}"] = seg
     for name, mono in clips.items():

@@ -22,7 +22,7 @@ public class GopherPlayer : MonoBehaviour
 
     [Header("Sand load")]
     [Tooltip("Tiles of sand the gopher can carry. Full = can't dig fresh soil until it dumps on the surface.")]
-    public int maxLoad = 12;
+    public int maxLoad = 10;
     public int load;
 
     [Header("Kick sand (Space)")]
@@ -44,7 +44,6 @@ public class GopherPlayer : MonoBehaviour
 
     GopherSoil soil;
     SpriteRenderer sr;
-    GopherLoadMeter meter;
     SpriteRenderer kickSpray;
     Vector2 pos, startPos;                    // center, in board art pixels
     Vector2Int facing = Vector2Int.right;
@@ -55,6 +54,10 @@ public class GopherPlayer : MonoBehaviour
     bool moving;
     int lastStep;
     Sprite placeholder;
+
+    [Header("On the surface")]
+    [Tooltip("How far down (art pixels) he is drawn so his feet touch the dirt under the grass line.")]
+    public int surfaceDrop = 3;
 
     [Header("Walk bob")]
     [Tooltip("Steps per second: the walking sprite bobs up a pixel on every other step.")]
@@ -71,24 +74,30 @@ public class GopherPlayer : MonoBehaviour
         sr.sortingOrder = on ? 32 : 10;
         sr.color = on ? glowColor : Color.white;
     }
-    public bool Safe => safeTimer > 0f;
+    public bool Safe => safeTimer > 0f || dyingTimer > 0f;
+
+    [Tooltip("Seconds everything freezes after getting caught, so you see what got you (the sting cloud, the snake).")]
+    public float dieTime = 1.4f;
+    public Color hurtColor = new Color32(255, 90, 70, 255);
+    public static bool Dying;              // snakes and ants freeze while this is true
+    float dyingTimer;
+    bool lastLife;
+    Color aliveColor = Color.white;
 
     static readonly Vector2Int[] dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
     public void Init(GopherSoil s, Vector2 startPx)
     {
         soil = s;
+        Dying = false;
         pos = startPos = startPx;
         sr = gameObject.AddComponent<SpriteRenderer>();
         placeholder = MakeSprite();
         sr.sprite = soil.gopherWalk != null ? soil.gopherWalk : placeholder;
         sr.sortingOrder = 10;
-        transform.position = soil.PixelToWorld(pos);
+        transform.position = soil.PixelToWorld(pos + GroundFix());
 
-        // load meter in the strip above the board, top left
-        meter = new GameObject("LoadMeter").AddComponent<GopherLoadMeter>();
-        meter.transform.SetParent(soil.transform, false);
-        meter.Build(maxLoad, soil.pixelsPerUnit, new Vector2(-152f, 80f));
+        ShowLoad();
 
         // kick spray: a little cloud of sand specks
         kickSpray = new GameObject("KickSand").AddComponent<SpriteRenderer>();
@@ -103,12 +112,26 @@ public class GopherPlayer : MonoBehaviour
     public void Caught()
     {
         if (Safe) return;                     // only once per catch
-        safeTimer = safeTime;
-        if (GopherGame.instance != null && !GopherGame.instance.LoseLife()) return;   // game over
+        // freeze on the spot first; Respawn() runs when the death moment is over
+        lastLife = GopherGame.instance != null && !GopherGame.instance.LoseLife();
+        dyingTimer = dieTime;
+        Dying = true;
+        aliveColor = sr.color;
+        kickSpray.enabled = false;
+    }
 
+    void Respawn()
+    {
+        Dying = false;
+        sr.color = aliveColor;
+        sr.flipY = false;
+        if (lastLife) { GopherGame.instance.GameOver(); return; }
+        safeTimer = safeTime;
         pos = startPos;
         facing = Vector2Int.right;
         soil.ResetSnakes();
+        transform.position = soil.PixelToWorld(pos + GroundFix());
+        UpdateLook();
     }
 
     void Update()
@@ -122,6 +145,16 @@ public class GopherPlayer : MonoBehaviour
         bool justStarted = !playingLastFrame;
         playingLastFrame = true;
 
+        // death moment: flash red, flip belly-up, then respawn
+        if (dyingTimer > 0f)
+        {
+            dyingTimer -= Time.deltaTime;
+            sr.color = Mathf.Repeat(dyingTimer * 6f, 1f) < 0.5f ? hurtColor : aliveColor;
+            sr.flipY = dyingTimer < dieTime * 0.6f;
+            if (dyingTimer <= 0f) Respawn();
+            return;
+        }
+
         if (safeTimer > 0f)
         {
             safeTimer -= Time.deltaTime;
@@ -129,12 +162,12 @@ public class GopherPlayer : MonoBehaviour
         }
 
         // one kick at a time: mashing faster than the kick itself does nothing
-        if (Input.GetKeyDown(KeyCode.Space) && kickTimer <= 0f && !justStarted) Kick();
+        if (GameKeys.Pressed(GameKeys.Kick) && kickTimer <= 0f && !justStarted) Kick();
         if (kickTimer > 0f) kickTimer -= Time.deltaTime;
 
         // sand spray in front while kicking
         kickSpray.enabled = kickTimer > 0f;
-        kickSpray.transform.position = soil.PixelToWorld(pos + (Vector2)facing * 10f);
+        kickSpray.transform.position = soil.PixelToWorld(pos + (Vector2)facing * 10f + GroundFix());
         kickSpray.transform.rotation = Quaternion.identity;
 
         Vector2Int want = kickTimer > 0f ? Vector2Int.zero : ReadInput();
@@ -165,7 +198,7 @@ public class GopherPlayer : MonoBehaviour
             GopherAudio.Play(GopherAudio.Sfx.Dump);
             load = 0;
         }
-        meter.Show(load);
+        ShowLoad();
 
         // footstep sounds: a scrape on every other step while digging, a soft footfall walking
         int stepNow = (int)(Time.time * stepRate);
@@ -180,8 +213,14 @@ public class GopherPlayer : MonoBehaviour
         Vector2 bob = Vector2.zero;
         if (moving && !digging && Mathf.Repeat(Time.time * stepRate, 2f) >= 1f)   // up on odd steps
             bob = facing.x != 0 ? Vector2.up : Vector2.right * -facing.y;
-        transform.position = soil.PixelToWorld(pos + bob);
+        transform.position = soil.PixelToWorld(pos + bob + GroundFix());
         UpdateLook();
+    }
+
+    // The sand meter is in the score strip, made by GopherGame.
+    void ShowLoad()
+    {
+        if (GopherGame.instance != null) GopherGame.instance.ShowLoad(load, maxLoad);
     }
 
     void Kick()
@@ -238,8 +277,10 @@ public class GopherPlayer : MonoBehaviour
 
     // ---------- push pile: the sand he's shoving along, in front of his chest ----------
     [Header("Push pile")]
-    [Tooltip("Pile size at a full load (art px); it grows with each tile of sand.")]
-    public Vector2Int fullPile = new Vector2Int(10, 7);
+    [Tooltip("Pile size with one tile of sand (art px).")]
+    public Vector2Int smallPile = new Vector2Int(3, 2);
+    [Tooltip("Pile size at a full load (art px); it grows with each tile of sand. 12 tall nearly fills a tunnel.")]
+    public Vector2Int bigPile = new Vector2Int(18, 12);
     [Tooltip("How far in front of his center the pile starts (art px).")]
     public float pileOffset = 10f;
     SpriteRenderer pile;
@@ -260,9 +301,9 @@ public class GopherPlayer : MonoBehaviour
         {
             if (pileSprites[load] == null)
             {
-                float k = (float)load / maxLoad;
-                pileSprites[load] = soil.MakeMound(Mathf.Max(3, Mathf.RoundToInt(3 + (fullPile.x - 3) * k)),
-                                                   Mathf.Max(2, Mathf.RoundToInt(2 + (fullPile.y - 2) * k)));
+                float k = maxLoad > 1 ? (load - 1f) / (maxLoad - 1f) : 1f;     // 0 at one tile, 1 when full
+                pileSprites[load] = soil.MakeMound(Mathf.RoundToInt(Mathf.Lerp(smallPile.x, bigPile.x, k)),
+                                                   Mathf.RoundToInt(Mathf.Lerp(smallPile.y, bigPile.y, k)));
             }
             pile.sprite = pileSprites[load];
             pileShown = load;
@@ -276,6 +317,15 @@ public class GopherPlayer : MonoBehaviour
     }
 
     // Faces left/right by flipping, up/down by rotating.
+
+    // On the surface his feet go down through the green grass line to the bare dirt. This only caps how
+    // high he is drawn (where he really is doesn't change), so he doesn't hop when he climbs out of a hole.
+    Vector2 GroundFix()
+    {
+        float top = soil.CellCenter(new Vector2Int(0, soil.SurfaceRow)).y - surfaceDrop;
+        return Vector2.down * Mathf.Max(0f, pos.y - top);
+    }
+
     void UpdateLook()
     {
         // pose: kicking, digging fresh soil, or walking (real art if it's set on GopherSoil)
@@ -293,20 +343,14 @@ public class GopherPlayer : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
-    static bool Held(Vector2Int d)
-    {
-        if (d == Vector2Int.up) return Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.W);
-        if (d == Vector2Int.down) return Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.S);
-        if (d == Vector2Int.left) return Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A);
-        return Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D);
-    }
+    static bool Held(Vector2Int d) => GameKeys.Held(KeysFor(d));
+    static bool Pressed(Vector2Int d) => GameKeys.Pressed(KeysFor(d));
 
-    static bool Pressed(Vector2Int d)
+    static KeyCode[] KeysFor(Vector2Int d)
     {
-        if (d == Vector2Int.up) return Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W);
-        if (d == Vector2Int.down) return Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S);
-        if (d == Vector2Int.left) return Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A);
-        return Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D);
+        if (d == Vector2Int.up) return GameKeys.Up;
+        if (d == Vector2Int.down) return GameKeys.Down;
+        return d == Vector2Int.left ? GameKeys.Left : GameKeys.Right;
     }
 
     // 14 x 14 placeholder facing right: round brown body, pale belly, eye, orange teeth.

@@ -18,11 +18,13 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        float input = Input.GetAxisRaw("Horizontal");
+        // stand still once the round is over (typing a name uses A and D)
+        bool over = GameOverManager.Instance != null && GameOverManager.Instance.IsOver;
+        float input = over ? 0f : Input.GetAxisRaw("Horizontal");
 
         // Move
         Vector2 vel = rb.linearVelocity;
-        bool running = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        bool running = GameKeys.Held(GameKeys.Run);
         vel.x = input * (running ? runSpeed : moveSpeed);
         rb.linearVelocity = vel;
 

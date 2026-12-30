@@ -410,7 +410,7 @@ MonoBehaviour:
   arriveSpeed: 14
   cottonRat:
     name: COTTON RAT
-    points: 10
+    points: 100
     grow: 1
     color: {r: 0.588235, g: 0.549020, b: 0.509804, a: 1}
     variants:
@@ -422,7 +422,7 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 0822236b68e64f2f9f302e7fab1cb687, type: 3}
   rabbit:
     name: RABBIT
-    points: 25
+    points: 250
     grow: 1
     color: {r: 0.839216, g: 0.729412, b: 0.549020, a: 1}
     variants:
@@ -436,7 +436,7 @@ MonoBehaviour:
       - {fileID: 21300000, guid: c55daa09b2254fb5a595e060bfb36aa2, type: 3}
   gopherFrog:
     name: GOPHER FROG
-    points: 15
+    points: 150
     grow: 1
     color: {r: 0.627451, g: 0.588235, b: 0.439216, a: 1}
     variants:
@@ -445,7 +445,7 @@ MonoBehaviour:
       - {fileID: 21300000, guid: a7324638ed8f492b88b002e64ff553bd, type: 3}
   foxSquirrel:
     name: FOX SQUIRREL
-    points: 75
+    points: 750
     grow: 1
     color: {r: 0.909804, g: 0.486275, b: 0.172549, a: 1}
     variants:
@@ -460,7 +460,7 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 14fe2b0e202d4055b03de13899763be4, type: 3}
   quail:
     name: QUAIL
-    points: 150
+    points: 1500
     grow: 1
     color: {r: 0.956863, g: 0.941176, b: 0.894118, a: 1}
     variants:

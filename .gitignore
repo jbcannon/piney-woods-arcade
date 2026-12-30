@@ -53,3 +53,10 @@ TODO_ARCHIVE.md
 
 # ---- Web page preview (copy of the WebGL template with a placeholder image) ----
 Tools/web/preview/
+
+# work-in-progress art: previews and AI originals stay local (and in Unity Version Control), not on GitHub
+Tools/art/preview/
+Tools/art/incoming/
+Tools/art/turtle_drift/raw/
+Tools/art/turtle_drift/turtle_original/
+Tools/audio/incoming/

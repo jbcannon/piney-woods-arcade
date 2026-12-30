@@ -8,7 +8,7 @@ public class DoveHuntScoreManager : MonoBehaviour
 
     [Header("Score Values")]
     public int killValue = 1000;
-    public int shellPickupValue = 25;
+    public int shellPoints = 50;          // picking up an empty shell
     public int doubleShotBonus = 250;     // two doves with one shot (easy when they cluster)
     public int quickPairBonus = 500;      // two separate shots, two kills, within quickKillWindow (harder)
     public int tripleBonus = 750;         // three kills in a row, each within quickKillWindow
@@ -16,23 +16,12 @@ public class DoveHuntScoreManager : MonoBehaviour
 
     [Header("Clock")]
     public float clockSeconds = 150f;     // 2:30. The morning ends when it runs out.
-    public TextMeshProUGUI clockText;     // leave empty: one is made at the top of the screen
     public int warningSeconds = 10;       // clock turns red for the last few seconds
 
     [Header("End Bonuses")]
     public int bagFullBonus = 2000;       // filled the bag limit before time or shells ran out
     public int timeBonusPerSecond = 20;
     public int ammoBonusPerShell = 100;
-
-    [Header("High Score")]
-    public string highScoreKey = "HighScore_DoveHunt";
-
-    [Header("Pop-ups")]
-    public Color comboColor = new Color(1f, 0.85f, 0.2f);
-    public Color pickupColor = Color.white;
-    public float comboFontSize = 40f;
-    public float pickupFontSize = 32f;
-    public float comboDelay = 0.35f;     // combos pop a beat after the +1000
 
     // Fired for every bonus: (label, points).
     public event Action<string, int> OnBonus;
@@ -46,8 +35,7 @@ public class DoveHuntScoreManager : MonoBehaviour
     private float timeLeft;
     private bool clockRunning = true;
     private Vector3 eventPos;            // where the current kill or pickup happened
-    private int popupsThisFrame;
-    private int popupFrame = -1;
+    private int toastRow;                // next free line above the current kill
 
     private void Awake()
     {
@@ -58,7 +46,6 @@ public class DoveHuntScoreManager : MonoBehaviour
 
     private void Start()
     {
-        if (clockText == null) MakeClockText();
         RefreshClock();
     }
 
@@ -89,27 +76,8 @@ public class DoveHuntScoreManager : MonoBehaviour
 
     private void RefreshClock()
     {
-        if (clockText == null) return;
-        clockText.text = FormatTime(timeLeft);
-        clockText.color = timeLeft <= warningSeconds ? new Color(1f, 0.35f, 0.3f) : Color.white;
-    }
-
-    // Copies the shells counter text (same font and size) and pins it to the top center.
-    private void MakeClockText()
-    {
-        TextMeshProUGUI source = HUDManager.Instance != null ? HUDManager.Instance.shotsText : null;
-        Canvas canvas = source != null ? source.canvas.rootCanvas : null;
-        if (source == null || canvas == null) return;
-
-        clockText = Instantiate(source, canvas.transform);
-        clockText.name = "ClockText";
-        clockText.raycastTarget = false;
-        clockText.alignment = TextAlignmentOptions.Center;
-        RectTransform rt = clockText.rectTransform;
-        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
-        rt.pivot = new Vector2(0.5f, 1f);
-        rt.anchoredPosition = new Vector2(0f, -30f);
-        rt.sizeDelta = new Vector2(400f, 80f);
+        ScoreStrip strip = HUDManager.Instance != null ? HUDManager.Instance.Strip : null;
+        if (strip != null) strip.SetLeft(FormatTime(timeLeft), timeLeft <= warningSeconds ? new Color(1f, 0.35f, 0.3f) : ScoreStrip.Gold);
     }
 
     // -- Called by GunController each time Fire() runs ---
@@ -125,7 +93,8 @@ public class DoveHuntScoreManager : MonoBehaviour
     {
         eventPos = worldPos;
         rawScore += killValue;
-        ShowPopup("+" + killValue, worldPos, pickupColor, pickupFontSize, 0);
+        ScoreToast.Points(killValue, worldPos);
+        toastRow = 1;
 
         // Streak: each kill within quickKillWindow of the last one keeps it going
         streak = (Time.time - lastKillTime <= quickKillWindow) ? streak + 1 : 1;
@@ -155,8 +124,9 @@ public class DoveHuntScoreManager : MonoBehaviour
 
     public void RegisterShellPickup(Vector3 worldPos)
     {
-        eventPos = worldPos;
-        AddBonus("SHELL", shellPickupValue);
+        rawScore += shellPoints;
+        OnBonus?.Invoke("SHELL", shellPoints);
+        ScoreToast.Points(shellPoints, worldPos);
         HUDManager.Instance?.RefreshScore();
     }
 
@@ -164,53 +134,8 @@ public class DoveHuntScoreManager : MonoBehaviour
     {
         rawScore += points;
         OnBonus?.Invoke(label, points);
-        if (label == "SHELL")
-            ShowPopup("+" + points, eventPos, pickupColor, pickupFontSize, 0);
-        else
-            StartCoroutine(ShowLater(label + " +" + points, eventPos));
-    }
-
-    private System.Collections.IEnumerator ShowLater(string message, Vector3 pos)
-    {
-        yield return new WaitForSeconds(comboDelay);
-        ShowPopup(message, pos, comboColor, comboFontSize, 1);
-    }
-
-    // Floating label at a world position. Several in the same frame stack upward.
-    private void ShowPopup(string message, Vector3 worldPos, Color color, float fontSize, int row)
-    {
-        TextMeshProUGUI source = HUDManager.Instance != null ? HUDManager.Instance.shotsText : null;
-        if (source == null || Camera.main == null) return;
-        Canvas canvas = source.canvas.rootCanvas;
-
-        if (popupFrame != Time.frameCount) { popupFrame = Time.frameCount; popupsThisFrame = 0; }
-        int stack = popupsThisFrame++ + row;       // combos start one row above the +1000
-
-        TextMeshProUGUI t = Instantiate(source, canvas.transform);
-        t.name = "Popup";
-        t.raycastTarget = false;
-        t.text = message;
-        t.color = color;
-        t.fontSize = fontSize;
-        t.alignment = TextAlignmentOptions.Center;
-        t.textWrappingMode = TextWrappingModes.NoWrap;
-        t.outlineWidth = 0.25f;                        // dark edge so it reads on any sky
-        t.outlineColor = new Color32(30, 25, 40, 255);
-        RectTransform rt = t.rectTransform;
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.sizeDelta = new Vector2(600f, 80f);
-
-        RectTransform canvasRect = (RectTransform)canvas.transform;
-        Vector2 screen = Camera.main.WorldToScreenPoint(worldPos);
-        Camera uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screen, uiCam, out Vector2 local);
-
-        // keep it on screen
-        Vector2 half = canvasRect.rect.size * 0.5f;
-        local.x = Mathf.Clamp(local.x, -half.x + 220f, half.x - 220f);
-        local.y = Mathf.Clamp(local.y + 40f + stack * 55f, -half.y + 150f, half.y - 120f);
-
-        t.gameObject.AddComponent<DoveHuntPopup>().Begin(local);
+        ScoreToast.Points(points, eventPos, toastRow++);      // white points, gold words above them
+        ScoreToast.Special(label, eventPos, toastRow++);
     }
 
     // -- End of game ------------------------------------------
@@ -229,20 +154,8 @@ public class DoveHuntScoreManager : MonoBehaviour
     public int GetSubtotal() => rawScore + GetBagBonus() + GetTimeBonus() + GetAmmoBonus();
     public int GetGunBonus() => Mathf.RoundToInt(GetSubtotal() * (DoveHuntReadyCard.GunBonus - 1f));
 
-    // Score + bag bonus + time bonus + ammo bonus, then the gun bonus on top. Saves the high score.
-    public int CalculateFinalScore()
-    {
-        int finalScore = GetSubtotal() + GetGunBonus();
-
-        int best = PlayerPrefs.GetInt(highScoreKey, 0);
-        if (finalScore > best)
-        {
-            PlayerPrefs.SetInt(highScoreKey, finalScore);
-            PlayerPrefs.Save();
-        }
-        return finalScore;
-    }
+    // Score + bag bonus + time bonus + ammo bonus, then the gun bonus on top (GameOverCard saves it)
+    public int GetFinalScore() => GetSubtotal() + GetGunBonus();
 
     public int GetRawScore() => rawScore;
-    public int GetHighScore() => PlayerPrefs.GetInt(highScoreKey, 0);
 }

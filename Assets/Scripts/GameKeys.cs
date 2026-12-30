@@ -23,9 +23,25 @@ public static class GameKeys
     // ---- per game (add a section when a game needs its own keys) ----
     // Diamondback: uses only the shared keys.
 
+    // Turtle Drift
+    public static readonly KeyCode[] Swim = { KeyCode.Space };    // a click or tap works too
+
+    // Pocket Gopher
+    public static readonly KeyCode[] Kick = { KeyCode.Space };
+
+    // Dove Hunt
+    public static readonly KeyCode[] Shoot = { KeyCode.Space };   // a click works too
+    public static readonly KeyCode[] Reload = { KeyCode.R };
+    public static readonly KeyCode[] PickUp = { KeyCode.E };
+    public static readonly KeyCode[] Run = { KeyCode.LeftShift, KeyCode.RightShift };
+
+    // True while the player is typing a name: letters like M, N, P and Q must not act as shortcuts.
+    public static bool Typing;
+
     // True on the frame any of these keys goes down.
     public static bool Pressed(KeyCode[] keys)
     {
+        if (Typing) return false;
         foreach (KeyCode k in keys)
             if (Input.GetKeyDown(k)) return true;
         return false;
@@ -34,6 +50,7 @@ public static class GameKeys
     // True while any of these keys is held.
     public static bool Held(KeyCode[] keys)
     {
+        if (Typing) return false;
         foreach (KeyCode k in keys)
             if (Input.GetKey(k)) return true;
         return false;

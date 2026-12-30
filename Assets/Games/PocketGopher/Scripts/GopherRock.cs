@@ -48,6 +48,7 @@ public class GopherRock : MonoBehaviour
     void Update()
     {
         if (soil == null) return;
+        if (GopherPlayer.Dying) return;      // hold still during the death moment
         float shake = 0f;
 
         switch (state)

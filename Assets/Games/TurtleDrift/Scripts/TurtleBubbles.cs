@@ -19,6 +19,7 @@ public class TurtleBubbles : MonoBehaviour
     public Vector2 mouthOffset = new Vector2(1.8f, 0.55f);
     public int minBubbles = 3;
     public int maxBubbles = 5;
+    [Range(0, 1)] public float puffChance = 1f;   // share of swim strokes that make bubbles at all
     public float spread = 0.15f;            // random start offset (units)
 
     [Header("Fart")]
@@ -36,6 +37,9 @@ public class TurtleBubbles : MonoBehaviour
     public float wobbleSpeed = 9f;
     public float minLife = 0.7f;            // seconds
     public float maxLife = 1.3f;
+
+    [Tooltip("Bubbles pop when they reach this height (the water surface). RiverArt sets it; the kelp sea has no surface.")]
+    public float surfaceY = float.PositiveInfinity;
 
     [Header("Follow the swim")]
     [Tooltip("How much of the turtle's upward speed mouth bubbles start with, so they don't get left at the flipper.")]
@@ -89,6 +93,7 @@ public class TurtleBubbles : MonoBehaviour
     // Called by TurtleController when the turtle swims
     public void Puff()
     {
+        if (Random.value > puffChance) return;   // not every stroke
         float boost = rb != null ? Mathf.Max(0f, rb.linearVelocity.y) * inheritVelocity : 0f;
         int count = Random.Range(minBubbles, maxBubbles + 1);
         for (int i = 0; i < count; i++)
@@ -150,6 +155,12 @@ public class TurtleBubbles : MonoBehaviour
             float x = b.start.x - b.drift * b.age + Mathf.Sin(b.age * wobbleSpeed + b.phase) * wobbleAmount;
             // steady rise, plus the turtle's push that fades out quickly
             float y = b.start.y + b.rise * b.age + b.boost / inheritFade * (1f - Mathf.Exp(-inheritFade * b.age));
+            if (y >= surfaceY)                      // reached the surface: pop
+            {
+                Destroy(b.t.gameObject);
+                bubbles.RemoveAt(i);
+                continue;
+            }
             b.t.position = new Vector3(x, y, b.start.z);
 
             // fade out over the last 30% of its life

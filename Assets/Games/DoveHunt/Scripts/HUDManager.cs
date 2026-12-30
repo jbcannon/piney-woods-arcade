@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -6,9 +7,6 @@ public class HUDManager : MonoBehaviour
 {
     public static HUDManager Instance;
 
-    [Header("Score")]
-    public TextMeshProUGUI scoreText; 
-    
     [Header("Dove Counter")]
     public TextMeshProUGUI doveText;
     public int bagLimit = 12;
@@ -28,11 +26,11 @@ public class HUDManager : MonoBehaviour
     private int dovesKilled = 0;
     private int shotsFired = 0;
     private int shellsInChamber;
+    public ScoreStrip Strip { get; private set; }     // clock, score and best across the top
 
     public void RefreshScore()
     {
-        if (scoreText != null)
-            scoreText.text = DoveHuntScoreManager.Instance.GetRawScore().ToString();
+        Strip.SetScore(DoveHuntScoreManager.Instance.GetRawScore());
     }
     
     private void Awake()
@@ -40,6 +38,10 @@ public class HUDManager : MonoBehaviour
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         shellsInChamber = chamberSize;
+
+        Strip = ScoreStrip.Create("DoveHunt", shotsText.font);
+        if (doveText != null) doveText.color = ScoreStrip.Gold;
+        shotsText.color = ScoreStrip.Gold;
     }
 
     private void Start()
@@ -50,13 +52,24 @@ public class HUDManager : MonoBehaviour
     // -- Called by GunController each shot ------------------
     public bool TryShoot()
     {
-        if (shellsInChamber <= 0) return false;  // can't fire — empty
+        if (IsOutOfAmmo()) return false;
+        if (shellsInChamber <= 0) return false;  // can't fire - empty
 
         shellsInChamber--;
         shotsFired++;
         RefreshChamber();
         RefreshShots();
+        if (IsOutOfAmmo()) StartCoroutine(LastShot());
         return true;
+    }
+
+    // The last shell: let its pellets finish before the round ends, so a final hit still counts.
+    private IEnumerator LastShot()
+    {
+        yield return null;                       // the pellets appear just after this
+        float giveUp = Time.time + 3f;
+        while (Time.time < giveUp && FindFirstObjectByType<Pellet>() != null) yield return null;
+        GameOverManager.Instance?.TriggerGameOver();
     }
 
     // -- Called by GunController after reload delay ----------
@@ -96,16 +109,13 @@ public class HUDManager : MonoBehaviour
     private void RefreshDoves()
     {
         if (doveText != null)
-            doveText.text = dovesKilled + " / " + bagLimit;
+            doveText.text = dovesKilled + "/" + bagLimit;
     }
 
     private void RefreshShots()
     {
         if (shotsText != null)
-            shotsText.text = (totalShots - shotsFired) + " / " + totalShots;
-
-        if (shotsFired >= totalShots)
-            GameOverManager.Instance?.TriggerGameOver();
+            shotsText.text = (totalShots - shotsFired) + "/" + totalShots;
     }
 
     private void RefreshChamber()

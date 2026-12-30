@@ -1,7 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Pocket Gopher Dig: the game flow (phase 6).
@@ -12,8 +12,9 @@ using UnityEngine.UI;
 //  - Lives: caught or crushed = lose one. Out of lives = game over.
 //  - Score: kicked snakes are worth more the deeper they were. Limestone crushes are
 //    worth a lot, more for each extra snake under the same rock.
-//  - Screens: "DAY 1: PREDAWN / LEVEL n OF 10 / soil / FIELD NOTE / SPACE TO START",
-//    "LEVEL CLEAR!", game over or YOU WIN with the score and fossils found.
+//  - Screens: "DAY 1: PREDAWN / LEVEL n/10 / soil / FIELD NOTE / SPACE TO START",
+//    "LEVEL CLEAR!", then the shared GameOverCard for GAME OVER or YOU WIN.
+//  - The score, lives, level and sand meter are in the shared ScoreStrip.
 //  - Pickups: tuber (bonus, worth more each level) and fossils (counted for the end screen).
 //    The world is frozen (Time.timeScale = 0) on every screen.
 // Goes on the same object as GopherSoil. Builds its own HUD.
@@ -58,8 +59,8 @@ public class GopherGame : MonoBehaviour
     [Header("Glow bonus round (no enemies: dig up things that glow under UV light)")]
     [Tooltip("A bonus round comes after every this many levels (2 = after levels 2, 4, 6, 8 and 10).")]
     public int bonusEvery = 2;
-    [Tooltip("Seconds to find the glowing things.")]
-    public float bonusTime = 45f;
+    [Tooltip("Seconds to find the glowing critters.")]
+    public float bonusSeconds = 60f;
     [Tooltip("Glowing things on the first bonus round; this many more each bonus round after (8, 10, 12, 14, 16).")]
     public int firstBonusItems = 8;
     public int moreItemsPerBonus = 2;
@@ -97,9 +98,6 @@ public class GopherGame : MonoBehaviour
     [Header("HUD")]
     public TMP_FontAsset font;
     public Color textColor = new Color32(243, 212, 122, 255);
-    public Color lifeColor = new Color32(140, 96, 60, 255);
-    [Tooltip("Gopher face for the lives in the HUD. Empty = brown blocks.")]
-    public Sprite lifeSprite;
     public Color panelColor = new Color(0.05f, 0.08f, 0.06f, 0.8f);
     public Color noteColor = new Color32(168, 196, 140, 255);      // sage, like the Turtle Drift notes
     [Tooltip("Seconds a pickup message (like FOSSIL +300) stays up.")]
@@ -114,12 +112,15 @@ public class GopherGame : MonoBehaviour
     TextMeshProUGUI eventText;
 
     GopherSoil soil;
-    TextMeshProUGUI scoreText, bestText, messageText;
+    ScoreStrip strip;                        // lives, sand meter, score and level across the top
+    GopherLoadMeter meter;
+    Sprite lifeSprite, lifeLostSprite;       // from this game's Resources folder
+    TextMeshProUGUI messageText;
     FieldNoteCard card;                      // shared level start / pause card with the field notes
     int readyFrame;                          // frame this level's card was asked for
-    readonly List<GameObject> lifeIcons = new List<GameObject>();
+    ScoreToast crushLabel;                   // last CRUSH! label, replaced by DOUBLE CRUSH!
 
-    const string HighScoreKey = "HighScore_PocketGopher";
+    const string ScoreName = "PocketGopher"; // name used for saved scores
 
     public bool Playing => state == State.Playing && !FieldNoteCard.IsOpen;
 
@@ -128,6 +129,9 @@ public class GopherGame : MonoBehaviour
         instance = this;
         soil = GetComponent<GopherSoil>();
         card = GetComponent<FieldNoteCard>();
+        // Pocket Gopher's own card colors (the game over card uses them too): dark soil, red clay border
+        card.cardColor = new Color32(36, 24, 18, 245);
+        card.borderColor = new Color32(196, 112, 60, 255);
     }
 
     void Start()
@@ -180,7 +184,7 @@ public class GopherGame : MonoBehaviour
 
         SetState(State.Ready);
         ShowMessage("");
-        card.gameTitle = "LEVEL " + level + " OF " + totalLevels;   // the sky shows the time of day; no need to say it
+        card.gameTitle = "LEVEL " + level + "/" + totalLevels;   // the sky shows the time of day; no need to say it
         card.controls = controls + "\n" + (level == 1 ? firstLevelTip : "SOIL: " + soil.SoilName);
         readyFrame = Time.frameCount;
         card.ShowReady((level - 1) / 2);         // a new field note every 2 levels; Space starts
@@ -199,7 +203,7 @@ public class GopherGame : MonoBehaviour
     {
         inBonus = true;
         glowFound = 0;
-        bonusTimer = bonusTime;
+        bonusTimer = bonusSeconds;
         soil.bonusRound = true;
         int round = Mathf.Max(0, level / Mathf.Max(1, bonusEvery) - 1);   // 0 = first bonus round
         soil.glowItemCount = firstBonusItems + moreItemsPerBonus * round;
@@ -216,7 +220,7 @@ public class GopherGame : MonoBehaviour
         SetState(State.Ready);
         ShowMessage("");
         card.gameTitle = "GLOW BONUS ROUND";
-        card.controls = "NO ENEMIES! DIG UP THE GLOWING CRITTERS\nFIND ALL " + soil.glowItemCount + " IN " + Mathf.RoundToInt(bonusTime) + " SECONDS FOR +" + bonusPrize;
+        card.controls = "NO ENEMIES! DIG UP THE GLOWING CRITTERS\nFIND ALL " + soil.glowItemCount + " IN " + Mathf.RoundToInt(bonusSeconds) + " SECONDS FOR +" + bonusPrize;
         readyFrame = Time.frameCount;
         card.ShowReady(glowNote);
         UpdateHud();
@@ -229,8 +233,8 @@ public class GopherGame : MonoBehaviour
         if (all) AddScore(bonusPrize);
         SetState(State.LevelClear);
         GopherAudio.SetHurry(false);
-        ShowMessage((all ? "FOUND THEM ALL!  +" + bonusPrize : "TIME!") +
-                    "\n\nGLOWING CRITTERS FOUND " + glowFound + " OF " + soil.glowItemCount);
+        ShowMessage((all ? "FOUND THEM ALL!" : "TIME!") +
+                    "\n\nGLOWING CRITTERS FOUND " + glowFound + "/" + soil.glowItemCount);
         GopherAudio.PlayJingle(GopherAudio.Jingle.LevelClear);
     }
 
@@ -266,7 +270,7 @@ public class GopherGame : MonoBehaviour
                 if (inBonus)
                 {
                     bonusTimer -= Time.deltaTime;
-                    UpdateHud();
+                    UpdateRight();
                     if (bonusTimer <= hurryAt) GopherAudio.SetHurry(true);
                     if (bonusTimer <= 0f) EndBonus();
                 }
@@ -282,10 +286,7 @@ public class GopherGame : MonoBehaviour
                 break;
 
             case State.GameOver:
-                if (waited < 0.8f) break;                // short pause so mashing Space doesn't skip it
-                if (Input.GetKeyDown(KeyCode.Space)) NewGame();
-                else if (Input.GetKeyDown(KeyCode.Q)) SceneManager.LoadScene("MainMenu");
-                break;
+                break;                                   // the game over card takes it from here
         }
     }
 
@@ -298,8 +299,7 @@ public class GopherGame : MonoBehaviour
         UpdateHud();
         if (lives > 0) { GopherAudio.PlayJingle(GopherAudio.Jingle.Caught); return true; }
         GopherAudio.PlayJingle(GopherAudio.Jingle.GameOver);
-        GameOver();
-        return false;
+        return false;                      // the player calls GameOver after the death moment
     }
 
     public void LevelCleared()
@@ -312,15 +312,21 @@ public class GopherGame : MonoBehaviour
     }
 
     // layer: 0 = top soil layer, deeper = more points
-    public void SnakeKicked(int layer)
+    public void SnakeKicked(int layer, Vector3 worldPos)
     {
-        AddScore(kickPoints[Mathf.Clamp(layer, 0, kickPoints.Length - 1)]);
+        int points = kickPoints[Mathf.Clamp(layer, 0, kickPoints.Length - 1)];
+        ScoreToast.Points(points, worldPos);
+        AddScore(points);
     }
 
     // nth: 1 for the first snake under this rock, 2 for the second...
-    public void SnakeCrushed(int nth)
+    public void SnakeCrushed(int nth, Vector3 worldPos)
     {
-        AddScore(nth == 1 ? crushPoints : extraCrushPoints);
+        int points = nth == 1 ? crushPoints : extraCrushPoints;
+        ScoreToast.Points(points, worldPos, nth - 1);
+        if (nth > 1 && crushLabel != null) crushLabel.Remove();
+        crushLabel = ScoreToast.Special(nth == 1 ? "CRUSH!" : nth == 2 ? "DOUBLE CRUSH!" : "TRIPLE CRUSH!", worldPos, nth);
+        AddScore(points);
     }
 
     // The gopher picked up a tuber or a fossil.
@@ -332,9 +338,15 @@ public class GopherGame : MonoBehaviour
             glowFound++;
             points = glowPoints;
             GopherAudio.Play(GopherAudio.Sfx.Fossil);
-            ShowEvent(p.Name + " +" + points);
+            ScoreToast.Points(points, p.transform.position);
+            ScoreToast.Label(p.Name, p.transform.position, 1);    // what it was, over the points
             AddScore(points);
-            if (glowFound >= soil.glowItemCount) EndBonus();
+            if (glowFound >= soil.glowItemCount)
+            {
+                ScoreToast.Points(bonusPrize, p.transform.position, 2);
+                ScoreToast.Special("ALL FOUND!", p.transform.position, 3);                  // gold over the points, like CRUSH!
+                EndBonus();
+            }
             return;
         }
         if (p.IsFossil)
@@ -342,18 +354,19 @@ public class GopherGame : MonoBehaviour
             fossils++;
             points = fossilPoints;
             GopherAudio.Play(GopherAudio.Sfx.Fossil);
-            ShowEvent("FOSSIL " + p.Name + " +" + points);
+            ScoreToast.Special(p.Name + "!", p.transform.position, 1);   // rare find: gold
         }
         else
         {
             points = tuberPoints + tuberPointsPerLevel * (level - 1);
             GopherAudio.Play(GopherAudio.Sfx.Tuber);
-            ShowEvent(p.Name + " +" + points);
+            ScoreToast.Label(p.Name, p.transform.position, 1);
         }
+        ScoreToast.Points(points, p.transform.position);
         AddScore(points);
     }
 
-    string FossilLine() => "FOSSILS FOUND " + fossils + " OF " + totalLevels * soil.fossilsPerLevel;
+    string FossilLine() => "FOSSILS FOUND " + fossils + "/" + totalLevels * soil.fossilsPerLevel;
 
     void ShowEvent(string text)
     {
@@ -374,41 +387,36 @@ public class GopherGame : MonoBehaviour
         UpdateHud();
     }
 
-    void GameOver()
+    public void GameOver()
     {
-        bool newBest = SaveBest();
         SetState(State.GameOver);
         UpdateHud();
-        ShowMessage((newBest ? "NEW BEST!" : "GAME OVER") +
-            "\n\nSCORE " + score + "\n" + FossilLine() + "\n\nSPACE PLAY AGAIN   Q MAIN MENU");
+        StartCoroutine(ShowCard("GAME OVER", null));
     }
 
-    // All 10 levels cleared. Uses the game over screen's keys (Space / Q).
+    // All 10 levels cleared: the lives bonus counts up on the card.
     void Win()
     {
         int bonus = lives * lifeBonus;
         score += bonus;
-        bool newBest = SaveBest();
         SetState(State.GameOver);
-        UpdateHud();
-        ShowMessage("YOU WIN!" + (newBest ? "  NEW BEST!" : "") +
-            "\n\nLIVES BONUS " + bonus + "\nSCORE " + score + "\n" + FossilLine() + "\n\nSPACE PLAY AGAIN   Q MAIN MENU");
+        ShowMessage("");
+        var bonuses = new List<GameOverCard.Bonus>();
+        if (bonus > 0) bonuses.Add(new GameOverCard.Bonus("LIVES LEFT " + lives, bonus));
+        StartCoroutine(ShowCard("YOU WIN!", bonuses));
     }
 
-    // True if this score is a new high score (and saves it).
-    bool SaveBest()
+    // The card saves the score. Space plays again, Q goes to the menu.
+    IEnumerator ShowCard(string title, List<GameOverCard.Bonus> bonuses)
     {
-        if (score <= PlayerPrefs.GetInt(HighScoreKey, 0)) return false;
-        PlayerPrefs.SetInt(HighScoreKey, score);
-        PlayerPrefs.Save();
-        return true;
+        yield return new WaitForSecondsRealtime(0.8f);   // see what happened first (the world is frozen)
+        GameOverCard.Show(ScoreName, title, score, FossilLine(), bonuses);
     }
 
     // ---------- HUD ----------
 
     // Overlay canvas like the other games: 1920 x 1080 reference, so 6 canvas units = 1 art pixel.
-    // Top strip: load meter (drawn by the gopher) and lives on the left, score in the middle,
-    // level and best on the right.
+    // The shared ScoreStrip goes across the top; this canvas holds the messages and pop-ups.
     void BuildHud()
     {
         GameObject cv = new GameObject("HUD", typeof(Canvas), typeof(CanvasScaler));
@@ -418,9 +426,10 @@ public class GopherGame : MonoBehaviour
         cs.referenceResolution = new Vector2(1920, 1080);
         cs.matchWidthOrHeight = 0.5f;
 
-        scoreText = MakeText(cv.transform, new Vector2(0.5f, 1), new Vector2(0, -42), 36, TextAlignmentOptions.Top);
-        bestText = MakeText(cv.transform, new Vector2(1, 1), new Vector2(-48, -42), 36, TextAlignmentOptions.TopRight);
-        eventText = MakeText(cv.transform, new Vector2(0.5f, 1), new Vector2(0, -132), 36, TextAlignmentOptions.Top);
+        strip = ScoreStrip.Create(ScoreName, font);
+        lifeSprite = Resources.Load<Sprite>("gopher_life_icon");
+        lifeLostSprite = Resources.Load<Sprite>("gopher_life_icon_empty");
+        eventText = MakeText(cv.transform, new Vector2(0.5f, 1), new Vector2(0, -138), 36, TextAlignmentOptions.Top);
         eventText.color = noteColor;
 
         // dark panel behind the big messages so they read over any sky or soil
@@ -438,31 +447,14 @@ public class GopherGame : MonoBehaviour
         messageText.rectTransform.sizeDelta = new Vector2(1440, 840);
         messageText.lineSpacing = 12;
         messageText.richText = true;
+    }
 
-
-        // lives: placeholder brown blocks just right of the load meter
-        for (int i = 0; i < startLives; i++)
-        {
-            GameObject icon = new GameObject("Life", typeof(RectTransform), typeof(Image));
-            icon.transform.SetParent(cv.transform, false);
-            RectTransform rt = (RectTransform)icon.transform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0, 1);
-            rt.anchoredPosition = new Vector2(504 + i * 66, -42);
-            Image img = icon.GetComponent<Image>();
-            if (lifeSprite != null)
-            {
-                img.sprite = lifeSprite;          // 6 canvas units per art pixel, like the rest of the HUD
-                rt.sizeDelta = lifeSprite.rect.size * 6f;
-                rt.anchoredPosition += new Vector2(0, 12);
-            }
-            else
-            {
-                rt.sizeDelta = new Vector2(48, 36);
-                img.color = lifeColor;
-            }
-            img.raycastTarget = false;
-            lifeIcons.Add(icon);
-        }
+    // Called by the gopher: tiles of sand it is carrying.
+    public void ShowLoad(int load, int maxLoad)
+    {
+        if (strip == null) return;
+        if (meter == null) meter = GopherLoadMeter.Create(strip.Bar, maxLoad, 48f + startLives * 138f + 18f);   // right of the lives
+        meter.Show(load);
     }
 
     TextMeshProUGUI MakeText(Transform parent, Vector2 anchor, Vector2 pos, float size, TextAlignmentOptions align)
@@ -484,8 +476,15 @@ public class GopherGame : MonoBehaviour
 
     void UpdateHud()
     {
-        scoreText.text = "SCORE " + score;
-        bestText.text = (inBonus ? "TIME " + Mathf.CeilToInt(Mathf.Max(0f, bonusTimer)) : "LV " + level + "/" + totalLevels) + "  BEST " + Mathf.Max(score, PlayerPrefs.GetInt(HighScoreKey, 0));
-        for (int i = 0; i < lifeIcons.Count; i++) lifeIcons[i].SetActive(i < lives);
+        strip.SetScore(score);
+        strip.SetLives(lives, startLives, lifeSprite, lifeLostSprite);
+        UpdateRight();
+    }
+
+    // Right end of the strip: the level, or the clock in a bonus round.
+    void UpdateRight()
+    {
+        if (!inBonus) { strip.SetRight("LEVEL " + level + "/" + totalLevels); return; }
+        strip.SetRight("TIME " + Mathf.CeilToInt(Mathf.Max(0f, bonusTimer)), bonusTimer <= hurryAt ? new Color(1f, 0.35f, 0.3f) : ScoreStrip.Gold);
     }
 }

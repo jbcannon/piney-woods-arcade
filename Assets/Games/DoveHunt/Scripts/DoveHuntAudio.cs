@@ -9,6 +9,8 @@ using UnityEngine;
 //  - Ambience: a breeze loop, plus each group (crickets, quail, doves) calling at random times,
 //    from a random side, at a random volume and pitch, so no two rounds sound the same.
 //    Each group is busier in the dark or in the light (follows the clock, like the sunrise).
+//    Last Sky stops a group for good: crickets only sing in the first two skies.
+// Pausing (Esc/P) pauses the music too, unlike the other games, so it stays in step with the clock.
 // Shared settings (AudioPrefs): M mutes this music, N mutes the sound effects, ambience and stings.
 public class DoveHuntAudio : MonoBehaviour
 {
@@ -24,6 +26,7 @@ public class DoveHuntAudio : MonoBehaviour
         [Range(0f, 1f)] public float volume = 0.4f;
         [Range(0f, 1f)] public float darkActivity = 1f;  // chance to call at the start (predawn)
         [Range(0f, 1f)] public float lightActivity = 1f; // chance to call at the end (morning)
+        [Range(0, 4)] public int lastSky = 4;            // quiet once the sky is past this: 0 predawn, 1 first light, 2 sunrise, 3 golden, 4 morning
         [System.NonSerialized] public float nextTime;
     }
 
@@ -109,7 +112,7 @@ public class DoveHuntAudio : MonoBehaviour
     private IEnumerator StartRound()
     {
         yield return null;
-        while (DoveHuntReadyCard.Showing) yield return null;
+        while (FieldNoteCard.IsOpen) yield return null;
         if (music != null)
         {
             musicSource.clip = music;
@@ -212,8 +215,13 @@ public class DoveHuntAudio : MonoBehaviour
     private void UpdateAmbience()
     {
         float light = DoveHuntScoreManager.Instance != null ? DoveHuntScoreManager.Instance.GetClockProgress() : 0f;
+        int sky = SunriseManager.Instance != null ? SunriseManager.Instance.CurrentPhase : 0;
         foreach (AmbienceGroup g in groups)
         {
+            if (sky > g.lastSky) continue;
+            // paused: push each call back so they don't all sound at once afterwards
+            if (AudioListener.pause) { g.nextTime += Time.unscaledDeltaTime; continue; }
+
             // unscaled time: the field keeps sounding while the ready card pauses the game
             if (Time.unscaledTime < g.nextTime || g.clips == null || g.clips.Length == 0) continue;
             g.nextTime = Time.unscaledTime + Random.Range(g.minGap, g.maxGap);

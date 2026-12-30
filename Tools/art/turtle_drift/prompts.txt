@@ -1,0 +1,219 @@
+TURTLE DRIFT: NEW RIVER ART. PROMPTS FOR CHATGPT OR GROK
+=========================================================
+Each block below is complete: copy everything between one === heading and the next, and paste it as one message.
+Save each picture with the file name in its heading, in Tools/art/turtle_drift/.
+If a result is close but off, reply in the same chat with a short fix ("make the knees shorter").
+Several tries per picture is normal; keep the best ones.
+
+Screen these must fit (the game screen is 320 x 180 game pixels): a thin strip above the water at the top,
+a bright waterline, green spring water, and the riverbed along the bottom.
+Claude shrinks, cleans and recolors every picture afterward, and fixes the seams on the looping layers.
+
+WHICH TOOL FOR WHICH PICTURE
+  Gemini  (6): 1 far, 2 mid, 3 near, 17 riverboat wreck, 15 alligator, 16 dugout canoe   (14 skipped: reused)
+  ChatGPT (5): 10 shoal bass, 11 gar, 12 sunfish, 13 crayfish, 5 cypress trunk and roots
+  Grok    (5): 4 fallen crown, 6 dead limb, 7 cypress knees, 8 stump, 9 sunken logs
+If one tool keeps getting a picture wrong, just try that prompt in another one.
+
+
+############################################################
+GEMINI (7)
+Best at very wide pictures (the 3:1 layers) and at keeping one look across a set, and you can ask it for small fixes in the same chat. Do the three layers in ONE chat, in order, so they match: after the first, say "same style as the last picture".
+############################################################
+
+=== 1. FAR LAYER  (save as 1_far.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+Subject: a very wide, FLAT side-view background for a 2D side-scrolling game, 3 times wider than tall (3:1). Like a stage backdrop: no perspective, no vanishing point, the river does NOT recede into the distance, and there is no single center of interest. The same kind of scenery runs evenly across the whole width, so any slice of it looks like any other slice.
+It is a half-above, half-below "split level" view of a clear spring river, like an over-under camera photo.
+- Top 15% of the picture: above the water. Pale morning sky. A riverbank lined with bald cypress trees draped in gray Spanish moss, and a few longleaf pines on a low bluff behind them, spread evenly along the whole bank. Pale and far away.
+- A thin bright wavy waterline straight across the whole width.
+- Bottom 85%: underwater. Clear green-teal water, a little deeper green toward the bottom. Hazy, faded silhouettes of cypress trunks and their spreading root masses, spaced irregularly across the whole width at different distances, none of them big or close. Soft sunbeams slanting down from the surface in a few places.
+- The bottom is a plain, pale, hazy sandy floor with NO logs, NO cypress knees and NO plants on it (other layers add those).
+- Everything is low contrast and faded by the water, because this is the farthest layer.
+- The left and right edges should match so the picture can repeat side by side, with no big tree at either edge.
+
+=== 2. MID LAYER  (save as 2_mid.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+Subject: a very wide, FLAT side-view strip for a 2D side-scrolling game (no perspective, no vanishing point, no single center of interest; the same kind of scenery spread evenly across the whole width, nothing big at either edge) of a clear spring riverbed, 3 times wider than tall (3:1).
+- Solid flat magenta background (#FF00FF) everywhere above the riverbed, so it can be cut out.
+- Seen like a cross-section cut-away, straight from the side: the top of the riverbed is a roughly level line at the same height across the whole width. No path or clearing in the middle, no banks rising at the sides, no water painted behind the plants (only magenta above the riverbed).
+- The riverbed fills only the bottom third: pale limestone ledges and boulders, white sand, beds of tall swaying eelgrass (long, thin, ribbon-like green blades), a half-buried sunken log, scattered freshwater mussel shells half-buried in the sand.
+- A few cypress knees (cone-shaped knobby wooden spikes) poking up from the bottom.
+- Medium detail and slightly faded by the water (it is mid-distance). Same colors, light and style as the far layer made before it.
+- The left and right edges should match so the picture can repeat side by side.
+
+=== 3. NEAR LAYER  (save as 3_near.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+Subject: a very wide, FLAT side-view strip for a 2D side-scrolling game (no perspective, no vanishing point, no single center of interest; the same kind of scenery spread evenly across the whole width, nothing big at either edge) of the closest part of a clear spring riverbed, 3 times wider than tall (3:1).
+- Solid flat magenta background (#FF00FF) everywhere above the riverbed.
+- Seen like a cross-section cut-away, straight from the side: the top of the riverbed is a roughly level line at the same height across the whole width. No path or clearing in the middle, no banks rising at the sides, no water painted behind the plants (only magenta above the riverbed).
+- The riverbed fills only the bottom quarter: large limestone rocks with green algae, sand, short eelgrass clumps, small pebbles, a few freshwater mussels sitting upright in the sand with their shells slightly open.
+- Bold, crisp, full color: this is the closest layer. Same colors, light and style as the layers made before it.
+- The left and right edges should match so the picture can repeat side by side.
+
+=== 17. RIVERBOAT WRECK  (save as 17_wreck.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One object resting on a small patch of sandy river bottom, seen from the side. Landscape (wider than tall).
+Subject: the sunken wreck of an old wooden 1800s riverboat on the river bottom: a broken wooden paddle wheel, a few ribs of the hull, a rusty iron boiler, all covered in green algae and half-buried in sand, with eelgrass growing around it. Very wide picture (about 3:1).
+
+=== 15. ALLIGATOR  (save as 15_alligator.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single animal, seen exactly from the side, facing RIGHT, centered, filling most of the picture. Landscape (wider than tall).
+Subject: an American alligator swimming just under the water surface, legs tucked against its body, tail curved slightly, dark olive-black armored back with rows of bumpy scutes, pale yellowish belly. Calm, not attacking. Very wide picture (about 3:1).
+
+=== 14. MUSSEL WITH ITS LURE  (SKIP: reusing the field note art, out/td_mussel_lure.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single animal, seen exactly from the side, facing RIGHT, centered, filling most of the picture. Landscape (wider than tall).
+Subject: a freshwater mussel (shinyrayed pocketbook) half-buried upright in sand, shell open a little, waving a fleshy lure from its shell edge that looks just like a small minnow, with a fake eye spot and fin-like flaps. Yellowish shell with thin green rays. Small patch of sand under it.
+
+=== 16. DUGOUT CANOE  (save as 16_dugout.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One object resting on a small patch of sandy river bottom, seen from the side. Landscape (wider than tall).
+Subject: an ancient Native American dugout canoe, carved from one log, lying half-buried in sand on the river bottom. Dark waterlogged wood, green algae, a couple of broken clay pottery shards and a stone arrowhead in the sand beside it.
+
+
+############################################################
+CHATGPT (5)
+Best at getting real species right (markings, fin shapes) and at following detailed instructions. Do the fish in one chat so they share a look.
+############################################################
+
+=== 10. SHOAL BASS  (save as 10_shoal_bass.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single animal, seen exactly from the side, facing RIGHT, centered, filling most of the picture. Landscape (wider than tall).
+Subject: a shoal bass (Micropterus cataractae, a black bass native to the Flint River). Olive-green to bronze body with dark vertical bars and blotches along the sides, three dark lines radiating back from the eye across the cheek, a big mouth whose upper jaw reaches to about the back of the eye (not past it, like a smallmouth), red eye.
+
+=== 11. LONGNOSE GAR  (save as 11_gar.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single animal, seen exactly from the side, facing RIGHT, centered, filling most of the picture. Landscape (wider than tall).
+Subject: a longnose gar. Very long thin body, a long narrow toothy snout, olive-brown back with dark spots, pale belly, diamond-shaped armored scales, fins set far back near the tail.
+
+=== 12. REDBREAST SUNFISH  (save as 12_sunfish.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single animal, seen exactly from the side, facing RIGHT, centered, filling most of the picture. Landscape (wider than tall).
+Subject: a redbreast sunfish. Round, flat sunfish shape, olive-bronze back, a bright orange-red breast and belly, blue wavy lines on the cheek, and a long black ear flap.
+
+=== 13. CRAYFISH  (save as 13_crayfish.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single animal, seen exactly from the side, facing RIGHT, centered, filling most of the picture. Landscape (wider than tall).
+Subject: a freshwater crayfish walking on the river bottom, reddish-brown with darker mottling, two big claws held forward, long antennae, segmented tail.
+
+=== 5. HANGING: CYPRESS TRUNK AND ROOTS  (save as 5_hang_roots.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single object, centered, filling the picture top to bottom. Taller than wide (portrait, about 1:2).
+Subject: a big bald cypress tree trunk seen from the side, cut off at the top edge of the picture and standing at the water surface, with its huge flared base and thick snaking roots spreading DOWN and out underwater. The roots are coated with green algae. Like an over-under photo of a cypress in a clear Florida spring. Gray-tan fibrous bark with vertical ridges.
+
+
+############################################################
+GROK (5)
+Simple single objects with lots of texture: gnarled wood, bark and algae. Do them in one chat so the wood looks the same across all five.
+############################################################
+
+=== 4. HANGING: FALLEN CYPRESS CROWN  (save as 4_hang_crown.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single object, centered, filling the picture top to bottom. Taller than wide (portrait, about 1:2).
+Subject: the top of a dead tree that fell into a river, seen from the side, hanging DOWN from the water surface. Along the very top, a thick silver-gray trunk lies flat. Below it the crown spreads out WIDE and lopsided: a few big forked limbs angling down at different lengths, each splitting into many thin bare twigs, with broken stubs and open gaps between the branches. A little green algae and a few strands of gray Spanish moss on the lower twigs. Wider and bushier than a single branch, like an upside-down leafless tree. Not symmetrical, no woven or crisscross pattern. Do NOT paint any water, waves or color behind it: only flat magenta.
+
+=== 6. HANGING: DEAD BRANCHES  (save as 6_hang_snag.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single object, centered, filling the picture top to bottom. Taller than wide (portrait, about 1:2).
+Subject: a single dead tree limb sticking down into the water from above, seen from the side, with a few forked bare branches, weathered silver-gray, green algae on the lower ends, a strand of Spanish moss caught on it.
+
+=== 7. STANDING: CYPRESS KNEES  (save as 7_stand_knees.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single object, centered, filling the picture top to bottom. Taller than wide (portrait, about 1:2).
+Subject: a cluster of 4-6 bald cypress knees rising up from a sandy river bottom, seen from the side. Cypress knees are knobby, cone-shaped wooden spikes of different heights, with rounded tips, tan-gray fibrous bark, and green algae near the base. The tallest knee is clearly the tallest point.
+
+=== 8. STANDING: CYPRESS STUMP  (save as 8_stand_stump.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single object, centered, filling the picture top to bottom. Taller than wide (portrait, about 1:2).
+Subject: a big old bald cypress stump standing on the river bottom, seen from the side, broken off and jagged at the top, with a wide flared buttressed base, a couple of cypress knees beside it, and green algae and water moss on its lower half.
+
+=== 9. STANDING: SUNKEN LOGS  (save as 9_stand_logs.png) ===
+Make a single pixel-art picture for a retro 16-bit style educational nature game about a spring-fed river in south Georgia (like the Flint River).
+- True pixel art: chunky hard square pixels, no anti-aliasing, no blur, no smooth gradients, no text, no frame, no border.
+- Limited palette, about 20-28 colors, natural and slightly muted, like a Super Nintendo nature game. Realistic, field-guide accurate, not cartoony.
+- Soft outlines: edges are a darker shade of the color inside them, never pure black lines.
+- Light comes from above (the water surface). Highlights on top, shade underneath.
+- Underwater colors: clear, bright, green-teal spring water (like Florida and Georgia springs), not ocean blue, not brown.
+- Solid flat magenta background (#FF00FF) all around. One single object, centered, filling the picture top to bottom. Taller than wide (portrait, about 1:2).
+Subject: a pile of sunken, waterlogged logs and broken limbs on a sandy river bottom, seen from the side, stacked at angles with one log tilted up high. Dark wet wood, green algae, a few freshwater mussel shells in the sand around the base.

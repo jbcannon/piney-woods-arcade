@@ -261,6 +261,7 @@ public class GopherSnake : MonoBehaviour
     void Update()
     {
         if (soil == null) return;
+        if (GopherPlayer.Dying) return;      // everything holds still while the gopher dies (the sting cloud stays up)
 
         // buried under sand: frozen and harmless, shakes it off a stage at a time
         if (buryStage > 0)
@@ -325,7 +326,7 @@ public class GopherSnake : MonoBehaviour
         burrowTime += Time.deltaTime;
 
         // straight toward the goal, but never up onto the surface
-        Vector2 aim = Goal;
+        Vector2 aim = fleeing ? fleeSpot : FastestWayToPlayer();
         float maxY = soil.SurfaceRow * soil.cellPx - soil.cellPx / 2f;
         aim.y = Mathf.Min(aim.y, maxY);
         Vector2 to = aim - pos;
@@ -356,6 +357,62 @@ public class GopherSnake : MonoBehaviour
             }
         }
     }
+
+    // Where a ghost should burrow to: the tunnel cell that gets it to the gopher fastest.
+    // Burrowing is slow and crawling a tunnel is fast, so for each tunnel cell:
+    //   time = straight-line distance to it / burrowSpeed + tunnel distance from it to the gopher / tunnelSpeed
+    // and it picks the smallest (like a lifeguard who runs along the beach, then swims).
+    // Tunnel distances come from a flood fill outward from the gopher through connected tunnel cells.
+    // If the gopher is closer through the sand, the gopher's own cell wins and it burrows straight there.
+    float[,] tunnelDist;
+    readonly Queue<Vector2Int> flood = new Queue<Vector2Int>();
+
+    Vector2 FastestWayToPlayer()
+    {
+        int cols = soil.cols, rows = soil.SurfaceRow;            // underground cells only
+        if (tunnelDist == null || tunnelDist.GetLength(0) != cols) tunnelDist = new float[cols, soil.rows];
+        for (int x = 0; x < cols; x++)
+            for (int y = 0; y < rows; y++) tunnelDist[x, y] = float.MaxValue;
+
+        // start: open tunnel cells right around the gopher, at their real distance from it
+        flood.Clear();
+        for (int x = 0; x < cols; x++)
+            for (int y = 0; y < rows; y++)
+            {
+                var c = new Vector2Int(x, y);
+                if (!OpenCell(c)) continue;
+                float d = Vector2.Distance(soil.CellCenter(c), player.Pos);
+                if (d <= soil.cellPx * 1.5f) { tunnelDist[x, y] = d; flood.Enqueue(c); }
+            }
+        if (flood.Count == 0) return player.Pos;                  // gopher isn't near any tunnel: go straight at it
+
+        while (flood.Count > 0)
+        {
+            Vector2Int c = flood.Dequeue();
+            foreach (Vector2Int d in dirs)
+            {
+                Vector2Int n = c + d;
+                if (n.x < 0 || n.y < 0 || n.x >= cols || n.y >= rows || !OpenCell(n)) continue;
+                if (!soil.IsPathOpen(c, n)) continue;
+                float nd = tunnelDist[c.x, c.y] + soil.cellPx;
+                if (nd < tunnelDist[n.x, n.y]) { tunnelDist[n.x, n.y] = nd; flood.Enqueue(n); }
+            }
+        }
+
+        Vector2 best = player.Pos;
+        float bestTime = Vector2.Distance(pos, player.Pos) / burrowSpeed;   // straight through the sand
+        for (int x = 0; x < cols; x++)
+            for (int y = 0; y < rows; y++)
+            {
+                if (tunnelDist[x, y] == float.MaxValue) continue;
+                Vector2 center = soil.CellCenter(new Vector2Int(x, y));
+                float time = Vector2.Distance(pos, center) / burrowSpeed + tunnelDist[x, y] / tunnelSpeed;
+                if (time < bestTime) { bestTime = time; best = center; }
+            }
+        return best;
+    }
+
+    bool OpenCell(Vector2Int c) => soil.IsDug(c) && soil.IsOpenAt(soil.CellCenter(c));
 
     // At a cell center: choose which open neighbor to go to next.
     void PickNextCell()

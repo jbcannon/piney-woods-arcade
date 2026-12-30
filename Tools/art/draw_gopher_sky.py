@@ -22,6 +22,7 @@ import numpy as np
 from PIL import Image
 
 import dove_pines
+from sky_dither import flat, soft_bands
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -40,7 +41,8 @@ SAND = (150, 132, 108)
 def sky(phase):
     """Dove Hunt's sky bands, squeezed (nearest, so bands stay flat) into the strip."""
     bg = Image.open(DOVE / f"dove_bg_{phase}.png").convert("RGB")
-    band = bg.crop((0, 0, W, DOVE_SKY_ROWS)).resize((W, GROUND), Image.Resampling.NEAREST)
+    # flatten first (the finished backgrounds are dithered), squeeze, then dither at this size
+    band = soft_bands(flat(bg.crop((0, 0, W, DOVE_SKY_ROWS))).resize((W, GROUND), Image.Resampling.NEAREST))
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     img.paste(band.convert("RGBA"), (0, 0))
     return img

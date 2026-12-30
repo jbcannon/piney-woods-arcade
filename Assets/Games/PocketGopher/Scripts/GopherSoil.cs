@@ -91,19 +91,55 @@ public class GopherSoil : MonoBehaviour
     public Sprite sky;
     public Color shellColor = new Color32(248, 244, 228, 255);
     public Color rootColor = new Color32(92, 66, 44, 255);
-    public Color grassColor = new Color32(96, 128, 56, 255);
+    public Color fineRootColor = new Color32(124, 96, 66, 255);
+
+    [Header("Wiregrass on the surface")]
+    [Tooltip("Blade colors, dark to light. The last one is the dry straw tip.")]
+    public Color[] grassColors =
+    {
+        new Color32(58, 84, 38, 255), new Color32(86, 116, 50, 255), new Color32(112, 140, 60, 255),
+        new Color32(146, 152, 74, 255), new Color32(170, 152, 96, 255),
+    };
+    public int grassHeight = 11;           // tallest blades, in art pixels
+    public float grassDensity = 1.1f;
+    public int grassBase = 3;              // ragged low cover under the blades
+    [Tooltip("Grass brightness per time of day (predawn ... morning), so it doesn't glow against a dark sky.")]
+    public float[] grassShadeByTime = { 0.6f, 0.7f, 0.85f, 0.95f, 1f };
     public Color tunnelColor = new Color32(46, 30, 22, 255);
     public Color skyColor = new Color32(150, 196, 220, 255);
 
-    [Header("Underground light by time of day (test)")]
-    [Tooltip("Lays a see-through color over everything underground: cool and dark at predawn, warm at sunrise.")]
+    [Header("Underground light by time of day")]
+    [Tooltip("Lays a see-through color over everything underground: dark and cool at predawn, warm at sunrise.")]
     public bool tintByTimeOfDay = true;
     [Tooltip("Predawn, first light, dawn, sunrise, morning. Alpha = how strong.")]
-    public Color[] undergroundTints =
+    public Color[] undergroundTintsByTime =
     {
-        new Color32(18, 26, 70, 90), new Color32(40, 44, 90, 55), new Color32(120, 70, 70, 35),
-        new Color32(220, 130, 50, 30), new Color32(255, 255, 255, 0),
+        new Color32(14, 20, 60, 120), new Color32(36, 40, 86, 80), new Color32(110, 66, 70, 45),
+        new Color32(200, 120, 50, 25), new Color32(255, 255, 255, 0),
     };
+    [Tooltip("Light coming down tunnels that are open to the surface.")]
+    public bool lightShafts = true;
+    [Tooltip("Light color per time of day (predawn moonlight ... morning sun). Alpha = how strong.")]
+    public Color[] shaftLightColors =
+    {
+        new Color(0.62f, 0.70f, 0.95f, 0.8f), new Color(0.69f, 0.69f, 0.88f, 0.75f), new Color(1f, 0.69f, 0.63f, 0.8f),
+        new Color(1f, 0.76f, 0.37f, 0.95f), new Color(1f, 0.97f, 0.88f, 0.9f),
+    };
+    [Tooltip("How far the beams lean, in pixels sideways per pixel down, per time of day. 0 = straight down.")]
+    public float[] shaftSlopes = { 0.05f, 0.1f, 0.15f, 0.25f, 0.08f };
+    [Tooltip("Overall strength of the light (0-1).")]
+    [Range(0f, 1f)] public float shaftBrightness = 0.6f;
+    [Tooltip("Pixel dither on the light, for texture: how many brightness steps (fewer = chunkier).")]
+    public int shaftSteps = 12;
+    [Tooltip("How far down a beam reaches before it has mostly faded (art pixels).")]
+    public float shaftReach = 80f;
+    [Tooltip("Light is completely gone by this share of the way down the soil (0.67 = two-thirds).")]
+    [Range(0.2f, 1f)] public float shaftMaxDepth = 0.67f;
+    [Tooltip("How far light spreads along a tunnel where a beam lands (art pixels, sideways).")]
+    public int landingSpread = 24;
+    [Tooltip("How bright that spread light is (higher = brighter), and its most (0-1).")]
+    public float landingGlow = 3f;
+    [Range(0f, 1f)] public float landingGlowMax = 0.7f;
     [HideInInspector] public int timeOfDay;    // set by GopherGame before BuildLevel
 
     [Header("Tunnels")]
@@ -220,7 +256,7 @@ public class GopherSoil : MonoBehaviour
         for (int i = 0, tries = 0; i < tubersPerLevel && tries < 200; tries++)
         {
             Vector2Int c = new Vector2Int(Random.Range(0, cols), Random.Range(0, SurfaceRow));
-            if (LayerOfRow(c.y) >= tuberLayers || IsDug(c) || RockAtCell(c) || Mathf.Abs(c.x - cols / 2) < 2) continue;
+            if (LayerOfRow(c.y) >= tuberLayers || c.y >= SurfaceRow - 1 || IsDug(c) || RockAtCell(c) || Mathf.Abs(c.x - cols / 2) < 2) continue;
             MakePickup(GopherPickup.Kind.Tuber, CellCenter(c) - new Vector2(0f, 4f));   // tuber sprites sit on their bottom edge
             i++;
         }
@@ -232,6 +268,8 @@ public class GopherSoil : MonoBehaviour
     public int glowItemCount = 12;
     [Tooltip("UV light over the underground on a bonus round.")]
     public Color bonusTint = new Color32(40, 16, 110, 170);
+    [Tooltip("Light shafts on a bonus round: UV purple, drawn over the UV tint so they show.")]
+    public Color bonusShaftColor = new Color(0.62f, 0.38f, 1f, 0.85f);
 
     // Glowing critters (scorpions, glowworms, millipedes) scattered through every layer,
     // one per cell, never in the start column.
@@ -259,7 +297,193 @@ public class GopherSoil : MonoBehaviour
     void LateUpdate()
     {
         if (texChanged) { tex.Apply(); texChanged = false; }
+        lightTimer -= Time.unscaledDeltaTime;
+        if (lightDirty && lightTimer <= 0f) { UpdateLight(); lightDirty = false; lightTimer = 0.1f; }
     }
+
+    // ---------- light shafts ----------
+    // Rays come down from the surface at the sun's angle and stop at the first sand they hit.
+    // Where they land, the light spreads a little along the tunnel (mostly sideways), and the sand
+    // right next to a lit spot catches a bit too. Drawn as a see-through overlay above the tint.
+    // Redone (at most 10 times a second) whenever the tunnels change.
+    bool[] looksOpen;      // per art pixel: drawn as tunnel (rounded), set by PaintTunnels
+    Texture2D lightTex;
+    Color32[] lightPx;
+    float[] lightA, lightB, lightC;
+    bool lightDirty;
+    float lightTimer;
+
+    void MakeLightLayer(Vector3 position)
+    {
+        int w = WidthPx, h = HeightPx;
+        lightTex = new Texture2D(w, h) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        lightPx = new Color32[w * h];
+        lightA = new float[w * h];
+        lightB = new float[w * h];
+        lightC = new float[w * h];
+        lightTex.SetPixels32(lightPx);
+        lightTex.Apply();
+        SpriteRenderer lr = new GameObject("LightShafts").AddComponent<SpriteRenderer>();
+        lr.transform.SetParent(transform, false);
+        lr.sprite = Sprite.Create(lightTex, new Rect(0, 0, w, h), Vector2.zero, pixelsPerUnit);
+        lr.sortingOrder = bonusRound ? 30 : 1;      // on the tunnels, behind the pickups, animals and gopher (bonus: over the UV tint, under the glowing critters)
+        lr.transform.position = position;
+        lightDirty = true;
+    }
+
+    void UpdateLight()
+    {
+        if (lightTex == null) return;
+        int w = WidthPx, h = HeightPx, top = SurfaceRow * cellPx - 2;
+        int t = Mathf.Clamp(timeOfDay, 0, shaftLightColors.Length - 1);
+        Color col = bonusRound ? bonusShaftColor : shaftLightColors[t];
+        float slope = shaftSlopes[Mathf.Clamp(t, 0, shaftSlopes.Length - 1)];
+        float[] L = lightA, tmp = lightB;
+        System.Array.Clear(L, 0, L.Length);
+
+        // 1. beams: two rays per pixel column, starting just under the grass line
+        float extra = slope * top;
+        for (int s = 0; s < (w + extra) * 2; s++)
+        {
+            float x = s * 0.5f;
+            for (int y = top - 1, d = 0; y >= 0; y--, d++, x -= slope)
+            {
+                int xi = Mathf.RoundToInt(x);
+                if (xi < 0) break;
+                if (xi >= w) continue;
+                int i = y * w + xi;
+                if (!looksOpen[i]) break;
+                float v = Mathf.Exp(-d / shaftReach) * Mathf.Clamp01(1f - d / (shaftMaxDepth * top));   // gone by shaftMaxDepth
+                if (v > L[i]) L[i] = v;
+            }
+        }
+
+        // 2. where it lands it spreads: blur sideways a lot, up and down a little (box blurs),
+        //    but only through tunnels connected to a lit shaft (not through the sand into another tunnel)
+        System.Array.Copy(L, tmp, L.Length);
+        BoxBlur(tmp, lightC, w, h, landingSpread, true);
+        BoxBlur(tmp, lightC, w, h, 3, false);
+        MarkLitTunnels(L, w, top);
+        for (int i = 0; i < tmp.Length; i++)
+            if (!litTunnel[i]) tmp[i] = 0f;
+
+        // 3. how lit each pixel is: beams and their glow inside tunnels, a little on the sand beside them
+        float[] V = lightC;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                int i = y * w + x;
+                float v = 0f;
+                if (y < top && looksOpen[i]) v = Mathf.Max(L[i], Mathf.Min(tmp[i] * landingGlow, landingGlowMax));
+                else if (y < top && tmp[i] > 0.01f && NearLight(L, tmp, w, h, x, y, top)) v = 0.33f;   // only near light
+                V[i] = v;
+            }
+
+        // 4. soft edges: a 1 pixel blur
+        BoxBlur(V, tmp, w, h, 1, true);
+        BoxBlur(V, tmp, w, h, 1, false);
+
+        // 5. colour it in, dithered into a few steps (a checker-like pattern between steps) with a little grain
+        float k = col.a * shaftBrightness;
+        int steps = Mathf.Max(2, shaftSteps);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+            {
+                int i = y * w + x;
+                float a = V[i] * k;
+                if (a <= 0.001f) { lightPx[i] = new Color32(0, 0, 0, 0); continue; }
+                a *= 0.94f + 0.12f * Hash(x + 31, y + 17);                       // a little grain
+                float q = a * steps, b = Mathf.Floor(q);
+                a = (b + (q - b > Bayer[(y & 3) * 4 + (x & 3)] ? 1f : 0f)) / steps;  // ordered dither
+                lightPx[i] = new Color(col.r, col.g, col.b, a);
+            }
+        lightTex.SetPixels32(lightPx);
+        lightTex.Apply();
+    }
+
+    // Flood fill through the open tunnel pixels from every pixel a beam reaches: those tunnels can glow.
+    bool[] litTunnel;
+    readonly Stack<int> fill = new Stack<int>();
+
+    void MarkLitTunnels(float[] L, int w, int top)
+    {
+        if (litTunnel == null || litTunnel.Length != L.Length) litTunnel = new bool[L.Length];
+        System.Array.Clear(litTunnel, 0, litTunnel.Length);
+        fill.Clear();
+        for (int i = 0; i < L.Length; i++)
+            if (L[i] > 0f && !litTunnel[i]) { litTunnel[i] = true; fill.Push(i); }
+        while (fill.Count > 0)
+        {
+            int i = fill.Pop();
+            int x = i % w, y = i / w;
+            if (x > 0) Spread(i - 1, top, w);
+            if (x < w - 1) Spread(i + 1, top, w);
+            if (y > 0) Spread(i - w, top, w);
+            if (y < top - 1) Spread(i + w, top, w);
+        }
+        // the sand right beside a lit tunnel may glow too (NearLight checks that), so widen by 2 pixels
+        for (int pass = 0; pass < 2; pass++)
+        {
+            for (int i = 0; i < litTunnel.Length; i++)
+                if (litTunnel[i]) fill.Push(i);
+            while (fill.Count > 0)
+            {
+                int i = fill.Pop(), x = i % w;
+                if (x > 0) litTunnel[i - 1] = true;
+                if (x < w - 1) litTunnel[i + 1] = true;
+                if (i >= w) litTunnel[i - w] = true;
+                if (i + w < litTunnel.Length) litTunnel[i + w] = true;
+            }
+        }
+    }
+
+    void Spread(int i, int top, int w)
+    {
+        if (litTunnel[i] || !looksOpen[i] || i / w >= top) return;
+        litTunnel[i] = true;
+        fill.Push(i);
+    }
+
+    static readonly float[] Bayer =
+    {
+        0.5f / 16, 8.5f / 16, 2.5f / 16, 10.5f / 16, 12.5f / 16, 4.5f / 16, 14.5f / 16, 6.5f / 16,
+        3.5f / 16, 11.5f / 16, 1.5f / 16, 9.5f / 16, 15.5f / 16, 7.5f / 16, 13.5f / 16, 5.5f / 16,
+    };
+
+    // Is a lit tunnel pixel within 2 pixels of this sand pixel?
+    bool NearLight(float[] L, float[] glow, int w, int h, int x, int y, int top)
+    {
+        for (int dy = -2; dy <= 2; dy++)
+            for (int dx = -2; dx <= 2; dx++)
+            {
+                int xx = x + dx, yy = y + dy;
+                if (xx < 0 || yy < 0 || xx >= w || yy >= top) continue;
+                int i = yy * w + xx;
+                if (looksOpen[i] && Mathf.Max(L[i], glow[i] * landingGlow) > 0.15f) return true;
+            }
+        return false;
+    }
+
+    // In-place box blur of a (w x h) grid along x (horizontal) or y, radius r. scratch: same size, used as working space.
+    static void BoxBlur(float[] a, float[] b, int w, int h, int r, bool horizontal)
+    {
+        int n = horizontal ? w : h, lines = horizontal ? h : w;
+        for (int line = 0; line < lines; line++)
+        {
+            float sum = 0f;
+            for (int k = -r; k <= r; k++) sum += Get(a, w, n, line, Mathf.Clamp(k, 0, n - 1), horizontal);
+            for (int p = 0; p < n; p++)
+            {
+                int i = horizontal ? line * w + p : p * w + line;
+                b[i] = sum / (2 * r + 1);
+                sum += Get(a, w, n, line, Mathf.Min(p + r + 1, n - 1), horizontal) - Get(a, w, n, line, Mathf.Max(p - r, 0), horizontal);
+            }
+        }
+        System.Array.Copy(b, a, a.Length);
+    }
+
+    static float Get(float[] a, int w, int n, int line, int p, bool horizontal) =>
+        horizontal ? a[line * w + p] : a[p * w + line];
 
     // ---------- snakes ----------
 
@@ -322,7 +546,7 @@ public class GopherSoil : MonoBehaviour
     // Buried by kicks: points by how deep it was.
     public void SnakeKicked(GopherSnake s)
     {
-        if (GopherGame.instance != null) GopherGame.instance.SnakeKicked(LayerOfRow(PixelToCell(s.Pos).y));
+        if (GopherGame.instance != null) GopherGame.instance.SnakeKicked(LayerOfRow(PixelToCell(s.Pos).y), PixelToWorld(s.Pos));
         RemoveSnake(s);
     }
 
@@ -393,7 +617,7 @@ public class GopherSoil : MonoBehaviour
             if (s != null && Vector2.Distance(s.Pos, p) < distance)
             {
                 crushedSoFar++;
-                if (GopherGame.instance != null) GopherGame.instance.SnakeCrushed(crushedSoFar);
+                if (GopherGame.instance != null) GopherGame.instance.SnakeCrushed(crushedSoFar, PixelToWorld(s.Pos));
                 RemoveSnake(s);
             }
         }
@@ -417,6 +641,8 @@ public class GopherSoil : MonoBehaviour
         tex.wrapMode = TextureWrapMode.Clamp;
         open = new bool[w * h];
         grass = new bool[w * h];
+        looksOpen = new bool[w * h];
+        lightTex = null;
         dug = new bool[cols, rows];
 
         int soilTop = SurfaceRow * cellPx;     // first pixel row of the surface (air)
@@ -435,10 +661,10 @@ public class GopherSoil : MonoBehaviour
                 }
                 if (y >= soilTop - 2)
                 {
-                    // thin grass line on top: drawn, but open (never blocks or counts as digging)
+                    // top two rows: look like soil under the grass, but open (never block or count as digging)
                     open[i] = true;
                     grass[i] = true;
-                    tex.SetPixel(x, y, grassColor);
+                    tex.SetPixel(x, y, SoilPixel(x, y, 0, 0));
                     continue;
                 }
                 int depth = soilTop - 1 - y;
@@ -458,13 +684,15 @@ public class GopherSoil : MonoBehaviour
         sr.sprite = s;
         sr.sortingOrder = 0;
         sr.transform.position = new Vector3(boardOffsetPx.x - w / 2f, boardOffsetPx.y - h / 2f, 0) / pixelsPerUnit;
+        if (lightShafts) MakeLightLayer(sr.transform.position);
+        MakeGrass(sr.transform.position, soilTop - 2);
 
         for (int c = 0; c < cols; c++) dug[c, SurfaceRow] = true;     // the surface is always open
 
         // underground light: one see-through rectangle over the soil and everything in it
-        if (bonusRound || (tintByTimeOfDay && undergroundTints.Length > 0))
+        if (bonusRound || (tintByTimeOfDay && undergroundTintsByTime.Length > 0))
         {
-            Color tint = bonusRound ? bonusTint : undergroundTints[Mathf.Clamp(timeOfDay, 0, undergroundTints.Length - 1)];
+            Color tint = bonusRound ? bonusTint : undergroundTintsByTime[Mathf.Clamp(timeOfDay, 0, undergroundTintsByTime.Length - 1)];
             if (tint.a > 0f)
             {
                 Texture2D px = new Texture2D(1, 1);
@@ -474,7 +702,7 @@ public class GopherSoil : MonoBehaviour
                 t.transform.SetParent(transform, false);
                 t.sprite = Sprite.Create(px, new Rect(0, 0, 1, 1), Vector2.zero, 1f);
                 t.color = tint;
-                t.sortingOrder = 30;                                   // over soil, tunnels, animals; under the HUD
+                t.sortingOrder = bonusRound ? 29 : 30;                 // over soil, tunnels, animals; under the HUD (bonus: under the UV shafts)
                 int under = SurfaceRow * cellPx - 2;                   // stop at the grass line
                 t.transform.position = sr.transform.position;
                 t.transform.localScale = new Vector3(w, under, 1f) / pixelsPerUnit;
@@ -551,16 +779,19 @@ public class GopherSoil : MonoBehaviour
         int w = WidthPx;
         int last = layerColors.Length - 1;
 
-        // roots: wandering down from the surface through the top layer
-        int roots = Random.Range(9, 14);
+        // roots: wiregrass has huge fibrous root masses, so lots of roots, bunched under the grass clumps
+        int roots = Random.Range(28, 36);
         for (int i = 0; i < roots; i++)
         {
-            int x = Random.Range(2, w - 2), len = Random.Range(6, 22);
+            int x = Random.Range(2, w - 2);
+            for (int tries = 0; tries < 6 && GrassClump(x) < 0.5f; tries++) x = Random.Range(2, w - 2);
+            int len = Random.Range(8, 38);
+            Color c = Random.value < 0.35f ? fineRootColor : rootColor;
             for (int k = 0; k < len; k++)
             {
-                Put(x, soilTop - 3 - k, rootColor, -1);
+                Put(x, soilTop - 1 - k, c, -1);
                 if (Random.value < 0.3f) x += Random.value < 0.5f ? -1 : 1;
-                if (Random.value < 0.08f) Put(x + (Random.value < 0.5f ? -1 : 1), soilTop - 3 - k, rootColor, -1);   // side rootlet
+                if (Random.value < 0.12f) Put(x + (Random.value < 0.5f ? -1 : 1), soilTop - 1 - k, fineRootColor, -1);   // side rootlet
             }
         }
 
@@ -786,6 +1017,8 @@ public class GopherSoil : MonoBehaviour
                 int i = y * WidthPx + x;
                 if (!open[i] || grass[i]) continue;
                 int j = y - by, k = x - bx;
+                looksOpen[i] = vis[j * bw + k];
+                lightDirty = true;
                 if (!vis[j * bw + k]) { tex.SetPixel(x, y, soilColors[i]); continue; }
 
                 // nearest pixel that doesn't look open: how far, which way, and its soil color
@@ -872,20 +1105,79 @@ public class GopherSoil : MonoBehaviour
     public Vector2Int fullMound = new Vector2Int(18, 10);
     [Tooltip("Each dump is its own mound, nudged left or right by up to this many px.")]
     public float moundJitter = 5f;
+    [Tooltip("A full load of sand makes this many full-size mounds, side by side around the hole.")]
+    public int moundsPerFullLoad = 3;
 
     // Dumped sand: a new mound on the surface above this spot, sized by how much was dumped
     // (fraction 0..1 of a full load). Mounds pile up side by side instead of growing.
+    // fraction = how full the load was. A full load = moundsPerFullLoad full-size mounds in a row
+    // centred on the hole; a part load = fewer, the last one smaller.
     public void AddMound(float xPx, float fraction)
     {
-        float k = Mathf.Sqrt(Mathf.Clamp01(fraction));
-        int w = Mathf.Max(4, Mathf.RoundToInt(fullMound.x * k));
-        int h = Mathf.Max(2, Mathf.RoundToInt(fullMound.y * k));
-        var m = new GameObject("Mound").AddComponent<SpriteRenderer>();
-        m.transform.SetParent(transform, false);
-        m.sprite = MakeMound(w, h);
-        m.sortingOrder = 5;                    // behind the gopher
-        float x = Mathf.Round(xPx + Random.Range(-moundJitter, moundJitter));
-        m.transform.position = PixelToWorld(new Vector2(x, SurfaceRow * cellPx));
+        float units = Mathf.Clamp01(fraction) * moundsPerFullLoad;     // in full-size mounds
+        int n = Mathf.Max(1, Mathf.CeilToInt(units - 0.01f));
+        for (int i = 0; i < n; i++)
+        {
+            float k = Mathf.Sqrt(Mathf.Clamp01(units - i));
+            int w = Mathf.Max(4, Mathf.RoundToInt(fullMound.x * k));
+            int h = Mathf.Max(2, Mathf.RoundToInt(fullMound.y * k));
+            var m = new GameObject("Mound").AddComponent<SpriteRenderer>();
+            m.transform.SetParent(transform, false);
+            m.sprite = MakeMound(w, h);
+            m.sortingOrder = Random.value < 0.5f ? 4 : 6;     // behind or in front of the grass (5), always behind the gopher
+            float offset = (i - (n - 1) / 2f) * fullMound.x * 0.7f;    // overlapping a little, side by side
+            float x = Mathf.Round(xPx + offset + Random.Range(-moundJitter, moundJitter));
+            m.transform.position = PixelToWorld(new Vector2(x, SurfaceRow * cellPx - 1));     // 1 px into the grass line
+        }
+    }
+
+    // ---------- wiregrass ----------
+
+    // 0..1: where the grass clumps are along the surface (roots bunch under them too).
+    float GrassClump(int x) => Mathf.Clamp01(Mathf.PerlinNoise(x * 0.11f, noiseSeed + 50f));
+
+    // Clumps of wiregrass standing on the soil, one sprite over the whole width.
+    // Sorting 5: in front of the soil and the mounds behind it, behind the mounds in front and the gopher.
+    void MakeGrass(Vector3 soilPos, int baseRow)
+    {
+        int w = WidthPx, h = grassHeight + 2;
+        Color[] px = new Color[w * h];
+        float night = grassShadeByTime.Length > 0 ? grassShadeByTime[Mathf.Clamp(timeOfDay, 0, grassShadeByTime.Length - 1)] : 1f;
+        Color Dark(Color c, float k) => new Color(c.r * k, c.g * k, c.b * k, 1f);
+        void Set(int x, int y, Color c) { if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = Dark(c, night); }
+
+        // ragged low cover, so the ground isn't a straight line
+        for (int x = 0; x < w; x++)
+        {
+            int hh = Mathf.RoundToInt(GrassClump(x) * grassBase + Random.value * 1.2f);
+            for (int k = 0; k < hh; k++) Set(x, k, k == 0 ? grassColors[0] : grassColors[1]);
+        }
+        // blades
+        for (int x = 0; x < w; x++)
+        {
+            float clump = GrassClump(x);
+            if (Random.value > grassDensity * (0.25f + clump)) continue;
+            int bh = Mathf.Max(2, Mathf.RoundToInt((2 + Random.value * (grassHeight - 2)) * (0.45f + 0.75f * clump)));
+            int lean = Random.Range(-1, 3) == 2 ? 0 : Random.Range(-1, 2);
+            Color col = grassColors[Random.Range(0, clump > 0.5f ? 3 : grassColors.Length)];
+            for (int k = 0; k < bh; k++)
+            {
+                Color c = k < 2 ? Dark(col, 0.8f) : col;                       // darker at the base
+                if (k == bh - 1 && Random.value < 0.4f) c = grassColors[grassColors.Length - 1];   // dry straw tip
+                Set(x + (k >= bh * 0.6f ? lean : 0), k, c);
+            }
+        }
+
+        Texture2D t = new Texture2D(w, h);
+        t.filterMode = FilterMode.Point;
+        t.wrapMode = TextureWrapMode.Clamp;
+        t.SetPixels(px);
+        t.Apply();
+        SpriteRenderer g = new GameObject("Grass").AddComponent<SpriteRenderer>();
+        g.transform.SetParent(transform, false);
+        g.sprite = Sprite.Create(t, new Rect(0, 0, w, h), Vector2.zero, pixelsPerUnit);
+        g.sortingOrder = 5;
+        g.transform.position = soilPos + new Vector3(0f, baseRow, 0f) / pixelsPerUnit;
     }
 
     // Rounded pile of fresh pale sand, pivot at the bottom middle.

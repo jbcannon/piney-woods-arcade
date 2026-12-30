@@ -15,6 +15,11 @@ public class KelpSpawner : MonoBehaviour
         public Sprite[] sprites;
     }
 
+    [Header("River Art")]
+    [Tooltip("On: the spring river look (RiverArt.cs). Off: the old kelp sea.")]
+    public bool riverArt = true;
+    private RiverArt river;
+
     [Header("Kelp Art")]
     [Tooltip("Drag the 6 sliced kelp sheet files here. The frames below fill in automatically.")]
     public Texture2D[] kelpSheets;
@@ -46,6 +51,7 @@ public class KelpSpawner : MonoBehaviour
     void Awake()
     {
         cam = Camera.main;
+        if (riverArt) river = gameObject.AddComponent<RiverArt>();
 
         // Keep only variants that have all their frames, sorted _0, _1, _2 ...
         int needed = rowHeightsPx.Length * framesPerRow;
@@ -61,7 +67,7 @@ public class KelpSpawner : MonoBehaviour
             System.Array.Sort(v.sprites, (a, b) => SliceIndex(a).CompareTo(SliceIndex(b)));
             usable.Add(v);
         }
-        if (usable.Count == 0)
+        if (usable.Count == 0 && !riverArt)
             Debug.LogError("KelpSpawner: no usable kelp. Drag the sliced kelp sheets into Kelp Sheets.");
     }
 
@@ -100,6 +106,7 @@ public class KelpSpawner : MonoBehaviour
 
     void SpawnKelp()
     {
+        if (river != null) { river.SpawnObstacles(spawnX, kelpZ); return; }
         if (usable.Count == 0) return;
 
         float floorY = cam.transform.position.y - cam.orthographicSize;

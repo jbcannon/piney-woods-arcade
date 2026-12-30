@@ -5,14 +5,14 @@ Run:  python Tools/art/dove_preview.py
 from PIL import Image
 
 from pixelize import pixelize, upscale
-from make_previews import label, stack, DH, SUN_RAMPS, W, H, OUT
+from make_previews import label, stack, SOURCE, SUN_RAMPS, W, H, OUT
 import draw_hunter as hunter
 
 GROUND = 156          # y of the hunter's feet on the 320x180 canvas
 
 
 def background():
-    bg = pixelize(Image.open(DH / "sunflowers_4_golden.png"), 360, 172, SUN_RAMPS)
+    bg = pixelize(Image.open(SOURCE / "sunflowers_4_golden.png"), 360, 172, SUN_RAMPS)
     c = Image.new("RGBA", (W, H), bg.getpixel((5, 2)))
     c.alpha_composite(bg, (-20, H - bg.height))
     return c
@@ -210,7 +210,7 @@ def shells_preview():
     """Old vs new shells: casing beside the hunter (3x), HUD icons (8x)."""
     import draw_shells as shells
     casing, hud, empty = shells.build()
-    old_full = Image.open(DH / "shotgunshell.png").convert("RGBA")
+    old_full = Image.open(SOURCE / "shotgunshell.png").convert("RGBA")
     old_full = old_full.crop(old_full.getbbox())
     old_casing = old_full.resize((4, 8), Image.Resampling.BILINEAR)      # as it shows now
     old_hud = old_full.resize((8, 15), Image.Resampling.BILINEAR)
@@ -246,7 +246,7 @@ def dove_frames_preview():
     import draw_dove as dove
     f = dove.build()
     sky = (255, 239, 122, 255)
-    old = Image.open(DH / "dove4.png").convert("RGBA")
+    old = Image.open(SOURCE / "dove4.png").convert("RGBA")
     old = old.crop(old.getbbox())
     old = old.resize((15, round(old.height * 15 / old.width)), Image.Resampling.BILINEAR)
 

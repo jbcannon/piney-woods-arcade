@@ -54,11 +54,11 @@ public class SnakeGame : MonoBehaviour
     public int startLength = 4;
 
     [Header("Prey")]
-    public PreyKind cottonRat = new PreyKind { name = "COTTON RAT", points = 10, grow = 1, color = new Color32(150, 140, 130, 255) };
-    public PreyKind rabbit = new PreyKind { name = "RABBIT", points = 25, grow = 1, color = new Color32(214, 186, 140, 255) };
-    public PreyKind gopherFrog = new PreyKind { name = "GOPHER FROG", points = 15, grow = 1, color = new Color32(160, 150, 112, 255) };
-    public PreyKind foxSquirrel = new PreyKind { name = "FOX SQUIRREL", points = 75, grow = 1, color = new Color32(232, 124, 44, 255) };
-    public PreyKind quail = new PreyKind { name = "QUAIL", points = 150, grow = 1, color = new Color32(244, 240, 228, 255) };
+    public PreyKind cottonRat = new PreyKind { name = "COTTON RAT", points = 100, grow = 1, color = new Color32(150, 140, 130, 255) };
+    public PreyKind rabbit = new PreyKind { name = "RABBIT", points = 250, grow = 1, color = new Color32(214, 186, 140, 255) };
+    public PreyKind gopherFrog = new PreyKind { name = "GOPHER FROG", points = 150, grow = 1, color = new Color32(160, 150, 112, 255) };
+    public PreyKind foxSquirrel = new PreyKind { name = "FOX SQUIRREL", points = 750, grow = 1, color = new Color32(232, 124, 44, 255) };
+    public PreyKind quail = new PreyKind { name = "QUAIL", points = 1500, grow = 1, color = new Color32(244, 240, 228, 255) };
     [Range(0, 1)] public float rabbitChance = 0.25f;
     [Tooltip("Chance the main meal is a gopher frog instead of a cotton rat.")]
     [Range(0, 1)] public float frogChance = 0.2f;
@@ -112,9 +112,9 @@ public class SnakeGame : MonoBehaviour
     [Tooltip("Caught: lose this share of your body...")]
     [Range(0, 1)] public float hawkTakesShare = 0.33f;
     [Tooltip("...and this many points for every segment lost...")]
-    public int hawkPointsPerSegment = 30;
+    public int hawkPointsPerSegment = 300;
     [Tooltip("...but never less than this.")]
-    public int hawkPenaltyPoints = 50;
+    public int hawkPenaltyPoints = 500;
     [Tooltip("Tick to make any catch end the game, no matter how many lives are left.")]
     public bool hawkEndsGame = false;
 
@@ -286,7 +286,6 @@ public class SnakeGame : MonoBehaviour
     int score;
     float stepTime;
     float stepTimer;
-    float deadTime;
 
     Prey meal;       // always one: cotton rat or rabbit
     Prey bonus;      // sometimes one: fox squirrel or quail
@@ -311,7 +310,6 @@ public class SnakeGame : MonoBehaviour
     Coroutine hawkRoutine;
     float hawkTimer;
     int lives;
-    readonly List<GameObject> rattleIcons = new List<GameObject>();
 
     // Underground the body is stored as "inside" cells far off the board (y = -1000).
     // They are never drawn and never hit anything, so normal snake movement
@@ -330,7 +328,8 @@ public class SnakeGame : MonoBehaviour
     int tongueStep = -1;
     float tongueTimer;
 
-    TextMeshProUGUI scoreText, bestText, messageText, eventText;
+    ScoreStrip strip;                   // lives, score and best across the top
+    TextMeshProUGUI messageText, eventText;
     Image messageBorder, messagePanel;
 
     // HUD tally: how many of each animal you've caught this round.
@@ -338,11 +337,10 @@ public class SnakeGame : MonoBehaviour
     readonly List<Tally> tally = new List<Tally>();
     [Tooltip("Show the animal tally (icons and counts) at the top. Off: the board's rough top edge shows.")]
     public bool showTally = false;
-    RectTransform hudRect;
     float tallyHalfWidth;      // half the tally panel's width, in world units (it's centered on screen)
     float eventTimer;
 
-    const string HighScoreKey = "HighScore_Diamondback";
+    const string ScoreName = "Diamondback";   // name used for saved scores
 
     AudioSource[] fx;       // a few sources so sounds can overlap
     int nextFx;
@@ -376,9 +374,19 @@ public class SnakeGame : MonoBehaviour
 
     FieldNoteCard card;                 // shared ready / pause card (optional)
 
-    void Start()
+    // Diamondback's own card colors (the game over card uses them too): wiregrass green.
+    // In Awake, because the card builds itself in Start.
+    void Awake()
     {
         card = FindFirstObjectByType<FieldNoteCard>();
+        if (card == null) return;
+        card.cardColor = new Color32(31, 46, 28, 245);
+        card.borderColor = new Color32(178, 180, 126, 255);
+        card.stripColor = new Color32(13, 21, 12, 230);
+    }
+
+    void Start()
+    {
         Camera.main.backgroundColor = outsideColor;
         BuildAudio();
         headSprite = MakeSquare(0);
@@ -806,46 +814,16 @@ public class SnakeGame : MonoBehaviour
     void BuildHud()
     {
         GameObject cv = new GameObject("HUD", typeof(Canvas), typeof(CanvasScaler));
-        hudRect = (RectTransform)cv.transform;
         cv.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
         CanvasScaler cs = cv.GetComponent<CanvasScaler>();
         cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         cs.referenceResolution = new Vector2(1920, 1080);
         cs.matchWidthOrHeight = 0.5f;
 
-        scoreText = MakeText(cv.transform, new Vector2(0, 1), new Vector2(60, -30), 48, TextAlignmentOptions.TopLeft);
-        bestText = MakeText(cv.transform, new Vector2(1, 1), new Vector2(-60, -30), 48, TextAlignmentOptions.TopRight);
-        eventText = MakeText(cv.transform, new Vector2(0.5f, 1), new Vector2(0, -56), 32, TextAlignmentOptions.Top);
-        foreach (TextMeshProUGUI t in new[] { scoreText, bestText, eventText })
-        {
-            t.outlineWidth = 0.25f;              // dark edge so it reads over the sky
-            t.outlineColor = outsideColor;
-        }
-
-        // Lives: placeholder rattle segments in a row under the score, biggest first like a real rattle.
-        for (int i = 0; i < startLives; i++)
-        {
-            GameObject seg = new GameObject("Rattle", typeof(RectTransform), typeof(Image));
-            seg.transform.SetParent(cv.transform, false);
-            RectTransform rt = (RectTransform)seg.transform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0, 1);
-            if (lifeSprite != null)
-            {
-                const float k = 3f;              // canvas units per icon pixel
-                Vector2 size = lifeSprite.rect.size * k;
-                rt.anchoredPosition = new Vector2(56 + i * (size.x + 12), -88);   // under the score, above the board's edge
-                rt.sizeDelta = size;
-                seg.GetComponent<Image>().sprite = lifeSprite;
-            }
-            else
-            {
-                rt.anchoredPosition = new Vector2(60 + i * 42, -120);
-                rt.sizeDelta = new Vector2(36, 30 - i * 2);
-                seg.GetComponent<Image>().color = headColor;
-            }
-            seg.GetComponent<Image>().raycastTarget = false;
-            rattleIcons.Add(seg);
-        }
+        strip = ScoreStrip.Create(ScoreName, font);
+        eventText = MakeText(cv.transform, new Vector2(0.5f, 1), new Vector2(0, -150), 32, TextAlignmentOptions.Top);   // under the strip
+        eventText.outlineWidth = 0.25f;          // dark edge so it reads over the sky
+        eventText.outlineColor = outsideColor;
         if (showTally) BuildTally(cv.transform);
         // dark card behind the big center message (game over), same look as the field note card
         messageBorder = new GameObject("MessageBorder", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
@@ -924,20 +902,6 @@ public class SnakeGame : MonoBehaviour
     Sprite TallySprite(PreyKind k) =>
         k.variants != null && k.variants.Length > 0 && k.variants[0].frames != null && k.variants[0].frames.Length > 0
             ? k.variants[0].frames[0] : null;
-
-    // "+10" that pops up where you caught it and drifts up, like Dove Hunt (uses DoveHuntPopup).
-    void FloatingPoints(string text, Vector3 worldPos)
-    {
-        if (hudRect == null || Camera.main == null) return;
-        TextMeshProUGUI t = MakeText(hudRect, new Vector2(0.5f, 0.5f), Vector2.zero, 32, TextAlignmentOptions.Center);
-        t.text = text;
-        t.textWrappingMode = TextWrappingModes.NoWrap;
-        t.outlineWidth = 0.25f;                                   // dark edge so it reads on sand and grass
-        t.outlineColor = outsideColor;
-        t.rectTransform.sizeDelta = new Vector2(300, 60);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(hudRect, Camera.main.WorldToScreenPoint(worldPos), null, out Vector2 local);
-        t.gameObject.AddComponent<DoveHuntPopup>().Begin(local + new Vector2(0, 40));
-    }
 
     void UpdateTally()
     {
@@ -1027,6 +991,9 @@ public class SnakeGame : MonoBehaviour
 
     void Update()
     {
+        // Editor only: saving a script while playing empties the snake's body list, so start over.
+        if (body.Count == 0) { SceneManager.LoadScene(SceneManager.GetActiveScene().name); return; }
+
         // the rattle loop follows the shared sound volume / N mute while it plays
         if (rattleSource != null && rattleSource.isPlaying) rattleSource.volume = rattleVolume * effectsVolume * AudioPrefs.Sfx;
 
@@ -1075,13 +1042,7 @@ public class SnakeGame : MonoBehaviour
             return;
         }
 
-        if (state == State.Dead)
-        {
-            if (Time.time - deadTime < 0.5f) return;   // short pause so a held key doesn't skip the screen
-            if (GameKeys.Pressed(GameKeys.PlayAgain)) ResetGame();
-            else if (GameKeys.Pressed(GameKeys.Quit)) SceneManager.LoadScene("MainMenu");
-            return;
-        }
+        if (state == State.Dead) return;        // the game over card takes it from here
 
         // Playing: remember the turn. Compare with the last queued turn so two quick
         // presses (like up then left) both count, but you can't reverse straight back.
@@ -1232,7 +1193,9 @@ public class SnakeGame : MonoBehaviour
         stepTime = Mathf.Max(minStepTime, stepTime - speedUpPerFood);
         UpdateMusicSpeed();
         UpdateScore();
-        FloatingPoints("+" + p.kind.points, CellToWorld(p.cell));
+        ScoreToast.Points(p.kind.points, CellToWorld(p.cell));
+        // rare catches get their name in gold; rats, rabbits and frogs are too common
+        if (p.kind == quail || p.kind == foxSquirrel) ScoreToast.Special(p.kind.name + "!", CellToWorld(p.cell));
     }
 
     Coroutine lifeBlink;
@@ -1255,28 +1218,22 @@ public class SnakeGame : MonoBehaviour
         p.sizeDelta = size;
     }
 
-    // Lives you have show the colored snake; lost ones show the grey one (or hide, with no art).
+    // Lives you have show the colored snake; lost ones show the grey one.
     void UpdateLives()
     {
         if (lifeBlink != null) { StopCoroutine(lifeBlink); lifeBlink = null; }
-        for (int i = 0; i < rattleIcons.Count; i++) ShowLife(i, i < lives);
+        strip.SetLives(lives, startLives, lifeSprite, lifeEmptySprite);
     }
 
     void ShowLife(int i, bool have)
     {
-        Image img = rattleIcons[i].GetComponent<Image>();
-        if (lifeSprite != null && lifeEmptySprite != null)
-        {
-            rattleIcons[i].SetActive(true);
-            img.sprite = have ? lifeSprite : lifeEmptySprite;
-        }
-        else rattleIcons[i].SetActive(have);
+        strip.SetLives(have ? i + 1 : i, startLives, lifeSprite, lifeEmptySprite);
     }
 
     // The life the hawk just took flashes between live and lost, then stays lost.
     IEnumerator BlinkLife(int i)
     {
-        if (i < 0 || i >= rattleIcons.Count) yield break;
+        if (i < 0 || i >= startLives) yield break;
         float t = 0f;
         bool on = true;
         while (t < lifeBlinkTime)
@@ -1785,7 +1742,9 @@ public class SnakeGame : MonoBehaviour
         lifeBlink = StartCoroutine(BlinkLife(lives));
         int lose = Mathf.Min(Mathf.RoundToInt(body.Count * hawkTakesShare), body.Count - 2);   // always keep 2
         int penalty = Mathf.Max(hawkPenaltyPoints, Mathf.Max(lose, 0) * hawkPointsPerSegment);
-        score = Mathf.Max(0, score - penalty);
+        int lost = Mathf.Min(score, penalty);
+        score -= lost;
+        if (lost > 0) ScoreToast.Points(-lost, HeadWorld());
         UpdateScore();
 
         if (lives <= 0 || hawkEndsGame)
@@ -1794,15 +1753,15 @@ public class SnakeGame : MonoBehaviour
             return;
         }
         StartCoroutine(LifeLostJingle());
-        StartCoroutine(GrabAndDrop(lose, penalty));
+        StartCoroutine(GrabAndDrop(lose));
     }
 
     // Caught with lives left: the hawk grabs the snake, lifts it, loses its grip and drops it,
     // then flaps off. The snake lands minus the lost part and play picks up again.
-    IEnumerator GrabAndDrop(int lose, int penalty)
+    IEnumerator GrabAndDrop(int lose)
     {
         state = State.Carried;                       // pauses movement and input
-        ShowEvent("HAWK STRIKE!  -" + penalty);
+        ShowEvent("HAWK STRIKE!");
         List<Transform> vis = new List<Transform>();
         foreach (SpriteRenderer sr in segs) if (sr.gameObject.activeSelf) vis.Add(sr.transform);
         List<Vector3> home = new List<Vector3>();
@@ -1957,17 +1916,17 @@ public class SnakeGame : MonoBehaviour
         StopHawk();
         Play(gameOverSound, 0.55f);
         state = State.Dead;
-        deadTime = Time.time;
         foreach (SpriteRenderer sr in segs) if (sr.gameObject.activeSelf) sr.color = deadColor;
         if (holePiece.gameObject.activeSelf) holePiece.color = deadColor;
 
-        int best = PlayerPrefs.GetInt(HighScoreKey, 0);
-        bool newBest = score > best;
-        if (newBest) { best = score; PlayerPrefs.SetInt(HighScoreKey, best); PlayerPrefs.Save(); }
-        UpdateScore();
         ShowEvent("");
-        messageText.text = (newBest ? "NEW BEST!" : reason) +
-            "\n\nSCORE " + score + "\n\nSPACE PLAY AGAIN   Q MAIN MENU";
+        StartCoroutine(ShowGameOver(reason));
+    }
+
+    IEnumerator ShowGameOver(string reason)
+    {
+        yield return new WaitForSeconds(0.8f);   // see what happened first
+        GameOverCard.Show(ScoreName, reason, score);
     }
 
     // ---------- drawing ----------
@@ -2118,19 +2077,7 @@ public class SnakeGame : MonoBehaviour
 
     void UpdateScore()
     {
-        scoreText.text = "SCORE " + score;
-        bestText.text = "BEST " + Mathf.Max(score, PlayerPrefs.GetInt(HighScoreKey, 0));
-        PlaceLives();
-    }
-
-    // Life icons sit on the score line, just right of the score, so the board's top edge stays clear.
-    void PlaceLives()
-    {
-        if (lifeSprite == null || scoreText == null) return;
-        float x = 60 + scoreText.GetPreferredValues(scoreText.text).x + 36;
-        Vector2 size = lifeSprite.rect.size * 3f;
-        for (int i = 0; i < rattleIcons.Count; i++)
-            ((RectTransform)rattleIcons[i].transform).anchoredPosition = new Vector2(x + i * (size.x + 12), -27);
+        strip.SetScore(score);
     }
 
     void ShowEvent(string text)
