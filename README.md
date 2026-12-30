@@ -13,7 +13,7 @@ Best on a computer with a keyboard.
 | Turtle Drift | Playable | Guide a Barbour's map turtle down a tea-dark blackwater creek, past snags, cypress knees and gators. |
 | Dove Hunt | Playable | Sunrise over a sunflower field. Bag your limit before the clock or your shells run out. |
 | Diamondback | Playable | Hunt the wiregrass as an eastern diamondback. Watch for hawks and hide in tortoise burrows. |
-| Pocket Gopher Dig | Coming soon | Tunnel through the sandhills, dodge pine snakes and fire ants, and dig up fossils. |
+| Pocket Gopher Dig | Playable | Tunnel through the sandhills, dodge pine snakes and fire ants, and dig up fossils. |
 | Deer Hunt | Coming soon | Wait quietly in a deer stand and make careful harvest choices. |
 
 The games include short Field Notes: real facts about the plants, animals and people of the longleaf forest.
@@ -27,6 +27,7 @@ More games are planned, inspired by prescribed fire, red-cockaded woodpeckers, q
 | Turtle Drift | Space, click or tap to swim |
 | Dove Hunt | A/D or arrows to move, Shift to run, mouse to aim, click or Space to shoot, R to reload, E to pick up shells |
 | Diamondback | Arrows or WASD to steer (hold your current direction to go faster), Esc or P to pause |
+| Pocket Gopher Dig | Arrows or WASD to dig, Space to kick sand and bury snakes, Esc or P to pause |
 
 In every game, **M** turns music on or off and **N** turns sound effects on or off. Volume is under Options on the main menu.
 
